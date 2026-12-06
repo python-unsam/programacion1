@@ -260,7 +260,7 @@ Por ejemplo:
 [ 1, 1, 1, 1, 1, 1]
 ```
 
-![Propagación](./fosforos.jpg) Propagación análoga a la del [Ejercicio 5.6](../05_Listas/02_IteradoresLista.md#ejercicio-56-propagacion)
+![Propagación](./fosforos.jpg) Propagación análoga a la del [Ejercicio 5.6](../05_Listas/02_IteradoresLista.md#ejercicio-56-propagación)
 
 
 [Contenidos](../Contenidos.md) \| [Anterior (1 Debuggear programas)](01_Debugger.md) \| [Próximo (3 Comprensión de listas)](03_Comprension_Listas.md)

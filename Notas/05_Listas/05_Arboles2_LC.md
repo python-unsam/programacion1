@@ -11,7 +11,7 @@ Seguimos trabajando con el archivo CSV de "[Arbolado en espacios verdes](https:/
 
 
 ### Ejercicio 5.15: Lectura de todos los árboles
-Basándote en la función `leer_parque(nombre_archivo, parque)` del [Ejercicio 4.13](../04_Datos/05_Arboles1.md#ejercicio-413-lectura-de-los-arboles-de-un-parque), escribí otra `leer_arboles(nombre_archivo)` que lea el archivo indicado y devuelva una **lista de diccionarios** con la información de todos los árboles en el archivo. La función debe devolver una lista conteniendo un diccionario por cada árbol con todos los datos.
+Basándote en la función `leer_parque(nombre_archivo, parque)` del [Ejercicio 4.13](../04_Datos/05_Arboles1.md#ejercicio-413-lectura-de-los-árboles-de-un-parque), escribí otra `leer_arboles(nombre_archivo)` que lea el archivo indicado y devuelva una **lista de diccionarios** con la información de todos los árboles en el archivo. La función debe devolver una lista conteniendo un diccionario por cada árbol con todos los datos.
 
 Vamos a llamar `arboleda` a esta lista.
 
@@ -49,7 +49,7 @@ especies = ['Eucalipto', 'Palo borracho rosado', 'Jacarandá']
 ```
 
 Te pedimos que armes un diccionario en el que estas `especies` sean las claves y los valores asociados sean los datos que generaste en el ejercicio anterior.
-Más aún, organizá tu código dentro de una función `medidas_de_especies(especies,arboleda)` que recibe una lista de nombres de especies y una lista como la del [Ejercicio 5.15](../05_Listas/05_Arboles2_LC.md#ejercicio-515-lectura-de-todos-los-arboles) y devuelve un diccionario cuyas claves son estas `especies` y sus valores asociados sean las medidas generadas en el ejercicio anterior.
+Más aún, organizá tu código dentro de una función `medidas_de_especies(especies,arboleda)` que recibe una lista de nombres de especies y una lista como la del [Ejercicio 5.15](../05_Listas/05_Arboles2_LC.md#ejercicio-515-lectura-de-todos-los-árboles) y devuelve un diccionario cuyas claves son estas `especies` y sus valores asociados sean las medidas generadas en el ejercicio anterior.
 
 Vamos a usar esta función la semana próxima. A modo de control, si llamás a la función con las tres especies del ejemplo como parámetro (`['Eucalipto', 'Palo borracho rosado', 'Jacarandá']`) y la `arboleda` entera, deberías recibir un diccionario con tres entradas (una por especie), cada una con una lista asociada conteniendo 4112, 3150 y 3255 pares de números (altos y diámetros), respectivamente.
 

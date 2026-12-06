@@ -10,7 +10,7 @@ Como todas las semanas, te vamos a pedir que envies tus ejercicios resueltos por
     1. El archivo `generala.py` del [Ejercicio 6.2](../06_Aleatoriedad/02_Random.md#ejercicio-62-generala-no-necesariamente-servida).
     2. El archivo `termometro.py` del [Ejercicio 6.8](../06_Aleatoriedad/03_NumPy_Arrays.md#ejercicio-68-guardar-temperaturas).
     3. El archivo `plotear_temperaturas.py` del [Ejercicio 6.9](../06_Aleatoriedad/03_NumPy_Arrays.md#ejercicio-69-empezando-a-plotear).
-    5. El archivo `arboles.py` incluyendo al menos el [Ejercicio 6.11](../06_Aleatoriedad/04_Arboles3_plt.md#ejercicio-611-scatterplot-diametro-vs-alto-de-jacarandas).
+    5. El archivo `arboles.py` incluyendo al menos el [Ejercicio 6.11](../06_Aleatoriedad/04_Arboles3_plt.md#ejercicio-611-scatterplot-diámetro-vs-alto-de-jacarandás).
     6. El archivo `figuritas.py` (ver abajo)
 
 

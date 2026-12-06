@@ -72,7 +72,7 @@ La estructura lógica de las estructuras de datos se llaman Tipos Abstractos de 
 ### Ejercicio 7.12: Insertar un elemento en una lista
 Uno de los problemas de la búsqueda binaria es que requiere que la lista esté ordenada. Si la lista se encuentra ordenada podemos mantener el orden evitando adjuntar nuevos elementos de forma desordenada.
 
-Usando lo que hiciste en el [Ejercicio 7.11](../07_Organizacion/04_BusqBinaria.md#ejercicio-711-busqueda-binaria), agregale al archivo `bbin.py` una función `insertar(lista, x)` que reciba una lista ordenada y un elemento. Si el elemento se encuentra en la lista solamente debe devolver su posición; si no se encuentra en la lista, lo debe insertar en la posición correcta para mantener el orden y devolver su posición (no debe devolver la lista). Su funcionamiento debería ser así:
+Usando lo que hiciste en el [Ejercicio 7.11](../07_Organizacion/04_BusqBinaria.md#ejercicio-711-búsqueda-binaria), agregale al archivo `bbin.py` una función `insertar(lista, x)` que reciba una lista ordenada y un elemento. Si el elemento se encuentra en la lista solamente debe devolver su posición; si no se encuentra en la lista, lo debe insertar en la posición correcta para mantener el orden y devolver su posición (no debe devolver la lista). Su funcionamiento debería ser así:
 
 ```python
 >>> lista = [1, 2, 3]
@@ -87,7 +87,7 @@ Usando lo que hiciste en el [Ejercicio 7.11](../07_Organizacion/04_BusqBinaria.m
 ```
 
 ### Ejercicio 7.13: Cálcular la complejidad de dos resoluciones de `propagar`
-Ahora que tenés algunas herramientas teóricas más, volvé a leer las dos versiones de `propagar` del [Ejercicio 6.28](../06_Aleatoriedad/07_Repaso.md#ejercicio-628-propagar-a-vecinos) y el [Ejercicio 6.29](../06_Aleatoriedad/07_Repaso.md#ejercicio-629-propagar-como-el-auto-fantastico) y compará sus complejidades.
+Ahora que tenés algunas herramientas teóricas más, volvé a leer las dos versiones de `propagar` del [Ejercicio 6.28](../06_Aleatoriedad/07_Repaso.md#ejercicio-628-propagar-a-vecinos) y el [Ejercicio 6.29](../06_Aleatoriedad/07_Repaso.md#ejercicio-629-propagar-como-el-auto-fantástico) y compará sus complejidades.
 
 ### Secuencias binarias
 

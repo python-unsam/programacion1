@@ -189,7 +189,7 @@ Aunque `-> dict` indica al programador que la función devuelve un diccionario, 
 
 ## Ejercicios
 
-En el [Ejercicio 4.11](../04_Datos/04_Formato.md#ejercicio-411-un-desafio-de-formato) (o el [Ejercicio 4.10](../04_Datos/04_Formato.md#ejercicio-410-agregar-encabezados)) escribiste un programa llamado `tabla_informe.py` que imprime un informe con el balance de compra y venta de frutas en un camión.
+En el [Ejercicio 4.11](../04_Datos/04_Formato.md#ejercicio-411-un-desafío-de-formato) (o el [Ejercicio 4.10](../04_Datos/04_Formato.md#ejercicio-410-agregar-encabezados)) escribiste un programa llamado `tabla_informe.py` que imprime un informe con el balance de compra y venta de frutas en un camión.
 
 El programa tiene algunas funciones, como:
 

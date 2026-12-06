@@ -239,7 +239,7 @@ x = getattr(obj, 'x', None)
 ## Ejercicios
 
 ### Ejercicio 11.9: Mejor salida para objetos
-Modificá el objeto `Lote` que definiste en `lote.py` (del [Ejercicio 11.2](../11_Clases_y_Objetos/02_Clases.md#ejercicio-112-agrega-algunos-metodos)) de modo que el método `__repr__()` genere una salida más agradable. Por ejemplo queremos un comportamiento como éste: 
+Modificá el objeto `Lote` que definiste en `lote.py` (del [Ejercicio 11.2](../11_Clases_y_Objetos/02_Clases.md#ejercicio-112-agregá-algunos-métodos)) de modo que el método `__repr__()` genere una salida más agradable. Por ejemplo queremos un comportamiento como éste: 
 
 ```python
 >>> peras = Lote('Pera', 100, 490.1)

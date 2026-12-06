@@ -8,7 +8,7 @@ A continuación dejamos unos links a unos videos retomando temas de la clase ant
 
 2. En [este video](https://youtu.be/Cc9bJ5ACWks) seguimos hablando sobre complejidad de la búsqueda secuencial y la búsqueda binaria. Mencionamos las pre y post-condiciones y los invariantes de ciclo que veremos más adelante en esta misma clase.
 
-3. En [este video](https://youtu.be/uJq3_EJ6MRI) resolvemos el Ejercicio [Ejercicio 7.11](../07_Organizacion/04_BusqBinaria.md#ejercicio-711-busqueda-binaria) de insertar en una lista ordenada. De paso ilustramos los conceptos de pre y post-condiciones de una función y de varios temas de complejidad de algoritmos.
+3. En [este video](https://youtu.be/uJq3_EJ6MRI) resolvemos el Ejercicio [Ejercicio 7.11](../07_Organizacion/04_BusqBinaria.md#ejercicio-711-búsqueda-binaria) de insertar en una lista ordenada. De paso ilustramos los conceptos de pre y post-condiciones de una función y de varios temas de complejidad de algoritmos.
 
 4. Finalmente, en [este video](https://youtu.be/6cCJ0RmDXSY) hablamos sobre la importancia de documentar para poder compartir y reutilizar el código.
 

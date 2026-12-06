@@ -9,7 +9,7 @@ En esta sección retomamos el dataset del arbolado porteño (arbolado-en-espacio
 Seguiremos trabajando en el archivo `arboles.py`. Nos basaremos en el trabajo hecho con comprensión de listas la clase pasada. Los siguientes tres ejercicios hacelos dentro de tres funciones diferentes, guardalas y entregá el archivo `arboles.py` con estos agregados.
 
 ### Ejercicio 6.10: Histograma de altos de Jacarandás
-Usando tu trabajo en el [Ejercicio 5.16](../05_Listas/05_Arboles2_LC.md#ejercicio-516-lista-de-altos-de-jacaranda), generá un histograma con las alturas de los Jacarandás en el dataset.
+Usando tu trabajo en el [Ejercicio 5.16](../05_Listas/05_Arboles2_LC.md#ejercicio-516-lista-de-altos-de-jacarandá), generá un histograma con las alturas de los Jacarandás en el dataset.
 
 Tu código debería verse similar a este:
 
@@ -29,7 +29,7 @@ En este ejercicio introducimos un nuevo tipo de gráfico: _el gráfico de disper
 
 En este caso vamos a graficar un punto en el plano (x,y) por cada árbol en el dataset (o para cada árbol de cierta especie). El punto correspondiente a un árbol con diámetro *d* y altura *h* será ubicado en la posición *x=d* e *y=h*. Este tipo de gráfico permite visualizar relaciones o tendencias entre las variables y es muy útil en el análisis exploratorio de datos.
 
-Escribí una función `scatter_hd(lista_de_pares)` que a partir de una lista de pares como la que generaste en el [Ejercicio 5.17](../05_Listas/05_Arboles2_LC.md#ejercicio-517-lista-de-altos-y-diametros-de-jacaranda) genere un scatterplot para visualizar la relación entre altura y diámetro de los Jacarandás del dataset.
+Escribí una función `scatter_hd(lista_de_pares)` que a partir de una lista de pares como la que generaste en el [Ejercicio 5.17](../05_Listas/05_Arboles2_LC.md#ejercicio-517-lista-de-altos-y-diámetros-de-jacarandá) genere un scatterplot para visualizar la relación entre altura y diámetro de los Jacarandás del dataset.
 
 Ayuda: si ya tenés una lista o un vector *d* con diámetros y otra *h* con altos, es sencillo hacer un primer scatterplot:
 

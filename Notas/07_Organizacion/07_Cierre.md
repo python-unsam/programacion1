@@ -9,10 +9,10 @@ Como todas las semanas, te vamos a pedir que envies tus ejercicios resueltos por
 
 * Para cerrar esta clase te pedimos que recopiles las soluciones de los siguientes ejercicios:
     1. El archivo `fileparse.py` del [Ejercicio 7.6](../07_Organizacion/02_Funciones.md#ejercicio-76-trabajando-sin-encabezados).
-    2. El archivo `informe_funciones.py` de [Ejercicio 7.8](../07_Organizacion/03_Modulos.md#ejercicio-78-usemos-tu-modulo).
-    3. El archivo `costo_camion.py` del [Ejercicio 7.9](../07_Organizacion/03_Modulos.md#ejercicio-79-un-poco-mas-alla).
+    2. El archivo `informe_funciones.py` de [Ejercicio 7.8](../07_Organizacion/03_Modulos.md#ejercicio-78-usemos-tu-módulo).
+    3. El archivo `costo_camion.py` del [Ejercicio 7.9](../07_Organizacion/03_Modulos.md#ejercicio-79-un-poco-más-allá).
     4. El archivo `bbin.py` del [Ejercicio 7.12](../07_Organizacion/05_Complejidad.md#ejercicio-712-insertar-un-elemento-en-una-lista).
-    5. El archivo `plot_bbin_vs_bsec.py` del [Ejercicio 7.17](../07_Organizacion/06_graficos_de_complejidad.md#ejercicio-717-busqueda-binaria-vs-busqueda-secuencial).
+    5. El archivo `plot_bbin_vs_bsec.py` del [Ejercicio 7.17](../07_Organizacion/06_graficos_de_complejidad.md#ejercicio-717-búsqueda-binaria-vs-búsqueda-secuencial).
 
 
 ¡Gracias! 

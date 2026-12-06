@@ -217,7 +217,7 @@ import os
 import datetime
 import time
 
-camino = '../Clase06/rebotes.py'
+camino = '../Clase01/rebotes.py'
 
 stats_archivo = os.stat(camino)
 print(time.ctime(stats_archivo.st_atime))
@@ -233,7 +233,7 @@ stats_archivo = os.stat(camino)
 print(time.ctime(stats_archivo.st_atime))
 ```
 
-Si mirás la información del archivo '../Clase06/rebotes.py' desde tu gestor de archivos deberías ver las modificaciones.
+Si mirás la información del archivo '../Clase01/rebotes.py' desde tu gestor de archivos deberías ver las modificaciones.
 
 
 [Contenidos](../Contenidos.md) \| [Anterior (2 Manejo de fechas y horas)](02_Fechas.md) \| [Próximo (4 Ordenar archivos en Python)](04_Ordenando_archivos.md)

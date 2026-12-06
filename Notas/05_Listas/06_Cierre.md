@@ -10,10 +10,10 @@ Como todas las semanas, te vamos a pedir que envies tus ejercicios resueltos por
 
 
 * Para cerrar esta clase te pedimos que recopiles las soluciones de los siguientes ejercicios:
-    1. El archivo `busqueda_en_listas.py` del [Ejercicio 5.4](../05_Listas/02_IteradoresLista.md#ejercicio-54-busqueda-de-maximo-y-minimo).
+    1. El archivo `busqueda_en_listas.py` del [Ejercicio 5.4](../05_Listas/02_IteradoresLista.md#ejercicio-54-búsqueda-de-máximo-y-mínimo).
     2. El archivo `invlista.py` del [Ejercicio 5.5](../05_Listas/02_IteradoresLista.md#ejercicio-55-invertir-una-lista).
-    3. El archivo `propaga.py` del [Ejercicio 5.6](../05_Listas/02_IteradoresLista.md#ejercicio-56-propagacion).
-    4. El archivo `arboles.py` sobre arbolado porteño y comprensión de listas incluyendo el [Ejercicio 5.16](../05_Listas/05_Arboles2_LC.md#ejercicio-516-lista-de-altos-de-jacaranda) y el [Ejercicio 5.17](../05_Listas/05_Arboles2_LC.md#ejercicio-517-lista-de-altos-y-diametros-de-jacaranda).
+    3. El archivo `propaga.py` del [Ejercicio 5.6](../05_Listas/02_IteradoresLista.md#ejercicio-56-propagación).
+    4. El archivo `arboles.py` sobre arbolado porteño y comprensión de listas incluyendo el [Ejercicio 5.16](../05_Listas/05_Arboles2_LC.md#ejercicio-516-lista-de-altos-de-jacarandá) y el [Ejercicio 5.17](../05_Listas/05_Arboles2_LC.md#ejercicio-517-lista-de-altos-y-diámetros-de-jacarandá).
 
 
 ¡Gracias! Nos vemos en la próxima clase.
