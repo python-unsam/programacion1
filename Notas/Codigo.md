@@ -1,22 +1,34 @@
-# Código 
+# Código
 
-### Integridad 
+### Integridad
 
-Para nosotres la integridad académica es fundamental y está íntimamente relacionada con el respeto por el trabajo propio y de les demás. Como este es un grupo grande y venimos de entornos diferentes, queremos explicitar algunas reglas básicas.
+Para el equipo docente, la integridad académica es fundamental y está íntimamente relacionada con el respeto por el trabajo propio y ajeno. Como somos un grupo grande y venimos de entornos diferentes, queremos explicitar algunas reglas básicas.
 
-### Plagios
+### Plagio
 
-Plagiar es copiar ideas, palabra o fragmentos de código sin dar el crédito adecuado a su autor. El plagio no es aceptado en el ámbito académico. Si te inspiraste en el trabajo de une campañere para resolver tu ejercicio, por favor, indicalo explicitamente en el código antes de entregarlo.
+Plagiar es presentar como propias ideas, palabras o fragmentos de código de otra persona, o generados por una herramienta, sin dar el crédito adecuado. El plagio no es aceptado en el ámbito académico. Si te inspiraste en el trabajo de otra persona del curso para resolver tu ejercicio, indicalo explícitamente en el código antes de entregarlo.
 
 ### Reglas
 
-- Las respuestas a los ejercicios del curso los debés haber tipeado vos. Podés consultar con tus compañeres, mirar sus códigos, pero tu solución tiene que haber sido tipeada por vos. Y si está basada en las ideas de otre, debe incluir los créditos adecuados.
-- Durante los exámenes parciales no podés interactuar con tus compañeres. Podés usar material online pero no está permitido consultar a otras personas ni postear tus soluciones antes de que termine el examen.
+- Las respuestas a los ejercicios del curso las tenés que haber escrito vos. Podés consultar con otras personas del curso y mirar su código, pero tu solución tiene que estar escrita por vos. Y si está basada en ideas de otra persona, tiene que incluir los créditos adecuados.
+- Durante los parciales no podés interactuar con otras personas ni usar herramientas de inteligencia artificial. Podés consultar el repositorio de la materia. No está permitido publicar tus soluciones antes de que termine el examen.
 
-### Uso de sus ejercicios con fines didácticos
+### Uso de inteligencia artificial
 
-La idea es que todo el material que nos entreguen como ejercicios resueltos lo podamos usar dentro del proceso pedagógico de la enseñanza de Python. Al enviarnos tu código entendemos que estás aceptando esto. Si por algún motivo preferís que no usemos tu código, por favor mandanos un correo a python@unsam.edu.ar indicando `[NO COMPARTIR]` como tema e indicando en el cuerpo que no querés que usemos tus ejercicios en este sentido.
+Las herramientas de inteligencia artificial (IA) pueden ayudarte a aprender o pueden hacer el trabajo por vos. En esta materia queremos lo primero.
+
+- **Sí:** usar el tutor de la materia que te va a indicar el equipo docente, un asistente configurado para orientarte con preguntas y pistas sin darte la solución. También podés preguntarle a una IA por un error, por la sintaxis o por un concepto, con ejemplos que no sean el ejercicio.
+- **No:** usar asistentes que escriben el código por vos, como GitHub Copilot, Claude Code o el autocompletado con IA del editor, ni pedirle a un chat que resuelva un ejercicio de la guía.
+- **En los parciales** no está permitido usar herramientas de IA.
+- **En la defensa oral** vas a tener que explicar y modificar tu código. Si no lo escribiste vos, se nota.
+- Si usaste IA en una entrega, contalo en un comentario al comienzo del archivo: qué herramienta usaste y para qué.
+
+Escribir un buen *prompt* se parece mucho a escribir una buena especificación: qué recibe, qué devuelve, qué casos importan. Eso lo vamos a trabajar en la unidad 8.
+
+### Uso de tus ejercicios con fines didácticos
+
+La idea es que todo el material que nos entregues como ejercicios resueltos lo podamos usar dentro del proceso pedagógico de la enseñanza de Python. Al enviarnos tu código entendemos que estás de acuerdo con esto. Si por algún motivo preferís que no usemos tu código, mandanos un correo a python@unsam.edu.ar con `[NO COMPARTIR]` como asunto, indicando en el cuerpo que no querés que usemos tus ejercicios con este fin.
 
 ### Respeto
 
-Esperamos que en todas las instancias del curso tanto oficiales como no oficiales (chats, foros, videoconferencias, correcciones de ejercicios, etc., ) mantengas un trato cordial y respetuoso con tus compañeres y docentes.
+Esperamos que en todas las instancias de la materia, oficiales o no (clases en el laboratorio, Campus Virtual, grupos de mensajería, correcciones de ejercicios, etc.), mantengas un trato cordial y respetuoso con el resto del curso y con el equipo docente.
