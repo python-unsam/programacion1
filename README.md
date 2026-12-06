@@ -39,3 +39,12 @@ dedicación semanal (en algunos casos menos, en algunos casos más, dependiendo 
 
 ## Inscripción
 Para inscribirse en el curso es necesario ser alumnx de la Licencitura en Ciencia de Datos de la UNSAM. Para más información acercarse a la oficina de alumnos de la Escuela de Ciencia y Tecnología de la UNSAM, cita en campus Miguelete.
+
+
+## Créditos y licencia
+
+Partes de este material son una traducción y adaptación de [*Practical Python Programming*](https://github.com/dabeaz-course/practical-python), de [David Beazley](https://www.dabeaz.com), publicado bajo licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El material original fue traducido al castellano, reorganizado y modificado, y se le agregaron secciones y ejercicios nuevos.
+
+También se usaron materiales del capítulo de Matplotlib de las [Scientific Python Lectures](https://lectures.scientific-python.org/) (N. Rougier, M. Müller, G. Varoquaux; CC BY 4.0), de la guía [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html) (documentación de NumPy, licencia BSD-3, con ilustraciones de [Jay Alammar](https://jalammar.github.io/)) y una actividad de Exactas-Programa (FCEyN, UBA).
+
+Esta obra derivada, *Programación 1* (Licenciatura en Ciencia de Datos, ECyT-UNSAM), se distribuye bajo la misma licencia, [CC BY-SA 4.0](Notas/LICENSE.md).
