@@ -8,6 +8,8 @@ la ECyT - UNSAM.
 Por favor, leé las condiciones de cursada e instalate el python como se indica a continuación.
 
 * [Condiciones de cursada](./Cursada.md#condiciones-de-cursada)
+* [Cronograma 2027](./Cronograma.md)
+* [Código de honor](./Codigo.md#código)
 * [Instalación de Python](./Instalacion.md#instalacion-del-software-y-organización-interna-del-curso)
 
 

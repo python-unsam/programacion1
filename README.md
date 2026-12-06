@@ -41,6 +41,13 @@ dedicación semanal (en algunos casos menos, en algunos casos más, dependiendo 
 Para inscribirse en el curso es necesario ser estudiante de la Licenciatura en Ciencia de Datos de la UNSAM. Para más información acercarse a la oficina de alumnos de la Escuela de Ciencia y Tecnología de la UNSAM, cita en campus Miguelete.
 
 
+## Cursada 2027
+* [Condiciones de cursada](Notas/Cursada.md#condiciones-de-cursada): clases, entregas semanales, parciales y promoción.
+* [Cronograma](Notas/Cronograma.md) del primer cuatrimestre de 2027.
+* [Código de honor](Notas/Codigo.md#código): plagio y uso de inteligencia artificial.
+* [Apuntes del curso](Notas/Contenidos.md).
+
+
 ## Créditos y licencia
 
 Partes de este material son una traducción y adaptación de [*Practical Python Programming*](https://github.com/dabeaz-course/practical-python), de [David Beazley](https://www.dabeaz.com), publicado bajo licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El material original fue traducido al castellano, reorganizado y modificado, y se le agregaron secciones y ejercicios nuevos.

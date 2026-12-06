@@ -1,5 +1,11 @@
 # Curso de programación en Python
 
+## Cursada 2027
+
+* [Condiciones de cursada](Cursada.md#condiciones-de-cursada)
+* [Cronograma](Cronograma.md)
+* [Código de honor](Codigo.md#código)
+
 ## Contenidos
 
 * [1. Introducción a Python](01_Intro_a_Python/00_Resumen.md)

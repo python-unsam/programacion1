@@ -1,40 +1,71 @@
 # Condiciones de cursada
 
-Bienvenides al curso de programación 1 de la Licenciatura en Ciencia de Datos de la UNSAM.
-Esta página tiene información importante sobre cómo se desarrollará el curso y las condiciones de cursada.
+Te damos la bienvenida a Programación 1 de la Licenciatura en Ciencia de Datos de la UNSAM. Esta página tiene información importante sobre cómo se desarrolla la materia y cuáles son las condiciones de cursada. Las fechas de cada clase, entrega y parcial están en el [cronograma](./Cronograma.md).
 
-## Prerrequisitos
-Este curso está orientado a estudiantes de la Licenciatura en Ciencia de Datos, de ingenierías y de disciplinas científicas que quieran aprender Python y utilizarlo para análisis de datos, aprendizaje automático, modelado matemático, o scripting. Aunque no asumimos ningún conocimiento del lenguaje Python, es ideal haber tenido alguna experiencia previa en programación. Es un curso intenso y desafiante, que invita a pensar y a desarrollar algoritmos eficientes.
+## Guía teórica y organización de los contenidos
 
-Para hacer este curso solo hace falta tener instalado el Python 3.6 o uno más nuevo y tiempo para leer las clases y hacer los ejercicios (son de entrega obligatoria semanal).
+La guía teórica de la materia es este repositorio: <https://github.com/python-unsam/programacion1>. Allí están los [contenidos](./Contenidos.md) que se desarrollarán a lo largo del cuatrimestre. La materia está organizada en **11 unidades**, y se prevé trabajar aproximadamente **una unidad por semana**.
 
+Las unidades deben hacerse en orden, comenzando por la primera. Muchos ejercicios se construyen sobre ejercicios de unidades anteriores, así que es fundamental que guardes tus ejercicios resueltos de manera ordenada: los vas a necesitar en las clases siguientes.
 
-## Dedicación y duración
-Este es un curso cuatrimestral de grado. En este repositorio van a encontrar los apuntes que deben leer para cada clase. También encontrarán aquí punteros a videos que continen explicaciones que profundizan o complementan los temas. Los apuntes contienen también ejercicios que tendrán que entregar semanalmente. 
+## Clases, asistencia y trabajo entre clases
 
-Las consultas serán respondidas en el laboratorio de informática, durante el horario de cursada presencial. El curso demanda unas 15 horas (+/- 5hs) semanales de dedicación durante los cuatro meses. Algunes los completan usando menos de 6hs semanales, otres llegan a necesitar 25.
+Las clases se dictan los **jueves de 14 a 18 hs**. La **asistencia es obligatoria**.
 
-Se trata de un curso muy exigente, que demanda muchas horas y requiere dedicación semanal casi sin pausa durante cuatro meses.
+Entre una clase y la siguiente, **es obligatorio leer en el repositorio** las secciones que se indiquen en cada clase y realizar la entrega semanal de ejercicios. Las clases y los ejercicios dan por hecho que ese material ya fue leído. Se recomienda no saltearse la lectura del material, que fue diseñado para ser leído antes de realizar los ejercicios.
 
+Se trata de una materia exigente: demanda unas 15 horas semanales de dedicación, con variaciones según cada persona, durante todo el cuatrimestre.
 
-## Contenidos, enfoque y organización de los temas
-El curso involucra contenidos prácticos específicos del lenguaje Python así como también un poco más teóricos sobre algoritmos, organización de programas y estructuras de datos. 
+## Trabajos prácticos semanales
 
-Los clases deben ser hechas en forma secuencial, comenzando con la primera. Los ejercicios en muchos casos se construyen sobre ejercicios hechos en clases anteriores. Es fundamental que sean ordenades y guarden sus ejercicios resueltos ya que los necesitarán en las clases siguientes.
+Cada unidad cuenta con una serie de ejercicios de cierre que deberán entregarse a través del Campus Virtual. Estas entregas tienen dos objetivos principales: fomentar la práctica constante de la programación a lo largo del cuatrimestre y permitir el seguimiento del avance de cada estudiante.
 
+Las entregas son **obligatorias**, deben realizarse **en término (antes de la clase siguiente)** y son **calificadas** por el equipo docente. Sus notas forman parte de la **nota final de la materia**.
 
-## Ejercicios, exámenes y aprobación
-En el repositorio van a encontrar un archivo comprimido [Ejercicios.zip](./Ejercicios.zip). Les pedimos que lo descarguen, lo descompriman en sus computadoras y tengan a mano esta carpeta a la hora de hacer los ejercicios. Tiene algunos archivos `.py` de ejemplo y tiene un subdirectorio `ejercicios_python/Data/` con algunos archivos de datos tipo CSV que usaremos en el curso. 
+La dinámica es la siguiente:
 
-Cada semana vamos a pedirles que, antes de la clase siguiente, entreguen algunos ejercicios de la guía semanal y que completen un breve formulario sobre qué pudieron hacer y qué no, qué fue claro y qué requiere profundizar.
+- Hay **una entrega por cada unidad** de la materia.
+- Los ejercicios a entregar se encuentran en la sección de cierre de cada unidad de la guía.
+- Luego de la clase correspondiente, hay plazo hasta la clase de la semana siguiente para realizar la entrega, es decir, aproximadamente **una semana**.
+- Las entregas realizadas después de ese plazo se consideran **tardías**, y su nota es **menor** que la de una entrega en término.
+- Las entregas tardías se aceptan solo **hasta el parcial que evalúa esa unidad**:
+  - unidades 1 a 4: hasta el día del **primer parcial**;
+  - unidades 5 a 8: hasta el día del **segundo parcial**;
+  - unidades 9 a 11: hasta el día del **tercer parcial**.
+- **Pasado el plazo de entrega tardía de cada unidad, no se aceptan entregas.**
 
-Por otra parte, habrá dos exámenes parciales sobre los contenidos dictados: uno a la mitad y el otro al final del curso.
+En el repositorio hay un archivo comprimido, [Ejercicios.zip](./Ejercicios.zip). Descargalo, descomprimilo en tu computadora y tené a mano esa carpeta a la hora de hacer los ejercicios. Tiene algunos archivos `.py` de ejemplo y un subdirectorio `ejercicios_python/Data/` con los archivos de datos que usaremos en el curso.
 
-La inscripción al curso es por medio del SIU guaraní y la nota se les pasará por ese sistema.
+## Parciales
 
-## Identificación
-La dirección de email de inscripción al curso es la que te va a identificar a lo largo del mismo. Si usás más de una dirección tené cuidado de no confundirlas ya que no registraremos adecuadamente tus entregas. ¡Esto es muy importante!
+La materia cuenta con **tres parciales**:
 
-## Plagio
-Por favor, leé el [código de honor](./Codigo.md#código) del curso en el que hablamos de las reglas que rigen en este curso para evitar el plagio así como otros aspectos importantes sobre qué se puede compartir y qué no.
+- **Primer parcial:** unidades 1 a 4.
+- **Segundo parcial:** unidades 5 a 8.
+- **Tercer parcial:** unidades 9 a 11.
 
+Los parciales son **prácticos, individuales y a libro abierto**. Durante la evaluación se puede consultar el repositorio de la materia, pero **no está permitido utilizar herramientas de inteligencia artificial para resolver los parciales.**
+
+Los parciales suelen incluir una instancia de **defensa oral del código**. En ella, cada estudiante deberá explicar aspectos de su resolución frente al equipo docente, utilizando como referencia el código que haya desarrollado. El objetivo de esta instancia es verificar la correcta comprensión del funcionamiento de la solución, así como corroborar su autoría.
+
+La defensa puede realizarse el mismo día del parcial o posteriormente. Dependiendo de la cantidad de estudiantes y de las características de la evaluación, puede realizarse a todo el curso o solo a algunas personas.
+
+## Nota final y promoción
+
+La **nota final de la materia** se calcula de forma integral a partir de las notas de los **parciales** y de las **entregas semanales**.
+
+La materia es **promocionable**: quienes cumplan con los requisitos pueden aprobar la cursada sin necesidad de rendir examen final. Para promocionar la materia se debe obtener una **nota final mayor o igual a 7**.
+
+Quienes rindan el recuperatorio de uno o más parciales pueden aprobar y promocionar la materia, pero su **nota final no puede superar 7**. Las notas más altas quedan reservadas para quienes aprueben los tres parciales en su primera instancia.
+
+## Recuperatorio
+
+Hay **una única instancia de recuperatorio** al final del cuatrimestre.
+
+El recuperatorio está dividido en secciones correspondientes a los distintos parciales. Cada estudiante deberá resolver las secciones asociadas a **todos los parciales que tenga desaprobados**. La nota obtenida en el recuperatorio reemplaza la del parcial correspondiente, con el tope de nota final indicado en la sección anterior.
+
+Salvo que se indique lo contrario, la modalidad del recuperatorio es equivalente a la de los parciales: resolución práctica, individual y a libro abierto, con posibilidad de una instancia de defensa del código.
+
+## Integridad académica y uso de inteligencia artificial
+
+Por favor, leé el [código de honor](./Codigo.md#código) de la materia. Ahí están las reglas sobre plagio, qué se puede compartir y qué no, y cómo usar (y cómo no usar) herramientas de inteligencia artificial.
