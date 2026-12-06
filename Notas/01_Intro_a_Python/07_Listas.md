@@ -397,23 +397,23 @@ Podés acceder a los elementos de las listas anidadas usando múltiples operacio
 
 A pesar de que es técnicamente posible hacer una estructura de listas muy complicada, como regla general, es mejor mantener las cosas simples. Lo más usual es guardar en las listas muchos elementos del mismo tipo. Por ejemplo, una lista sólo de números o una lista de cadenas. Mezclar diferentes tipos de datos en una misma lista puede volverse conceptualmente difuso, así que mejor lo evitamos.
 
-### Ejercicio 1.29: Traductor (rústico) al lenguaje inclusivo
-Queremos hacer un traductor que cambie las palabras masculinas de una frase por su versión neutra. Como primera aproximación, completá el siguiente código para reemplazar todas las letras 'o' que figuren en el último o anteúltimo caracter de cada palabra por una 'e'. Por ejemplo 'todos somos programadores' pasaría a ser 'todes somes programadores'. Guardá tu código en el archivo `inclusive.py`
+### Ejercicio 1.29: Títulos (rústico)
+Queremos escribir títulos de libros con mayúscula inicial en cada palabra, salvo en los conectores (artículos, preposiciones y conjunciones), que van en minúscula. Completá el siguiente código para que cada palabra de la frase empiece con mayúscula, excepto las que están en la lista `conectores`. Por ejemplo, 'cien años de soledad' pasaría a ser 'Cien Años de Soledad'. Guardá tu código en el archivo `titulo.py`.
 
 ```python
->>> frase = 'todos somos programadores'
+>>> conectores = ['de', 'del', 'la', 'las', 'el', 'los', 'y', 'en']
+>>> frase = 'cien años de soledad'
 >>> palabras = frase.split()
 >>> for palabra in palabras:
         if ?
         ...
-    frase_t = ?
-    print(frase_t)
-'todes somes programadores'
+    titulo = ?
+    print(titulo)
+'Cien Años de Soledad'
 >>>
 ```
 
-Probá tu código con 'Los hermanos sean unidos porque ésa es la ley primera', '¿cómo transmitir a los otros el infinito Aleph?' y 'Todos, tu también'. ¿Qué falla en esta última? (¡no hace falta que lo resuelvas!)
-
+Probá tu código con 'el señor de los anillos', 'crónica de una muerte anunciada' y 'la invención de morel'. ¿Qué falla en las que empiezan con un conector? (¡no hace falta que lo resuelvas!)
 
 [Contenidos](../Contenidos.md) \| [Anterior (6 Cadenas)](06_Strings.md) \| [Próximo (8 Cierre de la clase)](08_Cierre.md)
 
