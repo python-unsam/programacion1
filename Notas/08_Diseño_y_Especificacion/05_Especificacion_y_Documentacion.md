@@ -48,7 +48,7 @@ def elegir_codigo():
 Muchas veces se plantea el siguiente interrogante: ¿Para qué repetir con
 palabras lo que ya está estipulado en el código? La documentación es algo que
 muy a menudo se deja *para después* por resultar tedioso y quizás aburrido en
-el momento de escribir el código. Pero en ese *después*, está el _yo_ del futuro, u otre del futuro que quiere volver a usar el código y que agradecerá esas líneas que le evitarán varios dolores de cabeza.
+el momento de escribir el código. Pero en ese *después*, está el _yo_ del futuro, u otra persona del futuro que quiere volver a usar el código y que agradecerá esas líneas que le evitarán varios dolores de cabeza.
 
 Es muy frecuente que durante el desarrollo de un proyecto el código evolucione
 con el tiempo. Si nos olvidamos de actualizar la documentación para reflejar

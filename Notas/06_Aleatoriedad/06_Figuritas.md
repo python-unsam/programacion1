@@ -4,7 +4,7 @@
 
 ## Las figuritas del mundial
 
-Esta es una adaptación de una actividad que diseñaron nuestres colegas de Exactas-Programa y amablemente nos dejaron usar aquí. 
+Esta es una adaptación de una actividad que diseñaron colegas de Exactas-Programa y amablemente nos dejaron usar aquí. 
 
 El objetivo de esta actividad es hacer un programa en Python que responda la pregunta: **¿Cuántas figuritas hay que comprar para completar el álbum del Mundial?** Guardá todo lo que hagas en un archivo `figuritas.py`, te lo vamos a pedir al finalizar la clase.
 
@@ -95,7 +95,7 @@ Guardá todo lo que hiciste hasta aquí sobre figuritas en un archivo `figuritas
 
 ### Ahora con paquetes
 
-Te recomendamos pienses y discutas los ejercicios que siguen con un compañere o alguna de tus otras personalidades (si es que tenés):
+Te recomendamos pienses y discutas los ejercicios que siguen con otra persona del curso o con alguna de tus otras personalidades (si es que tenés):
 
 1. ¿Cómo impacta en lo realizado tener paquetes con figuritas en lugar de figus sueltas?
 2. ¿Cómo puede representarse un paquete?
@@ -167,7 +167,7 @@ Utilizando lo implementado, **estimá** cuántos paquetes habría que comprar pa
 Repetí suponiendo que no hay figuritas repetidas en un paquete. ¿Cuánto cambian las probabilidades?
 
 ### Ejercicio 6.27: Cooperar vs competir
-Por último, suponé que cinco amigues se juntan y deciden compartir la compra de figuritas y el llenado de sus cinco álbumes solidariamente. Calculá cuántos paquetes deberían comprar si deben completar todos. Hacé 100 repeticiones y compará el resultado con la compra individual que calculaste antes.
+Por último, suponé que cinco personas se juntan y deciden compartir la compra de figuritas y el llenado de sus cinco álbumes solidariamente. Calculá cuántos paquetes deberían comprar si deben completar todos. Hacé 100 repeticiones y compará el resultado con la compra individual que calculaste antes.
 
 Acordate de guardar todo lo que hiciste sobre figuritas en un archivo `figuritas.py`. Tené en cuenta que el archivo que entregues debe poder ser importado para testear la función `experimento_figus()`.
 

@@ -17,7 +17,7 @@ Cuando quieras usar NumPy en Python, primero tenés que importarlo:
 import numpy as np
 ```
 
-Acortamos `numpy` a `np` para ahorrar tiempo y mantener el código estandarizado. Todes escriben `np`.
+Acortamos `numpy` a `np` para ahorrar tiempo y mantener el código estandarizado. Todo el mundo escribe `np`.
 
 Si no lo tenés instalado (te dará un error al importarlo) podés instalarlo escribiendo alguno de los siguientes comandos, según corresponda:
 

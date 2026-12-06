@@ -196,7 +196,7 @@ if isinstance(a, (list,tuple)):
     print('a una lista o una tupla')
 ```
 
-*Cuidado: Demasiadas verificaciones de tipos pueden resultar en un código excesivamente complejo. Típicamente lo usás para evitar errores comunes cometidos por otres usuaries de tu código.*
+*Cuidado: Demasiadas verificaciones de tipos pueden resultar en un código excesivamente complejo. Típicamente lo usás para evitar errores comunes cometidos por otras personas que usen tu código.*
 
 ### Todo es un objeto
 

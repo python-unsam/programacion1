@@ -1,7 +1,7 @@
 
 # Programación en Python
 
-Bienvenide al curso de _Programación 1_ de la [Licenciatura en Ciencia de Datos](https://www.unsam.edu.ar/escuelas/ciencia/661/ciencia/ciencia-de-datos), 
+Te damos la bienvenida al curso de _Programación 1_ de la [Licenciatura en Ciencia de Datos](https://www.unsam.edu.ar/escuelas/ciencia/661/ciencia/ciencia-de-datos), 
 la ECyT - UNSAM.
 
 ## Antes de comenzar:

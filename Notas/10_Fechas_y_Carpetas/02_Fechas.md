@@ -113,7 +113,7 @@ print('Día de la semana:', hoy.weekday()) # va de 0 a 6 empezando en lunes
 
 ## La clase datetime.time
 
-Un objeto de la clase `time` representa la hora local (de como este configurada tu computadora). No nos vamos a meter en esta clase con los [husos horarios](https://es.wikipedia.org/wiki/Huso_horario) (conocido también como timezones), pero si vas a usar datos provistos por otres, es importante que sepas si está expresado en tu hora local, en la hora local de otro lugar o en [UTC](https://es.wikipedia.org/wiki/Tiempo_universal_coordinado).
+Un objeto de la clase `time` representa la hora local (de como este configurada tu computadora). No nos vamos a meter en esta clase con los [husos horarios](https://es.wikipedia.org/wiki/Huso_horario) (conocido también como timezones), pero si vas a usar datos provistos por otras personas, es importante que sepas si está expresado en tu hora local, en la hora local de otro lugar o en [UTC](https://es.wikipedia.org/wiki/Tiempo_universal_coordinado).
 
 ### Ejemplo: Representar la hora con un objeto `time`
 
@@ -372,7 +372,7 @@ Un conocido canal Argentino tiene por costumbre anunciar la cantidad de días qu
 Escribí un programa que asista a los técnicos del canal indicándoles, al correr el programa el número que deben poner en la placa.
 
 ### Ejercicio 10.3: Fecha de reincorporación
-Si tenés una licencia por xaternidad que empieza el 26 de septiembre de 2020 y dura 200 días, ¿qué día te reincorporás al trabajo?
+Si tenés una licencia por nacimiento que empieza el 26 de septiembre de 2020 y dura 200 días, ¿qué día te reincorporás al trabajo?
 
 ### Ejercicio 10.4: Días hábiles
 Escribí una función `dias_habiles(inicio, fin, feriados)` que calcule los días hábiles entre dos fechas dadas. La función debe tener como argumentos el día inicial, el día final, y una lista con las fechas correspondientes a los feriados que haya en ese lapso, y debe devolver una lista con las fechas de días hábiles del período, incluyendo la fecha inicial y la fecha final indicadas. Las fechas de entrada y salida deben manejarse en formato de texto.

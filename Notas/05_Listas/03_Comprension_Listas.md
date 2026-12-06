@@ -85,7 +85,7 @@ a = [x * x for x in s if x > 0] # Python
 a = {x^2 | x ∈ s, x > 0}        # Matemática
 ```
 
-La mayoría de los programadores no suelen pensar en el costado matemático de esta herramienta. Podemos verla simplemente como una abreviación copada para definir listas.
+La mayoría de quienes programan no suelen pensar en el costado matemático de esta herramienta. Podemos verla simplemente como una abreviación copada para definir listas.
 
 ## Ejercicios
 
@@ -276,7 +276,7 @@ Y finalmente leamos los datos y armemos un diccionario usando comprensión de di
 >>>
 ```
 
-Este comando no es trivial. Es sintácticamente muy compacto, pero es conceptualmente algo complejo. Cuando te sientas cómode con esta lectura de una línea del archivo, leé el resto. (si no pasa, tranca, podemos seguir sin esto).
+Este comando no es trivial. Es sintácticamente muy compacto, pero es conceptualmente algo complejo. Cuando entiendas bien esta lectura de una línea del archivo, leé el resto. (si no pasa, tranca, podemos seguir sin esto).
 
 ```python
 >>> camion = [{ ncolumna: row[index] for ncolumna, index in zip(select, indices)} for row in rows]
