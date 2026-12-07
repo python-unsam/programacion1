@@ -2,11 +2,11 @@
 
 # 2.3 Manejo de archivos
 
-La mayoría de los programas usa alguna fuente de datos. En esta sección discutimos el acceso a archivos, tema que introducimos en este [video](https://youtu.be/KTCS13-Z8bI). Te dejamos también el [código](./arboles.py) y el [archivo](./arboles.csv) que usamos en el video.
+La mayoría de los programas usa alguna fuente de datos. En esta sección discutimos el acceso a archivos, tema que introducimos en este [video](https://youtu.be/KTCS13-Z8bI). Te dejamos también el [código](./arboles.py) y el [archivo](./arboles.csv) que usamos en el video. Para correr el código, guardá `arboles.csv` en tu carpeta `Data` y ejecutalo desde `ejercicios_python`. Usa algunas herramientas (como `enumerate`, `zip` y `dict`) que vamos a ver más adelante: no te preocupes si todavía no las entendés.
 
 ### Archivos de entrada y salida
 
-Con estos comandos podés abrir dos archivos, una para lectura y otro para escritura:
+Con estos comandos podés abrir dos archivos, uno para lectura y otro para escritura:
 
 ```python
 f = open('foo.txt', 'rt')     # Abrir para lectura ('r' de read, 't' de text)
@@ -21,7 +21,7 @@ Para leer el archivo completo, o una parte:
 data = f.read()
 
 # Leer 'maxbytes' bytes
-data = f.read([maxbytes])
+data = f.read(maxbytes)
 ```
 
 Para escribir un texto en el archivo:
@@ -106,16 +106,16 @@ Primero, tratá de leer el archivo entero de una en una larga cadena:
         data = f.read()
 
 >>> data
-'nombre,cajones,precio\n"Lima",100,32.20\n"Naranja",50,91.10\n"Caqui",150,83.44\n"Mandarina",200,51.23\n"Durazno",95,40.37\n"Mandarina",50,65.10\n"Naranja",100,70.44\n'
+'nombre,cajones,precio\nLima,100,32.2\nNaranja,50,91.1\nCaqui,150,103.44\nMandarina,200,51.23\nDurazno,95,40.37\nMandarina,50,65.1\nNaranja,100,70.44\n'
 >>> print(data)
 nombre,cajones,precio
-"Lima",100,32.20
-"Naranja",50,91.10
-"Caqui",150,83.44
-"Mandarina",200,51.23
-"Durazno",95,40.37
-"Mandarina",50,65.10
-"Naranja",100,70.44
+Lima,100,32.2
+Naranja,50,91.1
+Caqui,150,103.44
+Mandarina,200,51.23
+Durazno,95,40.37
+Mandarina,50,65.1
+Naranja,100,70.44
 >>>
 ```
 
@@ -131,8 +131,8 @@ Para leer un archivo línea por línea, usá un ciclo for como este:
             print(line, end = '')
 
 nombre,cajones,precio
-"Lima",100,32.2
-"Naranja",50,91.1
+Lima,100,32.2
+Naranja,50,91.1
 ...
 >>>
 ```
@@ -149,8 +149,8 @@ En ciertas ocasiones, puede pasar que quieras leer una sola línea de texto (por
 >>> for line in f:
         print(line, end = '')
 
-"Lima",100,32.20
-"Naranja",50,91.10
+Lima,100,32.2
+Naranja,50,91.1
 ...
 >>> f.close()
 >>>
@@ -169,8 +169,8 @@ Una vez que estés leyendo un archivo línea a línea, podés hacer otras operac
         row = line.split(',')
         print(row)
 
-['"Lima"', '100', '32.20\n']
-['"Naranja"', '50', '91.10\n']
+['Lima', '100', '32.2\n']
+['Naranja', '50', '91.1\n']
 ...
 >>> f.close()
 ```
@@ -198,11 +198,11 @@ Acordate de guardar tu archivo en el directorio `Clase02`; vamos a volver a trab
 El archivo `../Data/precios.csv` contiene una serie de líneas con precios de venta de cajones en el mercado al que va el camión. El archivo se ve así:
 
 ```csv
-"Lima",40.22
-"Uva",24.85
-"Ciruela",44.85
-"Cereza",11.27
-"Frutilla",53.72
+Lima,40.22
+Uva,24.85
+Ciruela,44.85
+Cereza,11.27
+Frutilla,53.72
 ...
 ```
 

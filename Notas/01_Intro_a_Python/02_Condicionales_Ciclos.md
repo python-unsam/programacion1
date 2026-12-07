@@ -2,7 +2,7 @@
 
 # 1.2 Variables, condicionales y ciclos
 
-En esta sección veremos tres conceptos centrales: variables, condicionales, y ciclos. Un programa es en el fondo una combinación de estos tres elementos centrales: asignaciones de variables, ramificaciones condicionales, y repeticiones cíclicas. Suponemos que ya viste estos conceptos antes, pero empecemos por ahí.
+En esta sección veremos tres conceptos centrales: variables, condicionales, y ciclos. Un programa es en el fondo una combinación de estos tres elementos centrales: asignaciones de variables, ramificaciones condicionales, y repeticiones cíclicas. Si nunca programaste, no te preocupes: los vamos a presentar desde cero.
 
 ### Variables
 
@@ -56,11 +56,12 @@ Si Python no conoce una variable porque nunca se la presentaste, te lo va a deci
 >>> nombRe
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-NameError: name 'nombRe' is not defined
+    nombRe
+NameError: name 'nombRe' is not defined. Did you mean: 'nombre'?
 >>>
 ```
 
-("Error de nomenclatura: el nombre 'nombRe' no está definido")
+("Error de nomenclatura: el nombre 'nombRe' no está definido. ¿Quisiste decir 'nombre'?")
 
 Es importante que trates de entender estos mensajes. Programar es un diálogo entre el intérprete y vos. No tomes el mensaje de error como un simple "no funciona". En ese mensaje está la semilla de la solución. 
 
@@ -87,7 +88,7 @@ Notá que asignamos distintos tipos de valores a la misma variable. Decimos que 
 
 
 ### Booleanos (bool)
-Uno de los tipos de datos más importes es el booleano.
+Uno de los tipos de datos más importantes es el booleano.
 
 Las variables booleanas se llaman así en honor al lógico inglés [George Boole](https://es.wikipedia.org/wiki/George_Boole). Pueden tomar dos valores: `True` o `False` (verdadero o falso).
 
@@ -118,7 +119,9 @@ Internamente, los booleanos son evaluados como enteros con valores `1`, `0`.
 >>> c = 4 + True # 5
 >>> d = False
 >>> if d == 0:
->>>     print('d es False')
+...     print('d es False')
+...
+d es False
 ```
 
 *No escribas código basado en esta convención. Sería bastante extraño.*
@@ -131,7 +134,7 @@ Habrás notado que `True` y `False` se escriben con mayúscula. Son _palabras re
 >>> True = 100
   File "<stdin>", line 1
     True = 100
-    ^
+    ^^^^
 SyntaxError: cannot assign to True
 ```
 ("Error sintáctico: no puedo asignar [un valor] a True")
@@ -204,7 +207,7 @@ El comando `else` define un bloque que sólo se ejecutará si la condición del 
 ...     print('Gana otra')
 ... else:
 ...     print('Gana una')
-Gana una
+Gana otra
 ```
 
 _Nota_: si este fragmento de código no funciona como esperás, revisá los valores guardados en `una` y `otra`. 
@@ -257,22 +260,27 @@ Para ejecutar una porción de código reiteradamente mientras ciertas condicione
 >>> while una < otra:
 ...     una = una + 1
 ...     print(una)
-... print('una:', una, 'otra:', otra)
+...
+4
+5
+6
+>>> print('una:', una, 'otra:', otra)
+una: 6 otra: 6
 ```
 
-Los comandos indentados debajo del `while` se van a a ejecutar mientras la condición del `while` sea verdadera (`True`). Cuando esta condición sea falsa, ese bloque indentado no se ejecutará más y la ejecución continuará con el código que sigue.
+Los comandos indentados debajo del `while` se van a ejecutar mientras la condición del `while` sea verdadera (`True`). Cuando esta condición sea falsa, ese bloque indentado no se ejecutará más y la ejecución continuará con el código que sigue.
 
 
 ### Indentación
 
 La indentación se usa para marcar grupos de comandos que van juntos.
-Considerá el ejemplo anterior:
+Considerá el ejemplo anterior, escrito sin los símbolos del intérprete:
 
 ```python
->>> while una < otra:
-...     una = una + 1
-...     print(una)
-... print('una:',una,'otra:',otra)
+while una < otra:
+    una = una + 1
+    print(una)
+print('una:', una, 'otra:', otra)
 ```
 
 La indentación agrupa los comandos siguientes como las operaciones a repetir:
@@ -300,7 +308,80 @@ El único requisito del intérprete de Python es que la indentación dentro de u
 ...         print(una)
 ```
 
-Ahora que sabés como manejar  variables, condicionales, y ciclos en Python en la próxima sección vamos a usarlos para escribir algunos programas simples.
+### Ciclo `for`
+
+El `while` repite un bloque mientras se cumpla una condición. Muchas veces, en cambio, lo que querés es recorrer uno por uno los elementos de una colección: las letras de una palabra o los valores de una lista. Para eso está el comando `for`.
+
+```python
+>>> for fruta in ['Pera', 'Banana', 'Kiwi']:
+...     print(fruta)
+...
+Pera
+Banana
+Kiwi
+```
+
+Entre corchetes escribimos una *lista* de valores (las vas a estudiar en detalle en la [sección 1.7](07_Listas.md)). En cada vuelta del ciclo, la variable `fruta` toma el siguiente valor de la lista y se ejecuta el bloque indentado. Cuando no quedan más valores, el ciclo termina.
+
+Lo mismo funciona con una cadena de caracteres (un texto entre comillas): el `for` la recorre letra por letra.
+
+```python
+>>> for c in 'hola':
+...     print(c)
+...
+h
+o
+l
+a
+```
+
+#### La función `range()`
+
+Para repetir algo una cantidad fija de veces, o para recorrer números, se usa `range()`, que genera una sucesión de números enteros:
+
+* `range(n)` va de `0` a `n-1`: son `n` números y el `n` no se incluye.
+* `range(desde, hasta)` va de `desde` a `hasta-1`.
+* `range(desde, hasta, paso)` avanza de a `paso`. Con un paso negativo cuenta hacia atrás: `range(10, 0, -3)` da 10, 7, 4 y 1.
+
+```python
+>>> for i in range(4):
+...     print(i)
+...
+0
+1
+2
+3
+>>> for i in range(2, 5):
+...     print(i)
+...
+2
+3
+4
+>>> for i in range(0, 10, 3):
+...     print(i)
+...
+0
+3
+6
+9
+```
+
+Fijate que el valor `hasta` nunca se incluye.
+
+Un uso típico es ir acumulando un resultado. Este ciclo suma los números del 1 al 4:
+
+```python
+>>> suma = 0
+>>> for n in range(1, 5):
+...     suma = suma + n
+...
+>>> suma
+10
+```
+
+¿Cuándo usar cada uno? El `for` es la opción natural cuando sabés de antemano qué valores vas a recorrer. El `while`, cuando la repetición depende de una condición y no sabés cuántas vueltas va a hacer falta dar (como en el problema del obelisco de la próxima sección).
+
+Ahora que sabés cómo manejar variables, condicionales y ciclos en Python en la próxima sección vamos a usarlos para escribir algunos programas simples.
 
 
 

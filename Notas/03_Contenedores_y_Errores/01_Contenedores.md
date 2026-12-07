@@ -16,7 +16,7 @@ Si elegimos bien la forma en que representamos los objetos de la vida real dentr
 En Python hay tres opciones principales para elegir contenedores de datos.
 
 * Listas - Secuencias ordenadas de datos.
-* Diccionarios - Datos no ordenados.
+* Diccionarios - Datos a los que se accede por clave (y no por posición).
 * Conjuntos - Colección no ordenada de elementos únicos.
 
 ### Listas como contenedores
@@ -26,13 +26,13 @@ Por ejemplo, una lista de tuplas.
 
 ```python
 camion = [
-    ('Pera', 100, 490.1),
-    ('Naranja', 50, 91.3),
-    ('Limon', 150, 83.44)
+    ('Lima', 100, 32.2),
+    ('Naranja', 50, 91.1),
+    ('Caqui', 150, 103.44)
 ]
 
-camion[0]            # ('Pera', 100, 490.1)
-camion[2]            # ('Limon', 150, 83.44)
+camion[0]            # ('Lima', 100, 32.2)
+camion[2]            # ('Caqui', 150, 103.44)
 ```
 
 #### Construcción de una lista
@@ -115,10 +115,10 @@ Nota: Si probás estos comandos en el archivo `../Data/precios.csv`, vas a ver q
 Podés verificar si una clave existe:
 
 ```python
-if key in d:
-    # YES
+if clave in d:
+    # la clave está
 else:
-    # NO
+    # la clave no está
 ```
 
 ### Claves compuestas
@@ -155,11 +155,11 @@ citricos = { 'Naranja','Limon','Mandarina' }
 citricos = set(['Naranja', 'Limon', 'Mandarina'])
 ```
 
-Los conjuntos son útiles para evaluar pertenencia.
+Los conjuntos son útiles para evaluar pertenencia. Como no tienen orden, al mostrarlos los elementos pueden aparecer en un orden distinto del que usaste al crearlos.
 
 ```python
 >>> citricos
-set(['Naranja', 'Limon', 'Mandarina'])
+{'Naranja', 'Limon', 'Mandarina'}
 >>> 'Naranja' in citricos
 True
 >>> 'Manzana' in citricos
@@ -191,7 +191,7 @@ A - B                 # Diferencia de conjuntos
 
 ## Ejercicios
 
-En estos ejercicios, vas a empezar a construir un programa más largo. Trabajá en el archivo `ejercicios_python/Clase02/informe.py`.
+En estos ejercicios, vas a empezar a construir un programa más largo. Trabajá en el archivo `ejercicios_python/Clase03/informe.py`, que vas a crear en el primer ejercicio.
 
 ### Ejercicio 3.1: Lista de tuplas
 El archivo `../Data/camion.csv` contiene la lista de cajones cargados en un camión.  En el [Ejercicio 2.9](../02_Estructuras_y_Funciones/04_Funciones.md#ejercicio-29-funciones-de-la-biblioteca) escribiste una función `costo_camion(nombre_archivo)` que leía el archivo y realizaba un cálculo.
@@ -248,7 +248,7 @@ Experimentá con tu función interactivamente (acordate de que primero tenés qu
 ```python
 >>> camion = leer_camion('../Data/camion.csv')
 >>> camion
-[('Lima', 100, 32.2), ('Naranja', 50, 91.1), ('Limon', 150, 83.44), ('Mandarina', 200, 51.23),('Durazno', 95, 40.37), ('Mandarina', 50, 65.1), ('Naranja', 100, 70.44)]
+[('Lima', 100, 32.2), ('Naranja', 50, 91.1), ('Caqui', 150, 103.44), ('Mandarina', 200, 51.23), ('Durazno', 95, 40.37), ('Mandarina', 50, 65.1), ('Naranja', 100, 70.44)]
 >>>
 >>> camion[0]
 ('Lima', 100, 32.2)
@@ -279,7 +279,7 @@ También podés reescribir el último ciclo for usando un comando como éste:
 >>>
 ```
 
-*Observación: la instrucción `+=` es una abreviación. Poner `a += b` es equivalente a poner `a = a + b`*
+*Observación: como viste en la sección 2.4, la instrucción `+=` es una abreviación. Poner `a += b` es equivalente a poner `a = a + b`*
 
 ### Ejercicio 3.2: Lista de diccionarios
 Tomá la función que escribiste en el ejercicio anterior y modificala para representar cada cajón del camión con un diccionario en vez de una tupla. En este diccionario usá los campos "nombre", "cajones" y "precio" para representar las diferentes columnas del archivo de entrada.
@@ -289,7 +289,7 @@ Experimentá con esta función nueva igual que en el ejercicio anterior.
 ```python
 >>> camion = leer_camion('../Data/camion.csv')
 >>> camion
-[{'nombre': 'Lima', 'cajones': 100, 'precio': 32.2}, {'nombre': 'Naranja', 'cajones': 50, 'precio': 91.1}, {'nombre': 'Limon', 'cajones': 150, 'precio': 83.44}, {'nombre': 'Mandarina', 'cajones': 200, 'precio': 51.23}, {'nombre': 'Durazno', 'cajones': 95, 'precio': 40.37}, {'nombre': 'Mandarina', 'cajones': 50, 'precio': 65.1}, {'nombre': 'Naranja', 'cajones': 100, 'precio': 70.44}]
+[{'nombre': 'Lima', 'cajones': 100, 'precio': 32.2}, {'nombre': 'Naranja', 'cajones': 50, 'precio': 91.1}, {'nombre': 'Caqui', 'cajones': 150, 'precio': 103.44}, {'nombre': 'Mandarina', 'cajones': 200, 'precio': 51.23}, {'nombre': 'Durazno', 'cajones': 95, 'precio': 40.37}, {'nombre': 'Mandarina', 'cajones': 50, 'precio': 65.1}, {'nombre': 'Naranja', 'cajones': 100, 'precio': 70.44}]
 >>> camion[0]
 {'nombre': 'Lima', 'cajones': 100, 'precio': 32.2}
 >>> camion[1]
@@ -307,18 +307,18 @@ Experimentá con esta función nueva igual que en el ejercicio anterior.
 
 Fijate que acá los distintos campos para cada entrada se acceden a través de claves en vez de la posición en la lista. Muchas veces preferimos esto porque el código resulta más fácil de leer. Tanto para otras personas como para tu yo del futuro.
 
-Mirar diccionarios y listas muy grandes puede ser un lío. Para limpiar el output para debuguear, probá la función `pprint` (Pretty-print) que le da un formato más sencillo de interpretar.
+Mirar diccionarios y listas muy grandes puede ser un lío. Para limpiar el output para debuguear, probá la función `pprint` (Pretty-print) que le da un formato más sencillo de interpretar (fijate que, además, muestra las claves de cada diccionario ordenadas alfabéticamente).
 
 ```python
 >>> from pprint import pprint
 >>> pprint(camion)
-[{'nombre': 'Lima', 'precio': 32.2, 'cajones': 100},
-    {'nombre': 'Naranja', 'precio': 91.1, 'cajones': 50},
-    {'nombre': 'Limon', 'precio': 83.44, 'cajones': 150},
-    {'nombre': 'Mandarina', 'precio': 51.23, 'cajones': 200},
-    {'nombre': 'Durazno', 'precio': 40.37, 'cajones': 95},
-    {'nombre': 'Mandarina', 'precio': 65.1, 'cajones': 50},
-    {'nombre': 'Naranja', 'precio': 70.44, 'cajones': 100}]
+[{'cajones': 100, 'nombre': 'Lima', 'precio': 32.2},
+ {'cajones': 50, 'nombre': 'Naranja', 'precio': 91.1},
+ {'cajones': 150, 'nombre': 'Caqui', 'precio': 103.44},
+ {'cajones': 200, 'nombre': 'Mandarina', 'precio': 51.23},
+ {'cajones': 95, 'nombre': 'Durazno', 'precio': 40.37},
+ {'cajones': 50, 'nombre': 'Mandarina', 'precio': 65.1},
+ {'cajones': 100, 'nombre': 'Naranja', 'precio': 70.44}]
 >>>
 ```
 
@@ -385,7 +385,7 @@ Una vez que hayas escrito tu función `leer_precios()`, testeala interactivament
 ### Ejercicio 3.4: Balances
 Supongamos que los precios en `camion.csv` son los precios pagados al productor de frutas mientras que los precios en `precios.csv` son los precios de venta en el lugar de descarga del camión.
 
-Ahora vamos calcular el balance del negocio: juntá todo el trabajo que hiciste recién en tu programa `informe.py` (usando las funciones `leer_camion()` y `leer_precios()`) y completá el programa para que con los precios del camión ([Ejercicio 3.2](../03_Contenedores_y_Errores/01_Contenedores.md#ejercicio-32-lista-de-diccionarios)) y los de venta en el negocio ([Ejercicio 3.3](../03_Contenedores_y_Errores/01_Contenedores.md#ejercicio-33-diccionarios-como-contenedores)) calcule lo que costó el camión, lo que se recaudó con la venta, y la diferencia. ¿Hubo ganancia o pérdida? El programa debe imprimir por pantalla un balance con estos datos.
+Ahora vamos a calcular el balance del negocio: juntá todo el trabajo que hiciste recién en tu programa `informe.py` (usando las funciones `leer_camion()` y `leer_precios()`) y completá el programa para que con los precios del camión ([Ejercicio 3.2](../03_Contenedores_y_Errores/01_Contenedores.md#ejercicio-32-lista-de-diccionarios)) y los de venta en el negocio ([Ejercicio 3.3](../03_Contenedores_y_Errores/01_Contenedores.md#ejercicio-33-diccionarios-como-contenedores)) calcule lo que costó el camión, lo que se recaudó con la venta, y la diferencia. ¿Hubo ganancia o pérdida? El programa debe imprimir por pantalla un balance con estos datos.
 
 Ayuda: hubo una ganancia de algo más de quince mil pesos.
 

@@ -24,6 +24,8 @@ PS ...\Clase03> py ../Clase01/rebotes.py
 10 0.6047
 ```
 
+En este ejemplo usamos una terminal de Windows, donde el comando es `py`. En Linux y Mac, usá `python3` en su lugar (por ejemplo, `python3 ../Clase01/rebotes.py`).
+
 Fijate que estamos en la carpeta de la clase 3 (`\Clase03>`) y le estamos pidiendo a Python que ejecute el script `rebotes.py` que hiciste en la clase 1, y que está en ese directorio (`../Clase01/rebotes.py`). La salida es el resultado de esa ejecución.
 
 Ahora vamos a darle un poco más de flexibilidad a `rebotes.py`.
@@ -33,7 +35,7 @@ Escribí el siguiente código y guardalo con el nombre `parametros.py`
 ```python
 import sys
 
-print (sys.argv)
+print(sys.argv)
 ```
 
 Ahora ejecutalo desde la línea de comandos con
@@ -49,10 +51,9 @@ PS ...\Clase03> py parametros.py uno dos tres
 ['parametros.py', 'uno', 'dos', 'tres']
 ```
 
-Sin entrar en detalles, lo que hace el script es imprimir una variable (`sys.argv` del módulo `sys`). Esa variable es una lista (por eso los corchetes en la salida `['parametros.py']`) y esa lista contiene los parámetros que le dimos a Python al invocarlo (`
-['parametros.py', 'uno', 'dos', 'tres']`). Notá que el primer parámetro en la lista (con índice `0`) es el nombre del script a ejecutar.
+Sin entrar en detalles, lo que hace el script es imprimir una variable (`sys.argv` del módulo `sys`). Esa variable es una lista (por eso los corchetes en la salida `['parametros.py']`) y esa lista contiene los parámetros que le dimos a Python al invocarlo (`['parametros.py', 'uno', 'dos', 'tres']`). Notá que el primer parámetro en la lista (con índice `0`) es el nombre del script a ejecutar.
 
-Esto es interesante porque implica que un script puede acceder a los parámatros que hayas escrito en la línea de comandos, incluso a su propio nombre. 
+Esto es interesante porque implica que un script puede acceder a los parámetros que hayas escrito en la línea de comandos, incluso a su propio nombre. 
 
 Cambiemos este pequeño script para que haga un cálculo con los parámetros que le pases:
 
@@ -62,12 +63,12 @@ import sys
 param1 = int(sys.argv[1])
 param2 = int(sys.argv[2])
 
-print (param1 * param2)
+print(param1 * param2)
 ```
 
 Y volvé a probarlo como antes.
 
-No funciona, verdad ? Porqué ? Que dice el Traceback ? (probálo!). Dice que hubo una excepción de tipo `ValueError` porque la función `int()` no puede interpretar la cadena `uno` y por lo tanto el script se detiene.
+No funciona, ¿verdad? ¿Por qué? ¿Qué dice el traceback? (¡Probalo!) Dice que hubo una excepción de tipo `ValueError` porque la función `int()` no puede interpretar la cadena `uno` y por lo tanto el script se detiene.
 
 Podríamos evitar que esta excepción detenga el programa, pero por ahora no compliquemos el script, y pasémosle parámetros que pueda usar:
 
@@ -88,20 +89,20 @@ Usando estas ideas, modificá `rebotes.py` para que la altura inicial de la pelo
 5 23.328
 6 13.9968
 7 8.3981
-8 5.0389
+8 5.0388
 9 3.0233
 10 1.814
 ```
 
-Atención a la forma de invocar el script ! 
-Qué acaba de pasar acá ? Qué hemos hecho: hemos "exportado" una función escrita en Python y ahora la podemos invocar desde la línea de comandos pasándole los parámetros necesarios. Poderoso!
+¡Atención a la forma de invocar el script!
+¿Qué acaba de pasar acá? Hicimos que el script reciba parámetros: ahora lo podemos invocar desde la línea de comandos pasándole los datos necesarios. ¡Poderoso!
 
 
-Esta modificación para recibir parámetros desde la línea de comandos tiene una ventaja y una desventaja. La ventaja esta clara. La desventaja tal vez también: ahora _es obligatorio_ pasarle parámetros por línea de comandos. 
+Esta modificación para recibir parámetros desde la línea de comandos tiene una ventaja y una desventaja. La ventaja está clara. La desventaja tal vez también: ahora _es obligatorio_ pasarle parámetros por línea de comandos. 
 
-En general, los programas tienen cierto comportamiento si uno les pide que hagan algo en particular, y otro comportamiento si uno no les pide nada (por ejemplo, en el caso de `zip` que usamos en la clase 1, si no le pedimos que haga nada en particular nos dá una ayuda)
+En general, los programas tienen cierto comportamiento si les pedimos que hagan algo en particular, y otro comportamiento si no les pedimos nada (por ejemplo, en el caso de `unzip` que usamos en la clase 1, si no le pedimos que haga nada en particular nos da una ayuda).
 
-Podemos lograr este comportamiento midiendo la longitud de la lista `sys.argv`, o checkeando que cumpla ciertas características.
+Podemos lograr este comportamiento midiendo la longitud de la lista `sys.argv`, o chequeando que cumpla ciertas características.
 
 ### Ejercicio 3.10: Parámetros por omisión
 Antes de asignar un valor a la altura inicial de la pelota, medí la longitud de la lista de parámetros. Si _omitimos_ pasarle el parámetro para la altura inicial, que use el valor por omisión de 100 metros. Si le pasamos una altura, entonces que use ésa. 
@@ -145,7 +146,7 @@ costo = costo_camion(nombre_archivo)
 print('Costo total:', costo)
 ```
 
-Como vimos antes, `sys.argv` es una lista que contiene los argumentos que le pasamos al script al momento de llamarlo desde la línea de comandos (si es que le pasamos alguno). Por ejemplo, desde una terminal de Unix (en Windows es similar), para correr nuestro programa y que procese el mismo archivo podríamos escribir:
+Como vimos antes, `sys.argv` es una lista que contiene los argumentos que le pasamos al script al momento de llamarlo desde la línea de comandos (si es que le pasamos alguno). Por ejemplo, desde una terminal de Unix (en Windows es similar, con `py` en lugar de `python3`), para correr nuestro programa y que procese el mismo archivo podríamos escribir:
 
 ```bash
 bash $ python3 camion_commandline.py ../Data/camion.csv

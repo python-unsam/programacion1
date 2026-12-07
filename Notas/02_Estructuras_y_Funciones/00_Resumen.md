@@ -3,7 +3,7 @@
 # 2. Estructuras y funciones
 Esta clase comenzamos a utilizar un entorno de desarrollo integrado (IDE). 
 
-Para escribir programas útiles, necesitamos aprender a trabajar con algunas estructuras de datos un poco más complejas. En esta clase introducimos las estructuras de datos elementales de Python que nos faltan: tuplas, conjuntos y diccionarios y profundizamos un poco más en las listas y sus usos. También comenzamos a ver cómo estructurar el código usando funciones y a leer archivos.
+Para escribir programas útiles, necesitamos aprender a trabajar con algunas estructuras de datos un poco más complejas. En esta clase introducimos dos estructuras de datos elementales de Python: las tuplas y los diccionarios (los conjuntos los vamos a ver en la próxima unidad), y profundizamos un poco más en las listas y sus usos. También comenzamos a ver cómo estructurar el código usando funciones y a leer archivos.
 
 
 

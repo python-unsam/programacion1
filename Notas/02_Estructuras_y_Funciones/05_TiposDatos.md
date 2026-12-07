@@ -17,14 +17,14 @@ Algo ya sabemos sobre estos tipos de datos por la clase anterior.
 ### Tipo None
 
 ```python
-email_address = None
+email = None
 ```
 
 `None` suele utilizarse como un comodín para reservar el lugar para un valor opcional o faltante. En los condicionales, evalúa como `False`.
 
 ```python
-if email_address:
-    send_email(email_address, msg)
+if email:
+    enviar_email(email, mensaje)
 ```
 
 ### Estructuras de datos
@@ -67,7 +67,7 @@ El contenido de las tuplas no puede ser modificado.
 
 ```python
 >>> s[1] = 75
-TypeError: object does not support item assignment
+TypeError: 'tuple' object does not support item assignment
 ```
 
 Podés, sin embargo, hacer una nueva tupla basada en el contenido de otra, que no es lo mismo que modificar el contenido.
@@ -101,7 +101,7 @@ El número de variables a la izquierda debe ser consistente con la estructura de
 nombre, cajones = s     # ERROR
 Traceback (most recent call last):
 ...
-ValueError: too many values to unpack
+ValueError: too many values to unpack (expected 2, got 3)
 ```
 
 ### Tuplas vs. Listas
@@ -111,7 +111,7 @@ Las tuplas parecieran ser listas de solo-lectura. Sin embargo, las tuplas suelen
 ```python
 record = ('Manzanas', 100, 490.1)                # Una tupla representando un registro dentro de un pedido de frutas
 
-symbols = [ 'Manzanas', 'Peras', 'Mandarinas' ]  # Una lista representando tres frutas diferentes.
+frutas = [ 'Manzanas', 'Peras', 'Mandarinas' ]   # Una lista representando tres frutas diferentes.
 ```
 
 ### Diccionarios
@@ -132,9 +132,9 @@ Para obtener el valor almacenado en un diccionario usamos las claves.
 
 ```python
 >>> print(s['fruta'], s['cajones'])
-Manzanas 100
+Manzana 100
 >>> s['precio']
-490.10
+490.1
 >>>
 ```
 
@@ -218,12 +218,14 @@ Las tuplas son de sólo lectura. Verificalo tratando de cambiar el número de ca
 ```python
 >>> t[1] = 75
 Traceback (most recent call last):
-    File "<stdin>", line 1, in <module>
+  File "<stdin>", line 1, in <module>
+    t[1] = 75
+    ~^^^
 TypeError: 'tuple' object does not support item assignment
 >>>
 ```
 
-Aunque no podés cambiar al tupla, sí podés reemplazar la tupla por una nueva.
+Aunque no podés cambiar la tupla, sí podés reemplazar la tupla por una nueva.
 
 ```python
 >>> t = (t[0], 75, t[2])
@@ -266,7 +268,7 @@ Una alternativa a la tupla es un diccionario.
         'precio'  : float(fila[2])
     }
 >>> d
-{'nombre': 'Lima', 'cajones': 100, 'precio': 32.2 }
+{'nombre': 'Lima', 'cajones': 100, 'precio': 32.2}
 >>>
 ```
 
@@ -284,7 +286,7 @@ Compará este ejemplo con el mismo cálculo hecho con tuplas más arriba. Cambi�
 ```python
 >>> d['cajones'] = 75
 >>> d
-{'nombre': 'Lima', 'cajones': 75, 'precio': 32.2 }
+{'nombre': 'Lima', 'cajones': 75, 'precio': 32.2}
 >>>
 ```
 
@@ -294,7 +296,7 @@ A diferencia de las tuplas, los diccionarios se pueden modificar libremente. Agr
 >>> d['fecha'] = (14, 8, 2020)
 >>> d['cuenta'] = 12345
 >>> d
-{'nombre': 'Lima', 'cajones': 75, 'precio':32.2, 'fecha': (14, 8, 2020), 'cuenta': 12345}
+{'nombre': 'Lima', 'cajones': 75, 'precio': 32.2, 'fecha': (14, 8, 2020), 'cuenta': 12345}
 >>>
 ```
 
@@ -319,7 +321,7 @@ Probá esta variante:
 >>> for k in d:
         print(k, '=', d[k])
 
-nombre = 'Lima'
+nombre = Lima
 cajones = 75
 precio = 32.2
 fecha = (14, 8, 2020)
@@ -327,12 +329,12 @@ cuenta = 12345
 >>>
 ```
 
-Una manera más elegante de trabajar con claves y valores simultáneamente es usar el método `items()`. Esto te devuelve una lista de tuplas de la forma `(clave,valor)` sobre la que podés iterar.
+Una manera más elegante de trabajar con claves y valores simultáneamente es usar el método `items()`. Esto te devuelve una colección de tuplas de la forma `(clave, valor)` (de tipo `dict_items`, que se parece a una lista) sobre la que podés iterar.
 
 ```python
 >>> items = d.items()
 >>> items
-dict_items([('nombre', 'Lima'), ('cajones', 75), ('precio', 32.2), ('fecha', (14, 8, 2020))])
+dict_items([('nombre', 'Lima'), ('cajones', 75), ('precio', 32.2), ('fecha', (14, 8, 2020)), ('cuenta', 12345)])
 >>> for k, v in d.items():
         print(k, '=', v)
 
@@ -340,6 +342,7 @@ nombre = Lima
 cajones = 75
 precio = 32.2
 fecha = (14, 8, 2020)
+cuenta = 12345
 >>>
 ```
 

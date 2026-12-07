@@ -47,11 +47,11 @@ El *retorno de carro* (código '\r') mueve el cursor al comienzo de la línea pe
 
 ### Representación en memoria de las cadenas
 
-Las cadenas se representan en Python asociando a cada caracter un número entero o código [Unicode](https://unicode.org/charts). Es posible definir un caracter usando su código y códigos de escape como `s = '\U0001D120'` para la clave de sol.
+Las cadenas se representan en Python asociando a cada caracter un número entero o código [Unicode](https://unicode.org/charts). Es posible definir un caracter usando su código y códigos de escape como `s = '\U0001D11E'` para la clave de sol.
 
 ### Indexación de cadenas
 
-Las cadenas funcionan como los vectores multidimensionales en matemática, permitiendo el acceso a los caracteres individuales. El índice comienza a contar en cero. Los índices negativos se usan para especificar una posición respecto al final de la cadena.
+Una cadena es una secuencia de caracteres, y podés acceder a cada caracter individual. El índice comienza a contar en cero. Los índices negativos se usan para especificar una posición respecto al final de la cadena.
 
 ```python
 a = 'Hello world'
@@ -149,7 +149,9 @@ Una vez creados, su valor no puede ser cambiado.
 >>> s = 'Hello World'
 >>> s[1] = 'a' # Intento cambiar la 'e' por una 'a'
 Traceback (most recent call last):
-File "<stdin>", line 1, in <module>
+  File "<stdin>", line 1, in <module>
+    s[1] = 'a' # Intento cambiar la 'e' por una 'a'
+    ~^^^
 TypeError: 'str' object does not support item assignment
 >>>
 ```
@@ -184,8 +186,13 @@ Las f-Strings son cadenas en las que ciertas expresiones son formateadas
 >>>
 ```
 
-**Nota: Esto requiere Python 3.6 o uno más nuevo.**
-El significado de los códigos lo veremos más adelante.
+Lo que va después de los dos puntos es un *código de formato*, que indica cómo mostrar el valor. Por ahora alcanza con estos:
+
+* `{cajones:10d}`: un entero (`d`) ocupando 10 lugares, alineado a la derecha.
+* `{precio:10.2f}`: un float (`f`) ocupando 10 lugares, con 2 decimales. Con `{precio:0.2f}` usa solo los lugares necesarios.
+* `{nombre:>10s}` y `{nombre:<10s}`: una cadena (`s`) ocupando 10 lugares, alineada a la derecha (`>`) o a la izquierda (`<`).
+
+Los veremos con más detalle más adelante.
 
 ## Ejercicios
 
@@ -204,7 +211,7 @@ Comencemos definiendo una cadena que contiene una lista de frutas así:
 ```
 
 ### Ejercicio 1.14: Extraer caracteres individuales y subcadenas
-Los strings son vectores de caracteres. Tratá de extraer algunos carateres:
+Los strings son secuencias de caracteres. Tratá de extraer algunos caracteres:
 
 ```python
 >>> frutas[0]
@@ -226,6 +233,8 @@ Como ya dijimos, en Python los strings son sólo de lectura. Verificá esto trat
 >>> frutas[0] = 'm'
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
+    frutas[0] = 'm'
+    ~~~~~~^^^
 TypeError: 'str' object does not support item assignment
 >>>
 ```
@@ -278,7 +287,7 @@ True
 *¿Por qué la verificación de `'nana'` dió `True`?*
 
 ### Ejercicio 1.17: Iteración sobre cadenas
-Usá el comando `for` para iterar sobre los caracteres de una cadena.
+Usá el comando `for` (lo viste en la [sección 1.2](02_Condicionales_Ciclos.md#ciclo-for)) para iterar sobre los caracteres de una cadena.
 
 ```python
 >>> cadena = "Ejemplo con for"
@@ -317,10 +326,10 @@ En el intérprete interactivo experimentá con algunos de los métodos de cadena
 >>>
 ```
 
-Recordá, las cadenas son siempre de sólo lectura. Si querés guardar el resultado de una operación, vas a necesitás asignárselo a una variable:
+Recordá, las cadenas son siempre de sólo lectura. Si querés guardar el resultado de una operación, vas a necesitar asignárselo a una variable:
 
 ```python
->>> lowersyms = frutas.lower()
+>>> frutas_min = frutas.lower()
 >>>
 ```
 
@@ -335,7 +344,7 @@ Probá algunas más:
 >>> frutas
 ?
 >>> nombre = '   Naranja   \n'
->>> nombre = nombre.strip()    # Remove surrounding whitespace
+>>> nombre = nombre.strip()    # Saca los espacios del principio y del final
 >>> nombre
 ?
 >>>
@@ -355,7 +364,7 @@ Para hacer eso, usá una f-string. Por ejemplo:
 >>>
 ```
 
-Modificá el programa `hipoteca.py` del [Ejercicio 1.11](../01_Intro_a_Python/04_Numeros.md#ejercicio-111-hipoteca-ajustado) de la sección anterior para que escriba su salida usando f-strings. Tratá de hacer que la salida quede bien alineada.
+Modificá el programa `hipoteca.py` del [Ejercicio 1.11](../01_Intro_a_Python/04_Numeros.md#ejercicio-111-hipoteca-ajustada) de la sección anterior para que escriba su salida usando f-strings. Tratá de hacer que la salida quede bien alineada.
 
 
 ### Ejercicio 1.21: Expresiones regulares
@@ -408,10 +417,9 @@ Si al presionar tab no pasa nada, podés volver al viejo uso de la función `dir
 >>> help(s.upper)
 Help on built-in function upper:
 
-upper(...)
-    S.upper() -> string
+upper() method of builtins.str instance
+    Return a copy of the string converted to uppercase.
 
-    Return a copy of the string S converted to uppercase.
 >>>
 ```
 

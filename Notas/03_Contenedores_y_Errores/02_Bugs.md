@@ -12,7 +12,7 @@ Los *errores sintácticos* son los que se dan cuando escribimos incorrectamente.
 
 Un segundo tipo de error lo forman los errores *en tiempo de ejecución*, que se dan cuando el programa empieza a ejecutarse pero se produce un error durante su ejecución. Por ejemplo si le pedimos a quien usa el programa que ingrese su edad esperando un número entero e ingresa "veintiséis años", es probable que el programa dé un error. Si leemos un archivo CSV y una fila tiene datos faltantes, el programa puede dar un error. Este tipo de errores en Python generan _excepciones_ que, como vamos a ver en la Unidad 8, pueden atraparse y administrarse adecuadamente.
 
-El tercer tipo de error es el más difícil de encontrar y de entender. Son los *errores semánticos*, que se dan cuando el programa no hace lo que está diseñado para hacer. Tienen que ver con el sentido de las instrucciones. En estos casos el programa se ejecuta pero da un resultado incorrecto o inesperado. En general, la mejor forma de encontrar estos errores es correr paso a paso el código que genera un resultado inesperado, tratando de entender dónde está la falla, usando el debugger. Veremos cómo usar el debugger la clase que viene, por ahora trabajaremos de forma un poco más primitiva.
+El tercer tipo de error es el más difícil de encontrar y de entender. Son los *errores semánticos*, que se dan cuando el programa no hace lo que está diseñado para hacer. Tienen que ver con el sentido de las instrucciones. En estos casos el programa se ejecuta pero da un resultado incorrecto o inesperado. En general, la mejor forma de encontrar estos errores es correr paso a paso el código que genera un resultado inesperado, tratando de entender dónde está la falla, usando el debugger. Veremos cómo usar el debugger en la Unidad 5; por ahora trabajaremos de forma un poco más primitiva.
 
 ## Debuggear a mano
 
@@ -24,19 +24,25 @@ Si el intérprete te da un mensaje de error, estás en el caso más fácil. Lo p
 ```bash
 python3 blah.py
 Traceback (most recent call last):
-  File "blah.py", line 13, in ?
+  File "blah.py", line 13, in <module>
     foo()
+    ~~~^^
   File "blah.py", line 10, in foo
     bar()
+    ~~~^^
   File "blah.py", line 7, in bar
     spam()
+    ~~~~^^
   File "blah.py", line 4, in spam
     x.append(3)
+    ^^^^^^^^
 AttributeError: 'int' object has no attribute 'append'
 ```
 La última línea dice algo así como "el objeto `int` no tiene un atributo `append` "- lo cual es obvio, pero ¿cómo llegamos ahí?
 
 La última línea es el motivo concreto del error.
+
+Las versiones recientes de Python, además, marcan con `~` y `^` la parte exacta de cada línea que está involucrada en el error.
 
 Las líneas anteriores te dicen el camino que siguió el programa hasta llegar al error. En este caso: el error ocurrió en `x.append(3)` en la línea 4, dentro de la función `spam` del módulo `"blah.py"`, que fue llamado por la función `bar` en la línea 7 del mismo archivo, que fue llamada por... y así siguiendo. 
 En este caso en particular, la pregunta es: es  `x` efectivamente un objeto que implementa el método `.append()` ?  Hay que revisar el programa.
@@ -52,16 +58,20 @@ Si usás Python desde la línea de comandos, podés usarlo pasándole un `-i` co
 ```bash
 python3 -i blah.py
 Traceback (most recent call last):
-  File "blah.py", line 13, in ?
+  File "blah.py", line 13, in <module>
     foo()
+    ~~~^^
   File "blah.py", line 10, in foo
     bar()
+    ~~~^^
   File "blah.py", line 7, in bar
     spam()
+    ~~~~^^
   File "blah.py", line 4, in spam
     x.append(3)
+    ^^^^^^^^
 AttributeError: 'int' object has no attribute 'append'
->>>     print( repr(x) )
+>>> print(repr(x))
 ```
 
 Este *parámetro* (el `-i`, que ya usamos antes) preserva el estado del intérprete al finalizar el script y te permite interrogarlo sobre el estado de las variables y obtener información que de otro modo perderías. En el ejemplo de recién interesa saber qué es `x` y cómo llegó a ese estado. Si estás usando un IDE esta posibilidad de interacción suele ocurrir naturalmente.
@@ -98,9 +108,9 @@ Muchas veces *asumimos* que el intérprete está haciendo algo. Si agarrás un l
 
 Estas alternativas son útiles pero un poco primitivas. La mejor forma de debuggear un programa en Python es usar el debugger.
 
-### Disenar casos de prueba
+### Diseñar casos de prueba
 
-Es mas común cometer errores en ciertas estructuras de un programa que en otras: referirse posiciones de una lista que no existen, pedir elementos de un diccionario usando una clave equivocada y devolver el resultado de una función en un tipo de datos equivocado son errores relativamente comunes.
+Es más común cometer errores en ciertas estructuras de un programa que en otras: referirse a posiciones de una lista que no existen, pedir elementos de un diccionario usando una clave equivocada y devolver el resultado de una función en un tipo de datos equivocado son errores relativamente comunes.
 
 Algunos de estos errores _no_ resultan en excepciones, ni mensajes de error por parte del intérprete sino simplemente en resultados no esperados reportados por tu script.
 
@@ -119,7 +129,7 @@ En el archivo `solucion_de_errores.py` separá las correcciones de los distintos
 #solucion_de_errores.py
 #Ejercicios de errores en el código
 #%%
-#Ejercicio 3.1. Función tiene_a()
+#Ejercicio 3.5. Función tiene_a()
 #Comentario: El error era de TAL tipo y estaba ubicado en TAL lugar.
 #    Lo corregí cambiando esto por aquello.
 #    A continuación va el código corregido
@@ -127,13 +137,13 @@ En el archivo `solucion_de_errores.py` separá las correcciones de los distintos
 ...
 
 #%%
-#Ejercicio 3.2. Función tiene_a(), nuevamente
+#Ejercicio 3.6. Función tiene_a(), nuevamente
 #Comentario: El error era de TAL tipo y estaba ubicado en TAL lugar.
 ...
 ...
 
 #%%
-#Ejercicio 3.3. Función tiene_uno()
+#Ejercicio 3.7. Función tiene_uno()
 #Comentario: El error era de TAL tipo y estaba ubicado en TAL lugar.
 ...
 ...
@@ -232,7 +242,7 @@ camion = leer_camion('../Data/camion.csv')
 pprint(camion)
 ```
 
-_Ayuda: Primero tratá de pensarlo, pero si este último se te hace muy difícil, podés mirar un poco de la teoría relacionada con esto un par de secciones más adelante ([Sección 5.4](../05_Listas/04_Objetos.md#ejemplo-de-asignación))._
+_Ayuda: Primero tratá de pensarlo, pero si este último se te hace muy difícil, podés mirar un poco de la teoría relacionada con esto más adelante, en la Unidad 5 ([Sección 5.4](../05_Listas/04_Objetos.md#ejemplo-de-asignación))._
 
 
 

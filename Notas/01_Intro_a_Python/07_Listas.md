@@ -93,7 +93,7 @@ s * 3   # [1, 2, 3, 1, 2, 3, 1, 2, 3]
 
 ### Iteradores de listas y búsqueda
 
-Usá el comando  `for` para iterar sobre los elementos de una lista.
+Usá el comando `for` (que presentamos en la [sección 1.2](02_Condicionales_Ciclos.md#ciclo-for)) para iterar sobre los elementos de una lista.
 
 ```python
 for nombre in nombres:
@@ -297,7 +297,7 @@ Usá el método `index()` para determinar la posición de la primera aparición 
 
 ```python
 >>> # Encontrar la primera aparición de 'Banana'
->>> lista_frutas
+>>> lista_frutas.index('Banana')
 4
 >>> lista_frutas[4]
 'Banana'
@@ -321,7 +321,7 @@ Borrá la primera aparición de  `'Banana'`.
 >>>
 ```
 
-Para que sepas, no hay un método que permita encontrar o borrar *todas* las apariciones de un elemento en un a lista. Más adelante veremos una forma elegante de hacerlo.
+Para que sepas, no hay un método que permita encontrar o borrar *todas* las apariciones de un elemento en una lista. Más adelante veremos una forma elegante de hacerlo.
 
 ### Ejercicio 1.26: Sorting
 ¿Querés ordenar una lista? Usá el método `sort()`. Probalo:
@@ -401,17 +401,24 @@ A pesar de que es técnicamente posible hacer una estructura de listas muy compl
 Queremos escribir títulos de libros con mayúscula inicial en cada palabra, salvo en los conectores (artículos, preposiciones y conjunciones), que van en minúscula. Completá el siguiente código para que cada palabra de la frase empiece con mayúscula, excepto las que están en la lista `conectores`. Por ejemplo, 'cien años de soledad' pasaría a ser 'Cien Años de Soledad'. Guardá tu código en el archivo `titulo.py`.
 
 ```python
->>> conectores = ['de', 'del', 'la', 'las', 'el', 'los', 'y', 'en']
->>> frase = 'cien años de soledad'
->>> palabras = frase.split()
->>> for palabra in palabras:
-        if ?
+conectores = ['de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'y', 'en']
+frase = 'cien años de soledad'
+palabras = frase.split()
+titulo = ''
+for palabra in palabras:
+    if ?
         ...
     titulo = ?
-    print(titulo)
-'Cien Años de Soledad'
->>>
+print(titulo)
 ```
+
+Al ejecutarlo debería imprimir:
+
+```
+Cien Años de Soledad
+```
+
+*Sugerencia: `palabra[0].upper() + palabra[1:]` es la misma palabra pero con la primera letra en mayúscula.*
 
 Probá tu código con 'el señor de los anillos', 'crónica de una muerte anunciada' y 'la invención de morel'. ¿Qué falla en las que empiezan con un conector? (¡no hace falta que lo resuelvas!)
 

@@ -4,13 +4,13 @@
 
 ### ¿Qué es Python?
 
-Python es un lenguaje interpretado de alto nivel. Frecuentemente se lo clasifica como lenguaje de ["scripting"](https://es.wikipedia.org/wiki/Script). La sintaxis del Python tiene elementos de lenguaje C de programación.
+Python es un lenguaje interpretado de alto nivel. Frecuentemente se lo clasifica como lenguaje de ["scripting"](https://es.wikipedia.org/wiki/Script). La sintaxis de Python tiene elementos de lenguaje C de programación.
 
 Python fue creado por Guido van Rossum a principios de la década del '90 y lo nombró así en honor de  Monty Python.
 
 ### ¿Dónde conseguir Python?
 
-Te recomendamos instalar Python 3.6 o más nuevo. En la documentación previa  hablamos sobre [cómo instalar Python para este curso](../Instalacion.md).
+Te recomendamos instalar Python 3.12 o más nuevo. En la documentación previa  hablamos sobre [cómo instalar Python para este curso](../Instalacion.md).
 
 ### ¿Para qué fue creado Python?
 
@@ -18,7 +18,7 @@ El objetivo original de su autor fue crear un lenguaje de programación con el q
 
 ### ¿Cómo ejecuto Python en mi máquina?
 
-Existen diferentes entornos en los que podés correr Python en tu computadora. Es importante saber que Python está instalado normalmente como un programa que se ejecuta desde la consola. Desde la terminal deberías poder ejecutar `python` así:
+Existen diferentes entornos en los que podés correr Python en tu computadora. Es importante saber que Python está instalado normalmente como un programa que se ejecuta desde la consola. Desde la terminal deberías poder ejecutarlo así (en Linux y Mac el comando es `python3`; en Windows, `py` o `python`):
 
 ```
 bash $ python
@@ -29,6 +29,8 @@ Type "help", "copyright", "credits" or "license" for more information.
 hello world
 >>>
 ```
+
+La primera línea muestra la versión instalada. En estos ejemplos aparecen versiones viejas; en tu computadora debería decir 3.12 o un número más grande.
 
 Si es la primera vez que ves una consola o terminal, sería conveniente que pares aquí, leas [un tutorial corto](https://tutorial.djangogirls.org/es/intro_to_command_line/) sobre cómo usar la consola de tu sistema operativo y luego vuelvas para seguir leyendo.
 
@@ -44,7 +46,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
 
-Quienes programan no suelen tener problemas en usar el intérprete de esta forma, aunque no es la más cómoda para principiantes. Más adelante vamos a proponerles usar entornos de desarrollo más sofisticados y amistosos, pero por el momento quedémosnos con la incomodidad que nos va a enseñar cosas útiles.
+Quienes programan no suelen tener problemas en usar el intérprete de esta forma, aunque no es la más cómoda para principiantes. Más adelante vamos a proponerte usar entornos de desarrollo más sofisticados y amistosos, pero por el momento quedémonos con la incomodidad que nos va a enseñar cosas útiles.
 
 ### Modo interactivo
 
@@ -68,6 +70,8 @@ hello world
 >>>
 ```
 
+Todavía no viste `for` ni `range()`: los vas a ver en la [sección 1.2](02_Condicionales_Ciclos.md#ciclo-for). Por ahora alcanza con escribirlo tal cual y mirar qué pasa.
+
 Esta forma de escribir código (en una consola del lenguaje) que se evalúa inmediatamente e imprime el resultado, se denomina *bucle de Lectura-Evaluación-Impresión* (REPL por las siglas en inglés de «Read-Eval-Print-Loop»). Asegurate de poder interactuar con el intérprete antes de seguir.
 
 Veamos en mayor detalle cómo funciona este REPL:
@@ -75,7 +79,7 @@ Veamos en mayor detalle cómo funciona este REPL:
 - `>>>` es el símbolo del intérprete para comenzar un nuevo comando.
 - `...` es el símbolo del intérprete para continuar con un comando comenzado antes. Dejá una línea en blanco para terminar lo que ya ingresaste.
 
-El símbolo `...` puede mostrarse o no dependiendo de tu entorno. En este curso lo mostraremos como líneas en blanco para facilitar el copy-paste de fragmentos de código (del que no hay que abusar).
+El símbolo `...` puede mostrarse o no dependiendo de tu entorno. En este curso a veces lo vas a ver y a veces no: en ese caso, las líneas de continuación aparecen solo con su sangría, para facilitar el copy-paste de fragmentos de código (del que no hay que abusar).
 
 ## Ejercicios
 
@@ -111,11 +115,11 @@ El `help()` no funciona con los comandos básicos de Python como `for`, `if`, `w
 La documentación oficial en inglés de Python se encuentra en <http://docs.python.org>. Por ejemplo, encontrá ahí la documentación sobre la función `abs()` (ayuda: está dentro de "library reference" y relacionado a las "built-in functions").
 
 ### Ejercicio 1.3: Copy-paste
-Este curso está estructurado como una serie de páginas web tradicionales en las que les incentivamos a probar interactivamente fragmentos de código en sus intérpretes de Python **escribiéndolos a mano**. Si estás aprendiendo Python por primera vez, esta forma "lenta" de hacer las cosas es la que recomendamos. Vas a entender mejor yendo lento y escribiendo los comandos por tu cuenta mientras pensás en lo que estás tipeando.
+Este curso está estructurado como una serie de páginas web tradicionales en las que te incentivamos a probar interactivamente fragmentos de código en tu intérprete de Python **escribiéndolos a mano**. Si estás aprendiendo Python por primera vez, esta forma "lenta" de hacer las cosas es la que recomendamos. Vas a entender mejor yendo lento y escribiendo los comandos por tu cuenta mientras pensás en lo que estás tipeando.
 
-Es importante que tipées los comandos a mano. Para usar copy-paste quizás mejor ni hacerlos. Parte del objetivo de los ejercicios es entrenar tus manos, tus ojos y tu cabeza en leer, escribir y mirar código tal como dice [Zed Shaw en su libro](https://learntocodetogether.com/learn-python-the-hard-way-free-ebook-download/). Usar copy-paste excesivamente es como hacerte trampa. Es como tratar de aprender a tocar la guitarra escuchando discos: es probable que no aprendas nunca.
+Es importante que tipees los comandos a mano. Para usar copy-paste quizás mejor ni hacerlos. Parte del objetivo de los ejercicios es entrenar tus manos, tus ojos y tu cabeza en leer, escribir y mirar código tal como dice [Zed Shaw en su libro](https://learnpythonthehardway.org/). Usar copy-paste excesivamente es como hacerte trampa. Es como tratar de aprender a tocar la guitarra escuchando discos: es probable que no aprendas nunca.
 
-Si, de todas formas, en algún momento necesitás hacer "copy-paste" de fragmentos de código, seleccioná el código que viene luego del símbolo `>>>` y hasta el final de ese comando, la siguiente linea en blanco o el siguiente `>>>` (el que aparezca primero). Seleccioná "copy" en el navegador (Ctrl-C), andá al intérprete de Python y poné "paste" (Ctrl-V o Crtl-shift-V) para pegarlo. Para ejecutar el código es posible que tengas que apretar "Enter" luego de pegarlo.
+Si, de todas formas, en algún momento necesitás hacer "copy-paste" de fragmentos de código, seleccioná el código que viene luego del símbolo `>>>` y hasta el final de ese comando, la siguiente línea en blanco o el siguiente `>>>` (el que aparezca primero). Seleccioná "copy" en el navegador (Ctrl-C), andá al intérprete de Python y poné "paste" (Ctrl-V o Ctrl-shift-V) para pegarlo. Para ejecutar el código es posible que tengas que apretar "Enter" luego de pegarlo.
 
 Usá copy-paste para ejecutar los siguientes comandos:
 

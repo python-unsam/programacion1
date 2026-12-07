@@ -2,7 +2,7 @@
 
 # 1.4 Números
 
-Esta sección introduce las operaciones matemáticas elementales. Acá te dejamos un breve [video](https://youtu.be/NTWF9KKaCm0) sobre el uso de la variables booleanas.
+Esta sección introduce las operaciones matemáticas elementales. Acá te dejamos un breve [video](https://youtu.be/NTWF9KKaCm0) sobre el uso de las variables booleanas.
 
 ### Tipos de variables numéricas
 
@@ -99,10 +99,10 @@ c = -1.345e-10
 ```
 
 Los números de tipo float son representados en la máquina como números de doble precisión usando la representación nativa del microprocesador que sigue el estándar [IEEE 754](https://es.wikipedia.org/wiki/IEEE_754).
-Para los que los conozcan: es el mismo tipo que los `double` en el lenguaje C.
+Para quienes lo conozcan: es el mismo tipo que los `double` en el lenguaje C.
 
-> Un `float` almacenan hasta 17 digitos con un
-> exponente entre -308 to 308
+> Un `float` almacena hasta 17 dígitos con un
+> exponente entre -308 y 308
 
 Cuidado que la aritmética de los números de punto flotante no es exacta.
 
@@ -194,7 +194,7 @@ Probalo.
 >>>
 ```
 
-*Cuidado: el separador decimal en Python es el punto, como en inglés, y no la coma del castellano. Por eso el comando `float(3,141592)` da un `ValueError`.*
+*Cuidado: el separador decimal en Python es el punto, como en inglés, y no la coma del castellano. Por eso el comando `float('3,141592')` da un `ValueError`.*
 
 ## Ejercicios
 
@@ -229,7 +229,7 @@ Modificá el programa para incorporar estos pagos extra y para que imprima el mo
 
 Cuando lo corras, este nuevo programa debería dar un pago total de  `929965.62` en 342 meses.
 
-Aclaración: aunque puede parecer sencillo, este ejercicio requiere que agregues una variable *mes* y que prestes bastante atención a cuándo la incrementás, con qué valor entra al ciclo y con qué valor sale del ciclo. Una posiblidad es inicializar *mes* en 0 y otra es inicializarla en 1. En el primer caso es probable que la variable salga del ciclo contando la cantidad de pagos que se hicieron. En el segundo, ¡es probable que salga contando la cantidad de pagos más uno!
+Aclaración: aunque puede parecer sencillo, este ejercicio requiere que agregues una variable *mes* y que prestes bastante atención a cuándo la incrementás, con qué valor entra al ciclo y con qué valor sale del ciclo. Una posibilidad es inicializar *mes* en 0 y otra es inicializarla en 1. En el primer caso es probable que la variable salga del ciclo contando la cantidad de pagos que se hicieron. En el segundo, ¡es probable que salga contando la cantidad de pagos más uno!
 
 ### Ejercicio 1.9: Calculadora de adelantos
 ¿Cuánto pagaría David si agrega $1000 por mes durante cuatro años, comenzando en el sexto año de la hipoteca (es decir, luego de 5 años)?
@@ -245,7 +245,7 @@ pago_extra = 1000
 Hacé que el programa tenga en cuenta estas variables para calcular el total a pagar apropiadamente.
 
 ### Ejercicio 1.10: Tablas
-Modicá tu programa para que imprima una tabla mostrando el mes, el total pagado hasta el momento y el saldo restante. La salida debería verse aproximadamente así:
+Modificá tu programa para que imprima una tabla mostrando el mes, el total pagado hasta el momento y el saldo restante. La salida debería verse aproximadamente así:
 
 ```bash
 1 2684.11 499399.22
@@ -261,7 +261,7 @@ Total pagado:  880074.1
 Meses:  310
 ```
 
-### Ejercicio 1.11: Hipoteca ajustado
+### Ejercicio 1.11: Hipoteca ajustada
 Ya que estamos, corregí el código anterior de forma que el pago del último mes se ajuste a lo adeudado.
 
 Asegurate de guardar en el archivo  `hipoteca.py` esta última versión en tu directorio `ejercicios_python/Clase01/`. Vamos a volver a trabajar con él.
@@ -286,7 +286,7 @@ True
 ```
 
 ### Ejercicio 1.13: El volumen de una esfera
-En tu directorio de trabajo de esta clase, escribí un programa llamado `esfera.py` que le pida a quien lo use que ingrese por teclado el radio *r* de una esfera y calcule e imprima el volumen de la misma. *Sugerencia: recordar que el volumen de una esfera es 4/3 πr^3*.
+En tu directorio de trabajo de esta clase, escribí un programa llamado `esfera.py` que le pida a quien lo use que ingrese por teclado el radio *r* de una esfera y calcule e imprima el volumen de la misma. *Sugerencia: recordá que el volumen de una esfera es 4/3 πr^3*.
 
 Finalmente, ejecutá el programa desde la línea de comandos para responder ¿cuál es el volumen de una esfera de radio 6? Debería darte `904.7786842338603`.
 

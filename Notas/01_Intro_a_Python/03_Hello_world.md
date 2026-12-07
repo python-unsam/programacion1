@@ -13,14 +13,14 @@ Por convención, los programas escritos en Python se guardan en archivos `.py`.
 print('hello world')
 ```
 
-Podés crear estos archivos con tu editor de texto favorito. Más adelante vamos a proponerles usar el `spyder` que es un entorno de desarrollo integrado (IDE por «Integrated Development Environment», entorno de desarrollo integrado) que permite tener en la pantalla un editor y un intérprete al mismo tiempo, entre otras cosas. Pero por ahora usemos el block de notas, el gedit o tu editor favorito para seguir estos ejemplos.
+Podés crear estos archivos con tu editor de texto favorito. Más adelante vamos a proponerte usar el `spyder` que es un entorno de desarrollo integrado (IDE por «Integrated Development Environment», entorno de desarrollo integrado) que permite tener en la pantalla un editor y un intérprete al mismo tiempo, entre otras cosas. Pero por ahora usemos el bloc de notas, el gedit o tu editor favorito para seguir estos ejemplos.
 
 ### Ejecutar programas
 
-Para ejecutar un programa escrito en Python se le pide al interprete de Python que lo lea y lo ejecute. Hacé esto desde la terminal con el comando  `python` seguido del nombre del archivo a ejecutar. En una línea de comandos Unix (por ejemplo Ubuntu):
+Para ejecutar un programa escrito en Python se le pide al intérprete de Python que lo lea y lo ejecute. Hacé esto desde la terminal con el comando `python3` (en Linux y Mac) o `py` (en Windows) seguido del nombre del archivo a ejecutar. En una línea de comandos Unix (por ejemplo Ubuntu):
 
 ```bash
-bash % python hello.py
+bash % python3 hello.py
 hello world
 bash %
 ```
@@ -31,7 +31,7 @@ O en una terminal de Windows:
 C:\ejercicios_python>hello.py
 hello world
 
-C:\ejercicios_python>c:\python36\python hello.py
+C:\ejercicios_python>py hello.py
 hello world
 ```
 
@@ -39,15 +39,15 @@ en una terminal de Mac:
 
 ```
 ~/ejercicios_python
-➜ python hello.py
+➜ python3 hello.py
 hello world
  ```
 
 
-Obervación: En Windows puede ser necesario especificar el camino (path) completo al intérprete de Python como en `c:\python36\python`. Si está bien instalado debería alcanzar con `python` , `python3` ó simplemente `py`.
+Observación: En Windows, si Python está bien instalado, debería alcanzar con `py` o `python`. Si no, puede ser necesario especificar el camino (path) completo al intérprete de Python, que depende de dónde se haya instalado.
 Sin embargo, si Windows está bien configurado y Python está instalado del modo usual, debería alcanzar con que tipees el nombre del programa como en `hello.py` ó (por seguridad) `./hello.py`.
 
-Tené en cuenta que con estos comandos estás corriendo el código de Python desde la línea de comandos de tu sistema operativo. El código se ejecuta, Python termina y el control vuelve a la terminal, saliendo de Python. Si necesitás ejecutarlo y seguir dentro del intérprete de Python podés usar `python -i hello.py`.
+Tené en cuenta que con estos comandos estás corriendo el código de Python desde la línea de comandos de tu sistema operativo. El código se ejecuta, Python termina y el control vuelve a la terminal, saliendo de Python. Si necesitás ejecutarlo y seguir dentro del intérprete de Python podés usar `python3 -i hello.py` (o `py -i hello.py` en Windows).
 
 Si estás dentro del intérprete de Python y querés salir y volver a la línea de comandos, podés hacerlo mediante el comando `exit()`.
 
@@ -173,7 +173,7 @@ Hola Mi nombre es Juana
 
 ### Ingreso de valores por teclado
 
-Para leer un valor ingresado por el usuario, usá la función `input()`:
+Para leer un valor ingresado por teclado, usá la función `input()`:
 
 ```python
 nombre = input('Ingresá tu nombre:')
@@ -193,7 +193,7 @@ else:
     print('No ganó a')
 ```
 
-Este comando no hace nada. Sirve para guardar el lugar para un comando que querramos agregar luego.
+Este comando no hace nada. Sirve para guardar el lugar para un comando que queramos agregar luego.
 
 ## Ejercicios
 
@@ -226,10 +226,13 @@ Copiá y pegá el código que aparece arriba en un nuevo archivo llamado `obelis
 Traceback (most recent call last):
   File "obelisco.py", line 10, in <module>
     dia = dias + 1
-NameError: name 'dias' is not defined
+          ^^^^
+NameError: name 'dias' is not defined. Did you mean: 'dia'?
 ```
 
-Aprender a leer y entender los mensajes de error es una parte fundamental de programar en Python. Si tu programa *crashea* (se rompe, da error) la última línea del mensaje de error indica el motivo. Un poco más arriba vas a ver un fragmento de código, un nombre de archivo y un número de línea que identifican el problema.
+(Antes del mensaje de error vas a ver que el programa llegó a imprimir una línea.)
+
+Aprender a leer y entender los mensajes de error es una parte fundamental de programar en Python. Si tu programa *crashea* (se rompe, da error) la última línea del mensaje de error indica el motivo. Un poco más arriba vas a ver un fragmento de código, un nombre de archivo y un número de línea que identifican el problema. A veces, como en este caso, Python incluso sugiere el nombre que quizás quisiste escribir (*Did you mean...?* significa *¿Quisiste decir...?*). Igual tratá de entender por qué se produce el error.
 
 * ¿En qué linea está el error?
 * ¿Cuál es el error?
@@ -238,7 +241,7 @@ Aprender a leer y entender los mensajes de error es una parte fundamental de pro
 
 
 ### Ejercicio 1.5: La pelota que rebota
-Este es el primer conjunto de ejercicios en el que vas a tener que crear un archivo de Python y correrlo. A partir de aca, vamos a asumir que estás trabajando en el subdirectorio `ejercicios_python/`. Para ayudarte a organizar los archivos de diferentes clases y a ubicar el lugar correcto ya creamos algunos subdirectorios y un par de archivos en el directorio correpondiente a esta clase. Usando los comandos de la terminal de tu sistema operativo buscá el archivo `ejercicios_python/Clase01/rebotes.py`. Lo vamos a usar en este ejercicio. 
+Este es el primer conjunto de ejercicios en el que vas a tener que crear un archivo de Python y correrlo. A partir de acá, vamos a asumir que estás trabajando en el subdirectorio `ejercicios_python/`. Para ayudarte a organizar los archivos de diferentes clases y a ubicar el lugar correcto ya creamos algunos subdirectorios y un par de archivos en el directorio correspondiente a esta clase. Usando los comandos de la terminal de tu sistema operativo buscá el archivo `ejercicios_python/Clase01/rebotes.py`. Lo vamos a usar en este ejercicio. 
 
 Una pelota de goma es arrojada desde una altura de 100 metros y cada vez que toca el piso salta 3/5 de la altura desde la que cayó. Escribí un programa `rebotes.py` que imprima una tabla mostrando las alturas que alcanza en cada uno de sus primeros diez rebotes.
 

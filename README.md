@@ -17,8 +17,8 @@ El material de las clases teóricas, tanto escrito como videos, está disponible
 
 
 ## Audiencia. ¿Para quién está pensado?
-El curso está orientado a estudiantes de la Licenciatura en Ciencia de Datos de la ECyT, UNSAM. Se asumen mínimos
-conocimientos previos de programación, aunque no asumimos ningún conocimiento del lenguaje Python. 
+El curso está orientado a estudiantes de la Licenciatura en Ciencia de Datos de la ECyT, UNSAM. No se asumen
+conocimientos previos de programación ni del lenguaje Python. 
 Es un curso intenso y desafiante, que invita a pensar y a desarrollar algoritmos.
 
 
@@ -31,8 +31,8 @@ Este es un curso cuatrimestral de grado con guías de ejercicios de entrega sema
 obligatoria y encuentros presenciales en el laboratorio donde 
 habrá espacio para consultas. 
 
-Para hacer este curso solo hace falta tener la inscripción hecha, tener instalado el Python 3.6
-(o uno más nuevo), comprometerse a leer las clases y a hacer los 
+Para hacer este curso solo hace falta tener la inscripción hecha, tener instalado Python 3.12
+o más nuevo, comprometerse a leer las clases y a hacer los 
 ejercicios de las guías semanales. Estimamos que esto te demandará alrededor de 15 horas de
 dedicación semanal (en algunos casos menos, en algunos casos más, dependiendo de cada estudiante). 
 

@@ -14,7 +14,7 @@ Al entregar tus archivos entendemos que leíste y estás de acuerdo con el [cód
 
 * Para cerrar esta clase te pedimos que recopiles las soluciones de los siguientes ejercicios:
     1. El archivo `rebotes.py` [Ejercicio 1.5](../01_Intro_a_Python/03_Hello_world.md#ejercicio-15-la-pelota-que-rebota) (Pelota).
-    2. El archivo `hipoteca.py` [Ejercicio 1.11](../01_Intro_a_Python/04_Numeros.md#ejercicio-111-hipoteca-ajustado) (Hipoteca ajustado). 
+    2. El archivo `hipoteca.py` [Ejercicio 1.11](../01_Intro_a_Python/04_Numeros.md#ejercicio-111-hipoteca-ajustada) (Hipoteca ajustada). 
     3. El archivo `esfera.py` [Ejercicio 1.13](../01_Intro_a_Python/04_Numeros.md#ejercicio-113-el-volumen-de-una-esfera) (Volumen de la esfera). 
     4. El archivo `geringoso.py` [Ejercicio 1.18](../01_Intro_a_Python/06_Strings.md#ejercicio-118-geringoso-rústico) (Geringoso). 
 

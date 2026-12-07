@@ -27,6 +27,8 @@ Para llamar a una función:
 a = sumcount(100)
 ```
 
+En el ejemplo aparecen dos abreviaturas muy usadas: `total += n` es una forma corta de escribir `total = total + n`, y `n -= 1` equivale a `n = n - 1`.
+
 Una función es una serie de instrucciones que realiza una tarea y devuelve un resultado. La palabra  `return` es necesaria para explicitar el valor de retorno de la función.
 
 ### Funciones de la biblioteca
@@ -55,7 +57,9 @@ Probá por ejemplo lo siguiente en tu intérprete:
 ```python
 >>> int('N/A')
 Traceback (most recent call last):
-File "<stdin>", line 1, in <módulo>
+  File "<stdin>", line 1, in <module>
+    int('N/A')
+    ~~~^^^^^^^
 ValueError: invalid literal for int() with base 10: 'N/A'
 >>>
 ```
@@ -195,7 +199,21 @@ Python viene con una gran biblioteca estándar de funciones útiles. En este cas
 >>>
 ```
 
-Una cosa buena que tiene el módulo `csv` es que maneja solo una gran variedad de detalles de bajo nivel como el problema de las comillas, o la separación con comas de los datos. En la salida del último ejemplo podés ver que el lector ya sacó las comillas dobles de los nombres de las frutas de la primera columna.
+Una cosa buena que tiene el módulo `csv` es que maneja solo una gran variedad de detalles de bajo nivel, como el problema de las comillas o la separación con comas de los datos. Por ejemplo, si un dato contiene una coma (como el nombre `Naranja, de ombligo`), en el archivo CSV ese dato va entre comillas, para que esa coma no se confunda con un separador:
+
+```csv
+"Naranja, de ombligo",50,91.1
+```
+
+Si cortás esa línea con `split(',')`, queda mal partida:
+
+```python
+>>> linea = '"Naranja, de ombligo",50,91.1'
+>>> linea.split(',')
+['"Naranja', ' de ombligo"', '50', '91.1']
+```
+
+En cambio, el lector del módulo `csv` la interpreta bien y además saca las comillas: devuelve `['Naranja, de ombligo', '50', '91.1']`.
 
 
 Modificá tu programa `costo_camion.py` para que use el módulo `csv` para leer los archivos CSV y probalo en un par de los ejemplos anteriores.
