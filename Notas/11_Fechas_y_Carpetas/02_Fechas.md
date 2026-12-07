@@ -1,13 +1,13 @@
 [Contenidos](../Contenidos.md) \| [Anterior (1 Introducción)](01_Intro.md) \| [Próximo (3 Manejo de archivos y carpetas)](03_Archivos_y_Directorios.md)
 
-# 10.2 Manejo de fechas y horas
+# 11.2 Manejo de fechas y horas
 
 Esta sección tiene un breve [video introductorio](https://youtu.be/exTngw8oOp0) sobre el módulo `datetime`.
 
 
 ## El módulo datetime
 
-A continuación introducimos el módulo `datetime` que permite trabajar con fechas y horas. Este módulo define un nuevo tipo de objeto: `datetime` (sí, con el mismo nombre del módulo), que permite representar un instante temporal (fecha y hora). También  define objetos de tipo `date`  para representar sólo una fecha y de tipo `time` para guardar y trabajar con horarios. Finalmente, en esta breve introducción al módulo `datetime` mencionamos el tipo `timedelta` que se usa para representar diferencias entre instantes de tiempos, es decir, duraciones y trabajar con ellas.
+A continuación introducimos el módulo `datetime` que permite trabajar con fechas y horas. Como ya sabés trabajar con clases y objetos (Unidad 10), vas a reconocer que este módulo es, básicamente, un conjunto de clases. Define un nuevo tipo de objeto: `datetime` (sí, con el mismo nombre del módulo), que permite representar un instante temporal (fecha y hora). También  define objetos de tipo `date`  para representar sólo una fecha y de tipo `time` para guardar y trabajar con horarios. Finalmente, en esta breve introducción al módulo `datetime` mencionamos el tipo `timedelta` que se usa para representar diferencias entre instantes de tiempos, es decir, duraciones y trabajar con ellas.
 
 ### Ejemplo: Obtener fecha y hora actuales
 
@@ -67,7 +67,7 @@ Podés generar objetos de tipo fecha con la clase `date`. Un objeto de esta clas
 2019-04-13
 ```
 
-El comando `date()` de este ejemplo construye un objeto de tipo `date`. Este _constructor_ toma tres argumentos: año, mes y día.
+El comando `date()` de este ejemplo construye un objeto de tipo `date`: es como llamar a una clase definida por vos, que ejecuta su método `__init__()`. Este _constructor_ toma tres argumentos: año, mes y día.
 
 La variable `d` es un objeto de tipo `date` (es decir, representa una fecha).
 
@@ -117,7 +117,7 @@ Un objeto de la clase `time` representa la hora local (de como este configurada 
 
 ### Ejemplo: Representar la hora con un objeto `time`
 
-La clase  `time` se usa para representar horarios. A continuación damos algunos ejemplos de constructores de esta clase (un constructor es una forma de construir un objeto de una clase dada, una forma de inicializarlo, digamos).
+La clase  `time` se usa para representar horarios. A continuación damos algunos ejemplos de constructores de esta clase.
 
 ```python
 >>> from datetime import time
@@ -358,12 +358,12 @@ Visitá [la documentación](https://docs.python.org/3/library/datetime.html#strf
 
 ## Ejercicios:
 
-### Ejercicio 10.1: Segundos vividos
+### Ejercicio 11.1: Segundos vividos
 Escribí una función llamada `vida_en_segundos(fecha_nac)` a la que le pasás tu fecha de nacimiento y te devuelve la cantidad de segundos que viviste (asumiendo que naciste a las 00:00hs de tu fecha de nacimiento). La función debe tomar como entrada una cadena en formato 'dd/mm/AAAA' (día, mes, año con 2, 2 y 4 dígitos, separados con barras normales) y devolver un `float`.
 
 Guardá este código en el archivo `vida.py`.
 
-### Ejercicio 10.2: Cuánto falta
+### Ejercicio 11.2: Cuánto falta
 Un conocido canal Argentino tiene por costumbre anunciar la cantidad de días que faltan para la próxima primavera.
 
 ![Figura](./cronica.jpg)
@@ -371,10 +371,10 @@ Un conocido canal Argentino tiene por costumbre anunciar la cantidad de días qu
 
 Escribí un programa que asista a los técnicos del canal indicándoles, al correr el programa el número que deben poner en la placa.
 
-### Ejercicio 10.3: Fecha de reincorporación
+### Ejercicio 11.3: Fecha de reincorporación
 Si tenés una licencia por nacimiento que empieza el 26 de septiembre de 2020 y dura 200 días, ¿qué día te reincorporás al trabajo?
 
-### Ejercicio 10.4: Días hábiles
+### Ejercicio 11.4: Días hábiles
 Escribí una función `dias_habiles(inicio, fin, feriados)` que calcule los días hábiles entre dos fechas dadas. La función debe tener como argumentos el día inicial, el día final, y una lista con las fechas correspondientes a los feriados que haya en ese lapso, y debe devolver una lista con las fechas de días hábiles del período, incluyendo la fecha inicial y la fecha final indicadas. Las fechas de entrada y salida deben manejarse en formato de texto.
 
 Consideramos día hábil a un día que no es feriado ni sábado ni domingo.

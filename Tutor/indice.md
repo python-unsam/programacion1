@@ -260,42 +260,42 @@ Resumen: https://github.com/python-unsam/programacion1/blob/main/Notas/09_Pandas
   - [Ejercicio 9.8: Comparando especies en parques y en veredas](https://github.com/python-unsam/programacion1/blob/main/Notas/09_Pandas_y_matplotlib/02_Pandas.md#ejercicio-98-comparando-especies-en-parques-y-en-veredas)
 - [9.3 Cierre de la clase](https://github.com/python-unsam/programacion1/blob/main/Notas/09_Pandas_y_matplotlib/03_Cierre.md)
 
-## Unidad 10. Fechas y Carpetas
+## Unidad 10. Clases y objetos
 
-Resumen: https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/00_Resumen.md
+Resumen: https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/00_Resumen.md
 
-- [10.1 Introducción](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/01_Intro.md)
-- [10.2 Manejo de fechas y horas](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/02_Fechas.md)
-  - [Ejercicio 10.1: Segundos vividos](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/02_Fechas.md#ejercicio-101-segundos-vividos)
-  - [Ejercicio 10.2: Cuánto falta](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/02_Fechas.md#ejercicio-102-cuánto-falta)
-  - [Ejercicio 10.3: Fecha de reincorporación](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/02_Fechas.md#ejercicio-103-fecha-de-reincorporación)
-  - [Ejercicio 10.4: Días hábiles](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/02_Fechas.md#ejercicio-104-días-hábiles)
-- [10.3 Manejo de archivos y carpetas](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/03_Archivos_y_Directorios.md)
-- [10.4 Ordenar archivos en Python](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/04_Ordenando_archivos.md)
-  - [Ejercicio 10.5: Recorrer el árbol de archivos](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/04_Ordenando_archivos.md#ejercicio-105-recorrer-el-árbol-de-archivos)
-  - [Ejercicio 10.6: Ordenar el árbol de archivos](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/04_Ordenando_archivos.md#ejercicio-106-ordenar-el-árbol-de-archivos)
-- [10.5 Cierre de la clase](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Fechas_y_Carpetas/05_Cierre.md)
+- [10.1 Introducción](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/01_Intro.md)
+- [10.2 Clases](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/02_Clases.md)
+  - [Ejercicio 10.1: Objetos como estructura de datos](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/02_Clases.md#ejercicio-101-objetos-como-estructura-de-datos)
+  - [Ejercicio 10.2: Agregá algunos métodos](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/02_Clases.md#ejercicio-102-agregá-algunos-métodos)
+  - [Ejercicio 10.3: Lista de instancias](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/02_Clases.md#ejercicio-103-lista-de-instancias)
+  - [Ejercicio 10.4: Usá tu clase](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/02_Clases.md#ejercicio-104-usá-tu-clase)
+- [10.3 Herencia](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/03_Herencia.md)
+  - [Ejercicio 10.5: Un problema de extensibilidad](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/03_Herencia.md#ejercicio-105-un-problema-de-extensibilidad)
+  - [Ejercicio 10.6: Usemos herencia para cambiar la salida](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/03_Herencia.md#ejercicio-106-usemos-herencia-para-cambiar-la-salida)
+  - [Ejercicio 10.7: Polimorfismo en acción](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/03_Herencia.md#ejercicio-107-polimorfismo-en-acción)
+  - [Ejercicio 10.8: Volvamos a armar todo](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/03_Herencia.md#ejercicio-108-volvamos-a-armar-todo)
+- [10.4 Métodos especiales](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/04_Métodos_Especiales.md)
+  - [Ejercicio 10.9: Mejor salida para objetos](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/04_Métodos_Especiales.md#ejercicio-109-mejor-salida-para-objetos)
+  - [Ejercicio 10.10: Ejemplo de getattr()](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/04_Métodos_Especiales.md#ejercicio-1010-ejemplo-de-getattr)
+- [10.5 Objetos, pilas y colas](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/05_Pilas_Colas.md)
+  - [Ejercicio 10.11: Canguros buenos y canguros malos](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/05_Pilas_Colas.md#ejercicio-1011-canguros-buenos-y-canguros-malos)
+  - [Ejercicio 10.12: Torre de Control](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/05_Pilas_Colas.md#ejercicio-1012-torre-de-control)
+  - [Ejercicio 10.13: implementar el TAD pila](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/05_Pilas_Colas.md#ejercicio-1013-implementar-el-tad-pila)
+- [10.6 Cierre de la clase](https://github.com/python-unsam/programacion1/blob/main/Notas/10_Clases_y_Objetos/06_Cierre.md)
 
-## Unidad 11. Clases y objetos
+## Unidad 11. Fechas y Carpetas
 
-Resumen: https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/00_Resumen.md
+Resumen: https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/00_Resumen.md
 
-- [11.1 Introducción](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/01_Intro.md)
-- [11.2 Clases](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/02_Clases.md)
-  - [Ejercicio 11.1: Objetos como estructura de datos](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/02_Clases.md#ejercicio-111-objetos-como-estructura-de-datos)
-  - [Ejercicio 11.2: Agregá algunos métodos](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/02_Clases.md#ejercicio-112-agregá-algunos-métodos)
-  - [Ejercicio 11.3: Lista de instancias](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/02_Clases.md#ejercicio-113-lista-de-instancias)
-  - [Ejercicio 11.4: Usá tu clase](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/02_Clases.md#ejercicio-114-usá-tu-clase)
-- [11.3 Herencia](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/03_Herencia.md)
-  - [Ejercicio 11.5: Un problema de extensibilidad](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/03_Herencia.md#ejercicio-115-un-problema-de-extensibilidad)
-  - [Ejercicio 11.6: Usemos herencia para cambiar la salida](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/03_Herencia.md#ejercicio-116-usemos-herencia-para-cambiar-la-salida)
-  - [Ejercicio 11.7: Polimorfismo en acción](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/03_Herencia.md#ejercicio-117-polimorfismo-en-acción)
-  - [Ejercicio 11.8: Volvamos a armar todo](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/03_Herencia.md#ejercicio-118-volvamos-a-armar-todo)
-- [11.4 Métodos especiales](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/04_Métodos_Especiales.md)
-  - [Ejercicio 11.9: Mejor salida para objetos](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/04_Métodos_Especiales.md#ejercicio-119-mejor-salida-para-objetos)
-  - [Ejercicio 11.10: Ejemplo de getattr()](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/04_Métodos_Especiales.md#ejercicio-1110-ejemplo-de-getattr)
-- [11.5 Objetos, pilas y colas](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/05_Pilas_Colas.md)
-  - [Ejercicio 11.11: Canguros buenos y canguros malos](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/05_Pilas_Colas.md#ejercicio-1111-canguros-buenos-y-canguros-malos)
-  - [Ejercicio 11.12: Torre de Control](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/05_Pilas_Colas.md#ejercicio-1112-torre-de-control)
-  - [Ejercicio 11.13: implementar el TAD pila](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/05_Pilas_Colas.md#ejercicio-1113-implementar-el-tad-pila)
-- [11.6 Cierre de la clase](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Clases_y_Objetos/06_Cierre.md)
+- [11.1 Introducción](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/01_Intro.md)
+- [11.2 Manejo de fechas y horas](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/02_Fechas.md)
+  - [Ejercicio 11.1: Segundos vividos](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/02_Fechas.md#ejercicio-111-segundos-vividos)
+  - [Ejercicio 11.2: Cuánto falta](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/02_Fechas.md#ejercicio-112-cuánto-falta)
+  - [Ejercicio 11.3: Fecha de reincorporación](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/02_Fechas.md#ejercicio-113-fecha-de-reincorporación)
+  - [Ejercicio 11.4: Días hábiles](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/02_Fechas.md#ejercicio-114-días-hábiles)
+- [11.3 Manejo de archivos y carpetas](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/03_Archivos_y_Directorios.md)
+- [11.4 Ordenar archivos en Python](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/04_Ordenando_archivos.md)
+  - [Ejercicio 11.5: Recorrer el árbol de archivos](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/04_Ordenando_archivos.md#ejercicio-115-recorrer-el-árbol-de-archivos)
+  - [Ejercicio 11.6: Ordenar el árbol de archivos](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/04_Ordenando_archivos.md#ejercicio-116-ordenar-el-árbol-de-archivos)
+- [11.5 Cierre de la clase](https://github.com/python-unsam/programacion1/blob/main/Notas/11_Fechas_y_Carpetas/05_Cierre.md)

@@ -1,6 +1,6 @@
 [Contenidos](../Contenidos.md) \| [Anterior (4 Métodos especiales)](04_Métodos_Especiales.md) \| [Próximo (6 Cierre de la clase)](06_Cierre.md)
 
-# 11.5 Objetos, pilas y colas
+# 10.5 Objetos, pilas y colas
 
 Esta sección tiene un [video](https://youtu.be/-SYcwU1XOn4) donde trabajamos con colas. En este video trabajamos con los archivos que figuran en [esta carpeta comprimida](./clase9_colas.zip).
 
@@ -47,7 +47,7 @@ Probá tu código:
 ```
 
 
-### Ejercicio 11.11: Canguros buenos y canguros malos
+### Ejercicio 10.11: Canguros buenos y canguros malos
 Este ejercicio está relacionado con un error muy común en Python. Escribí una definición de una clase `Canguro` que tenga:
 
 *  Un método `__init__` que recibe un nombre para el canguro y una lista (parámetro opcional) e inicializa un atributo llamado `contenido_marsupio` con la lista que le pases como parámetro o como lista vacía si no le pasás nada.
@@ -150,7 +150,7 @@ class Cola:
         return len(self.items) == 0
 ```
 
-### Ejercicio 11.12: Torre de Control
+### Ejercicio 10.12: Torre de Control
 Usando un par de objetos de la clase Cola, escribí una nueva clase llamada `TorreDeControl` que modele el trabajo de una torre de control de un aeropuerto con una pista de aterrizaje. Los aviones que están esperando para aterrizar tienen prioridad sobre los que están esperando para despegar. La clase debe funcionar conforme al siguiente ejemplo:
 
 ```python
@@ -224,7 +224,7 @@ En g, después de llamar a f, x vale 10.
 
 Estos conceptos son importantes para diseñar funciones que se llaman a sí mismas _recursivamente_ (hay una clase optativas sobre recursión). Si no fuera por la pila de llamadas, los valores de las variables de las diferentes instancias de una función recursiva correrían el riesgo de mezclarse y confundirse.
 
-### Ejercicio 11.13: implementar el TAD pila
+### Ejercicio 10.13: implementar el TAD pila
 Implementá en una clase `Pila` el TAD descripto anteriormente con los métodos `apilar()`, `desapilar()` y `esta_vacia()`.
 
 Usala para reproducir el siguiente código:

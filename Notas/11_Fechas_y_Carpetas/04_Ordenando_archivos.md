@@ -1,12 +1,12 @@
 [Contenidos](../Contenidos.md) \| [Anterior (3 Manejo de archivos y carpetas)](03_Archivos_y_Directorios.md) \| [Próximo (5 Cierre de la clase)](05_Cierre.md)
 
-# 10.4 Ordenar archivos en Python
+# 11.4 Ordenar archivos en Python
 
 En esta sección vamos a integrar las últimas dos secciones con lo que veníamos viendo antes del parcial. La idea es que descomprimas [este archivo](./ordenar.zip) en tu carpeta `../Data` y escribas un script que trabaje con los archivos que contiene.
 
 Esta sección tiene dos ejercicios.
 
-### Ejercicio 10.5: Recorrer el árbol de archivos
+### Ejercicio 11.5: Recorrer el árbol de archivos
 Definí una función llamada `archivos_png(directorio)` que arme una lista de todos los archivos .png que se encuentren en algún subdirectorio directorio dado.
 
 Probá tu función con distintos directorios. Por ejemplo
@@ -33,7 +33,7 @@ Guardá el script resultante en un archivo `listar_imgs.py`.
 Probá el programa desde la terminal, pasándole distintos directorios como parámetro.
 
 
-### Ejercicio 10.6: Ordenar el árbol de archivos
+### Ejercicio 11.6: Ordenar el árbol de archivos
 Escribí un programa que te permita ordenar las imágenes PNG de esta carpeta. Guardalo en un archivo `ordenar_imgs.py`.
 
 1. Creá un nuevo directorio `../Data/imgs_procesadas/`.

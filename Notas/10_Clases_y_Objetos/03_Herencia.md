@@ -1,6 +1,6 @@
 [Contenidos](../Contenidos.md) \| [Anterior (2 Clases)](02_Clases.md) \| [Próximo (4 Métodos especiales)](04_Métodos_Especiales.md)
 
-# 11.3 Herencia
+# 10.3 Herencia
 
 Esta sección tiene [un video](https://youtu.be/n7CxhdOmHb8) donde introducimos el tema de herencia.
 
@@ -254,7 +254,7 @@ Al ejecutar tu programa `informe_final.py` la salida es algo parecido a esto:
 
 A continuación vamos a trabajar con herencias relacionadas con este código.
 
-### Ejercicio 11.5: Un problema de extensibilidad
+### Ejercicio 10.5: Un problema de extensibilidad
 Imaginá que necesitás que la función `imprimir_informe()` pueda exportar el informe en una variedad de formatos: texto plano, HTML, CSV ó XML. Podrías escribir una función enorme que resuelva todos los casos, pero resultaría en código repetido, y difícil de mantener. Ésta es una oportunidad perfecta para usar herencia de objetos.
 
 Vamos a enfocarnos en los pasos necesarios para crear una tabla. 
@@ -337,7 +337,7 @@ Ejecutá este código:
 Debería dar inmediatamente una excepción de tipo `NotImplementedError`. No es nada maravilloso, pero es exactamente lo que esperábamos que sucediera, ¿no?   Sigamos...
 
 
-### Ejercicio 11.6: Usemos herencia para cambiar la salida
+### Ejercicio 10.6: Usemos herencia para cambiar la salida
 La clase FormatoTabla que definiste en la primera parte es sólo la base de un sistema extensible. Éste es el momento de extenderla. Definí una clase `FormatoTablaTXT` como sigue:
 
 ```python
@@ -468,7 +468,7 @@ Usando las mismas ideas creá la clase `FormatoTablaHTML` que produzca un tabla 
 
 Para testear tu código, modificá el programa principal de modo que use un objeto de la clase `FormatoTablaHTML` en lugar de uno de la clase `FormatoTablaCSV` para darle formato a la tabla de salida (para ver el resultado "prolijo" poné esa salida en un archivo y leelo con un webbrowser). ¿Viste lo fácil que es cambiar el comportamiento de un programa cuando tenés objetos que son compatibles entre sí?
 
-### Ejercicio 11.7: Polimorfismo en acción
+### Ejercicio 10.7: Polimorfismo en acción
 Una de las grandes ventajas de la programación orientada a objetos es que podés cambiar un objeto por otro compatible y tu programa va a funcionar sin necesidad de adaptar el código que usa esos objetos.
 
 Si escribiste un programa diseñado para usar un objeto de la clase `FormatoTabla`, va a funcionar sin importar *qué* objeto de esa clase uses. A este comportamiento particular se lo llama polimorfismo. Está relacionado con la capacidad de usar la misma interfaz con diferentes objetos de la misma clase, haciendo que el programa como un todo se porte distinto.
@@ -530,7 +530,7 @@ def informe_camion(archivo_camion, archivo_precios, fmt = 'txt'):
 
 Acordate de testear todas las ramas posibles del código para asegurarte de que está funcionando. Llamalo y pedile crear salidas en todos los formatos (podés ver el HTML con tu browser).
 
-### Ejercicio 11.8: Volvamos a armar todo
+### Ejercicio 10.8: Volvamos a armar todo
 Modificá tu programa `informe_final_final.py` de modo que la función `informe_camion()` acepte un parámetro opcional que especifique el formato de salida deseado. A tu nueva versión llamala `informe_final_finalPosta.py`. Por ejemplo:
 
 ```python

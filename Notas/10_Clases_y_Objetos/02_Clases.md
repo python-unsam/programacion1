@@ -1,8 +1,8 @@
 [Contenidos](../Contenidos.md) \| [Anterior (1 Introducción)](01_Intro.md) \| [Próximo (3 Herencia)](03_Herencia.md)
 
-# 11.2 Clases
+# 10.2 Clases
 
-Esta sección tiene un [video](https://youtu.be/h7X8rrW8JLo) donde introducimos las *clases*, damos algunos ejemplos y también introducimos el tema de la [Sección 11.4](../11_Clases_y_Objetos/04_Métodos_Especiales.md#114-métodos-especiales). En este video, y en el que veremos más adelante sobre herencia, usamos el código de [este archivo](./clase9_clases_metesp.py).
+Esta sección tiene un [video](https://youtu.be/h7X8rrW8JLo) donde introducimos las *clases*, damos algunos ejemplos y también introducimos el tema de la [Sección 10.4](../10_Clases_y_Objetos/04_Métodos_Especiales.md#104-métodos-especiales). En este video, y en el que veremos más adelante sobre herencia, usamos el código de [este archivo](./clase9_clases_metesp.py).
 
 La programación orientada a objetos requiere un pequeño pero importante cambio en la forma de pensar la programación tradicional. Dejá decantar los conceptos nuevos a medida que leas esta sección.
 
@@ -162,7 +162,7 @@ otra cosa como en el ejemplo anterior.
 Vamos a comenzar esta serie de ejercicios modificando código que escribiste antes del parcial. En particular retomaremos el código del [Ejercicio 8.8](../08_Diseño_y_Especificacion/04_Flexibilidad.md#ejercicio-88-arreglemos-las-funciones-existentes). Te dejamos [acá](./ejs.zip) una versión funcionando que podés mirar y/o usar. Tiene cosas interesantes, aunque tengas la tuya funcionando si querés pegale una mirada. 
 
 
-### Ejercicio 11.1: Objetos como estructura de datos.
+### Ejercicio 10.1: Objetos como estructura de datos.
 Durante las primeras clases trabajamos con datos en forma de tuplas y diccionarios. Un lote con cajones de frutas, por ejemplo, estaba representado por una tupla, como ésta:
 
 ```python
@@ -224,7 +224,7 @@ Fijate que la clase `Lote` funciona como una "fábrica" para crear objetos que s
 Una instancia definida por una clase puede tener cierta similitud con un diccionario, pero usa una sintaxis algo diferente. Por ejemplo, en lugar de escribir `c['nombre']` ó `c['precio']` en objetos escribís `c.nombre` o `c.precio`.
 
 
-### Ejercicio 11.2: Agregá algunos métodos
+### Ejercicio 10.2: Agregá algunos métodos
 Al definir una clase podés agregar funciones a los objetos que definís. Las funciones específicas de objetos se llaman *métodos* y operan sobre los datos guardados en cada instancia.
 
 Agregá los métodos `costo()` y `vender()` a tu objeto `Lote`. Deberían dar este comportamiento:
@@ -244,7 +244,7 @@ Agregá los métodos `costo()` y `vender()` a tu objeto `Lote`. Deberían dar es
 >>>
 ```
 
-### Ejercicio 11.3: Lista de instancias
+### Ejercicio 10.3: Lista de instancias
 Seguí estos pasos para crear una lista de las instancias de `Lote` (una lista de objetos `Lote`) a partir de una lista de diccionarios. Luego calculá el precio total de todas esas instancias. Para poder importar `fileparse`, primero copialo a la carpeta de ejercicios de esta clase. La última versión que deberías tener es la correspondiente al [Ejercicio 8.7](../08_Diseño_y_Especificacion/04_Flexibilidad.md#ejercicio-87-de-archivos-a-objetos-cual-archivos).
 
 ```python
@@ -262,9 +262,9 @@ Seguí estos pasos para crear una lista de las instancias de `Lote` (una lista d
 >>>
 ```
 
-### Ejercicio 11.4: Usá tu clase
+### Ejercicio 10.4: Usá tu clase
 Copiá los archivos `informe_final.py` y `costo_camion.py` a la carpeta de ejercicios de la clase actual. Al nuevo archivo `informe_final.py`, llamalo `informe_final_final.py`
-Modificá la función `leer_camion()` en el programa `informe_final_final.py` de modo que lea un archivo con el contenido de un camion y devuelva una lista de instancias de `Lote` como mostramos recién en el [Ejercicio 11.3](../11_Clases_y_Objetos/02_Clases.md#ejercicio-113-lista-de-instancias).
+Modificá la función `leer_camion()` en el programa `informe_final_final.py` de modo que lea un archivo con el contenido de un camion y devuelva una lista de instancias de `Lote` como mostramos recién en el [Ejercicio 10.3](../10_Clases_y_Objetos/02_Clases.md#ejercicio-103-lista-de-instancias).
 
 Cuando hayas hecho esto, cambiá un poco el código en `informe_final_final.py` y en  `costo_camion.py` de modo que funcionen con objetos `Lote` (instancias de la clase `Lote`) en lugar de diccionarios.
 

@@ -1,8 +1,8 @@
 [Contenidos](../Contenidos.md) \| [Anterior (3 Herencia)](03_Herencia.md) \| [Próximo (5 Objetos, pilas y colas)](05_Pilas_Colas.md)
 
-# 11.4 Métodos especiales
+# 10.4 Métodos especiales
 
-El tema de esta sección lo tratamos junto con la introducción a clases, en el video de la [Sección 11.2](../11_Clases_y_Objetos/02_Clases.md#112-clases).
+El tema de esta sección lo tratamos junto con la introducción a clases, en el video de la [Sección 10.2](../10_Clases_y_Objetos/02_Clases.md#102-clases).
 
 Podemos modificar muchos comportamientos de Python definiendo lo que se conoce como "métodos especiales". Acá vamos a ver cómo usar estos métodos y a discutir brevemente otras herramientas relacionadas.
 
@@ -23,7 +23,7 @@ Hay decenas de métodos especiales pero sólo vamos a tratar algunos ejemplos es
 ### Métodos especiales para convertir a strings
 
 
-Los objetos tienen dos representaciones de tipo cadena.
+Los objetos tienen dos representaciones de tipo cadena. Para verlo usamos un objeto `date` del módulo `datetime` de la biblioteca estándar, que representa una fecha (año, mes, día). Lo vamos a estudiar en detalle en la próxima unidad; por ahora alcanza con saber que `date(2020, 12, 21)` crea un objeto que representa el 21 de diciembre de 2020.
 
 ```python
 >>> from datetime import date
@@ -238,8 +238,8 @@ x = getattr(obj, 'x', None)
 
 ## Ejercicios
 
-### Ejercicio 11.9: Mejor salida para objetos
-Modificá el objeto `Lote` que definiste en `lote.py` (del [Ejercicio 11.2](../11_Clases_y_Objetos/02_Clases.md#ejercicio-112-agregá-algunos-métodos)) de modo que el método `__repr__()` genere una salida más agradable. Por ejemplo queremos un comportamiento como éste: 
+### Ejercicio 10.9: Mejor salida para objetos
+Modificá el objeto `Lote` que definiste en `lote.py` (del [Ejercicio 10.2](../10_Clases_y_Objetos/02_Clases.md#ejercicio-102-agregá-algunos-métodos)) de modo que el método `__repr__()` genere una salida más agradable. Por ejemplo queremos un comportamiento como éste: 
 
 ```python
 >>> peras = Lote('Pera', 100, 490.1)
@@ -260,7 +260,7 @@ Fijate lo que ocurre cuando leés un camión de frutas y mirás la salida result
 
 Guardá el archivo `lote.py` para entregar.
 
-### Ejercicio 11.10: Ejemplo de getattr()
+### Ejercicio 10.10: Ejemplo de getattr()
 `getattr()` es un mecanismo alternativo de leer atributos. Puede usarse para escribir código sumamente versátil. Probá este ejemplo, para empezar: 
 
 ```python

@@ -17,8 +17,8 @@
 * [7. Complejidad y Organización de programas](07_Organizacion/00_Resumen.md)
 * [8. Diseño, especificación, documentación y estilo](08_Diseño_y_Especificacion/00_Resumen.md)
 * [9. Pandas y Matplotlib](09_Pandas_y_matplotlib/00_Resumen.md)
-* [10. Fechas y Carpetas](10_Fechas_y_Carpetas/00_Resumen.md)
-* [11. Clases y objetos](11_Clases_y_Objetos/00_Resumen.md)
+* [10. Clases y objetos](10_Clases_y_Objetos/00_Resumen.md)
+* [11. Fechas y Carpetas](11_Fechas_y_Carpetas/00_Resumen.md)
 
 
 [Información sobre el curso](index.md) 
