@@ -15,22 +15,22 @@ En esta sección vas a aprender cómo crear un directorio, renombrarlo, listar t
 
 Para obtener el directorio de trabajo actual, usamos el función `getcwd()` (_get current working directory_) del módulo `os`.
 
-Esta función te devuelve el directorio actual en forma de cadena.
+Esta función te devuelve el directorio actual en forma de cadena. En los ejemplos de esta sección suponemos que estás trabajando en la carpeta de esta unidad, `ejercicios_python/Clase11`:
 
 ```python
 >>> import os
 >>> os.getcwd()
-'/home/usuario/ejercicios_python'
+'/home/usuario/ejercicios_python/Clase11'
 
 ```
 
-Es importante ver que la salida dependerá del sistema operativo que estés usando. Por ejemplo, en Windows podrías obtener algo así: `C:\\usuario\\ejercicios_python`.
+Es importante ver que la salida dependerá del sistema operativo que estés usando. Por ejemplo, en Windows podrías obtener algo así: `'C:\\Users\\usuario\\ejercicios_python\\Clase11'`.
 
 
 
 ### Cambiar el directorio de trabajo
 
-Podés cambiar de directorio usando la función `chdir()` (_change directory_). Los directorios pueden ser relativos o absolutos (en sistemas operativos basados en Unix '.' es el directorio actual, '..' es el anterior, '/' es el directorio raíz).
+Podés cambiar de directorio usando la función `chdir()` (_change directory_). Los directorios pueden ser relativos o absolutos (en sistemas operativos basados en Unix '.' es el directorio actual, '..' es el directorio que contiene al actual, '/' es el directorio raíz).
 
 ```python
 >>> os.chdir('../Data')              # entro en ../Data
@@ -39,7 +39,7 @@ Podés cambiar de directorio usando la función `chdir()` (_change directory_). 
 >>> os.chdir('..')                  # subo un nivel
 >>> os.chdir('..')                  # subo otro nivel
 >>> print(os.getcwd())
-/home/usuario/
+/home/usuario
 >>> os.chdir('/home')
 >>> print(os.getcwd())
 /home
@@ -50,12 +50,12 @@ Para cambiar de directorio, le pasás el nuevo directorio como cadena a esta fun
 En diferentes sistemas operativos las barras de directorio se escriben de diferentes maneras. Es recomendable usar el comando `os.path.join` como en el siguiente ejemplo de manera que tu código funcione independientemente del sistema operativo en el que se lo corra.
 
 ```python
->>> directorio = os.path.join('/home', 'usuario', 'ejercicios_python')
+>>> directorio = os.path.join('/home', 'usuario', 'ejercicios_python', 'Clase11')
 >>> os.chdir(directorio)
 ```
 En caso de usarlo en Windows, será similar a:
 ```python
->>> directorio = os.path.join('c:\\', 'usuario', 'ejercicios_python')
+>>> directorio = os.path.join('C:\\', 'Users', 'usuario', 'ejercicios_python', 'Clase11')
 >>> os.chdir(directorio)
 ```
 
@@ -67,7 +67,7 @@ La función `listdir()` toma un directorio (_path_ o camino) y devuelve una list
 
 ```python
 >>> os.getcwd()
-'/home/usuario/ejercicios_python'
+'/home/usuario/ejercicios_python/Clase11'
 >>> os.listdir('../Data')
 
 ['camion2.csv',
@@ -110,7 +110,7 @@ Para renombrar un directorio o archivo, la función `rename()` toma dos argument
 ['carpeta_nueva']
 ```
 
-Esto mismo se puede hacer trabajando desde el directorio `Ejercicios`, sin entrar en 'test', marcando el camino hacia la carpeta que queremos renombrar.
+Esto mismo se puede hacer trabajando desde el directorio `Clase11`, sin entrar en 'test', marcando el camino hacia la carpeta que queremos renombrar.
 
 ```python
 >>> os.chdir('..')                          # subo un nivel
@@ -129,7 +129,7 @@ La función `rename()` también es útil para mover un archivo o directorio, cam
 []
 ```
 
-La carpeta 'carpeta' ahora se encuentra en 'Ejercicios', y no dentro de 'Ejercicios/test'.
+La carpeta `carpeta_vieja` ahora se encuentra en `Clase11`, y no dentro de `Clase11/test`.
 
 **Ojo**: `rename()` funciona cuando el archivo (o directorio) no se cambia de disco (o más específicamente de una partición). Si querés mover un archivo del disco a un pendrive, por ejemplo, lo correcto es copiar el archivo al pendrive y luego borrarlo del disco. `rename()` no hace esto: no copia y borra, simplemente cambia el nombre. Para renombrar en caso que se pueda o copiar y borrar si lo primero no es posible, podés usar la función `move()` del módulo `shutil`. Este módulo es de más alto nivel y usa las primitivas de bajo nivel del módulo `os`. Al usar `os` tenemos un control más estricto de las operaciones. Las funciones de `shutil` pueden resultar más cómodas, pero en el camino pueden invocar a diversas funciones de bajo nivel del módulo `os`.
 
@@ -149,7 +149,7 @@ otra_carpeta
 ```
 
 ```python
->>> os.chdir('otra_carpeta')    # entro otra carpeta que tiene
+>>> os.chdir('otra_carpeta')    # entro en otra_carpeta, que tiene
                                 # una subcarpeta y un archivo de texto
 >>> os.listdir()
 ['subcarpeta', 'archivo.txt']
@@ -188,7 +188,7 @@ OSError: [Errno 39] Directory not empty: 'carpeta'
 
 ## Recorriendo directorios con `os.walk()`
 
-La función `walk()` del módulo `os` genera una lista con los nombres de todos los archivos del árbol de subdirectorios de un directorio dado. Es decir, lista los archivos de un directorio dado y luego entra en cada subdirectorio y hace lo mismo, recursivamente (_top-down_).
+La función `walk()` del módulo `os` recorre el árbol de subdirectorios de un directorio dado: empieza por ese directorio y luego entra en cada subdirectorio y hace lo mismo, recursivamente (_top-down_). Para cada directorio que visita genera una tupla `(root, dirs, files)`, donde `root` es el camino a ese directorio, `dirs` es la lista de sus subdirectorios y `files` es la lista de sus archivos. Como genera los resultados de a uno, se usa en un ciclo `for`.
 
 La función `walk()` recibe como único parámetro obligatorio el directorio donde comenzar a mirar (la raíz del árbol).
 
@@ -210,7 +210,7 @@ for root, dirs, files in os.walk("."):
 
 Dependiendo del sistema operativo, un archivo puede tener asociadas diferentes fechas (de creación original, de modificación del contenido, de cambio en sus metadatos, de acceso para lectura).
 
-Vamos a cambiar la fecha de modificación de un archivo. Para ello necesitás importar `os` y `datetime`. Después, convertís la fecha elegida a `timestamp` y se la asocías al archivo con `utime`, como se muestra acá abajo:
+Vamos a cambiar la fecha de modificación de un archivo. Para ello necesitás importar `os` y `datetime` (y `time`, para mostrar las fechas). Después, convertís la fecha elegida a `timestamp` y se la asociás al archivo con `utime`, que recibe el camino al archivo y una tupla con la fecha de último acceso y la de modificación, como se muestra acá abajo. La función `os.stat()` devuelve información sobre el archivo; entre otras cosas, su fecha de modificación (`st_mtime`) y la de último acceso (`st_atime`), como timestamps. Para mostrarlas usamos `ctime()`, del módulo `time`, que convierte un timestamp en una cadena con la fecha y la hora.
 
 ```python
 import os
@@ -220,7 +220,7 @@ import time
 camino = '../Clase01/rebotes.py'
 
 stats_archivo = os.stat(camino)
-print(time.ctime(stats_archivo.st_atime))
+print(time.ctime(stats_archivo.st_mtime))  # fecha de modificación original
 
 fecha_acceso = datetime.datetime(year = 2017, month = 9, day = 21, hour = 19, minute =51, second = 0)
 fecha_modifi = datetime.datetime(year = 2012, month = 9, day = 24, hour = 12, minute =9, second = 24)
@@ -230,7 +230,7 @@ ts_modifi = fecha_modifi.timestamp()
 os.utime(camino, (ts_acceso, ts_modifi))
 
 stats_archivo = os.stat(camino)
-print(time.ctime(stats_archivo.st_atime))
+print(time.ctime(stats_archivo.st_mtime))  # fecha de modificación nueva
 ```
 
 Si mirás la información del archivo '../Clase01/rebotes.py' desde tu gestor de archivos deberías ver las modificaciones.

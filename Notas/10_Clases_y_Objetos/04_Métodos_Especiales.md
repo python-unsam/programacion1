@@ -68,7 +68,7 @@ class Date(object):
     def __repr__(self):
         return f'Date({self.year},{self.month},{self.day})'
 ```
-*Nota: Hay una convención para `__repr__()` que indica que debe devolver un string que, cuando sea pasado a `eval()` vuelva a crear el objeto subayacente. Analizá el ejemplo de `datetime.date(2020, 12, 21)`. Si no es posible crear un string que haga eso, la convención es generar una representación que sea fácil de interpretar para una persona.*
+*Nota: Hay una convención para `__repr__()` que indica que debe devolver un string que, cuando sea pasado a `eval()` vuelva a crear el objeto subyacente. Analizá el ejemplo de `datetime.date(2020, 12, 21)`. Si no es posible crear un string que haga eso, la convención es generar una representación que sea fácil de interpretar para una persona.*
 
 ```python
 class Punto():
@@ -79,7 +79,7 @@ class Punto():
     def __str__(self):
         return f'({self.x}, {self.y})'
 
-    # Used with `repr()`
+    # Con `repr()`
     def __repr__(self):
         return f'Punto({self.x}, {self.y})'
 ```
@@ -156,7 +156,7 @@ class Secuencia:
 
 El proceso de invocar un método puede dividirse en dos partes:
 
-1. Búsqueda: Se usa el operator `.`
+1. Búsqueda: Se usa el operador `.`
 2. Llamado: Se usan `()`
 
 ```python
@@ -194,7 +194,7 @@ Estos métodos ligados pueden ser el origen de errores por desprolijidad, que no
 >>> print('Costo : %0.2f' % m.costo)
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-TypeError: float argument required
+TypeError: must be real number, not method
 >>>
 ```
 
@@ -223,7 +223,7 @@ Ejemplo:
 
 ```python
 if hasattr(obj, 'x'):
-    x = getattr(obj, 'x'):
+    x = getattr(obj, 'x')
 else:
     x = None
 ```
@@ -251,7 +251,7 @@ Lote('Pera', 100, 490.1)
 Fijate lo que ocurre cuando leés un camión de frutas y mirás la salida resultante después de hacer estos cambios. Un ejemplo:
 
 ```python
->>> import informe_final
+>>> import informe_final_final as informe_final
 >>> camion = informe_final.leer_camion('../Data/camion.csv')
 >>> camion
 ... fijate cuál es la salida ...
@@ -282,7 +282,7 @@ Si te dan ganas, en el archivo `formato_tabla.py` usá esta idea pero extendela,
 Tal como antes hicimos con la función `imprimir_informe()`, `imprimir_tabla()` también debería aceptar cualquier instancia de la clase `FormatoTabla` para definir el formato de la salida. La idea es que funcione más o menos así:
 
 ```python
->>> import informe_final
+>>> import informe_final_final as informe_final
 >>> camion = informe_final.leer_camion('../Data/camion.csv')
 >>> from formato_tabla import crear_formateador, imprimir_tabla
 >>> formateador = crear_formateador('txt')

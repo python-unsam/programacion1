@@ -4,11 +4,11 @@
 
 En esta clase vimos las ventajas de estructurar un programa con las ideas de Programación Orientada a Objetos. Vimos cómo podés definir tus propias clases y te mostramos cómo este paradigma puede aportar tanto a la organización de un programa "estático" como también para preparar programas para que sean fácilmente extensibles. 
 
-Una de las formas de extender el comportamiento de un programa es definir una interfase de interacción entre objetos de modo que un comportamiento nuevo pueda programarse sin tocar (casi) el código preexistente. 
+Una de las formas de extender el comportamiento de un programa es definir una interfaz de interacción entre objetos de modo que un comportamiento nuevo pueda programarse sin tocar (casi) el código preexistente. 
 
 Otra forma muy interesante es definir clases base, abstractas, que van a ser implementadas luego, por herencia, en sus versiones definitivas. 
 
-La experiencia te va a permitir decidir (quizás tardíamente) cuándo es mas conveniente una arquitectura o la otra.
+La experiencia te va a permitir decidir (quizás tardíamente) cuándo es más conveniente una arquitectura o la otra.
 
 * Para cerrar esta clase te pedimos que recopiles las soluciones de los siguientes ejercicios:
     1. El archivo `informe_final_finalPosta.py` del [Ejercicio 10.8](../10_Clases_y_Objetos/03_Herencia.md#ejercicio-108-volvamos-a-armar-todo).

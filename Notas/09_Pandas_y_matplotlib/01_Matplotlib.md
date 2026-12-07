@@ -2,10 +2,10 @@
 
 # 9.1 La biblioteca matplotlib
 
-Matplotlib es probablemente la biblioteca de Python más usada para crear gráficos en 2D, también llamados plots. Provee una forma rápida de graficar datos en varios formatos de alta calidad que pueden ser compartidos y/o publicados. En esta sección vamos a ver los usos  más comunes de matplotlib. En [este video](https://youtu.be/c7fR1KkvKFQ) encontrarán una introducción breve a esta sección.
+Matplotlib es probablemente la biblioteca de Python más usada para crear gráficos en 2D, también llamados plots. Provee una forma rápida de graficar datos en varios formatos de alta calidad que pueden ser compartidos y/o publicados. En esta sección vamos a ver los usos  más comunes de matplotlib. En [este video](https://youtu.be/c7fR1KkvKFQ) vas a encontrar una introducción breve a esta sección.
 
 ##  pyplot
-*pyplot* proporciona una interfase a la biblioteca de matplotlib. Pyplot está diseñada siguiendo el estilo de Matlab y la mayoría de los comandos para graficar en pyplot tienen análogos en Matlab con argumentos similares. Explicaremos las instrucciones más importantes con ejemplos interactivos. 
+*pyplot* proporciona una interfaz a la biblioteca de matplotlib. Pyplot está diseñada siguiendo el estilo de Matlab y la mayoría de los comandos para graficar en pyplot tienen análogos en Matlab con argumentos similares. Explicaremos las instrucciones más importantes con ejemplos interactivos. 
 
 ```python
 from matplotlib import pyplot as plt
@@ -23,7 +23,7 @@ X = np.linspace(-np.pi, np.pi, 256)
 C, S = np.cos(X), np.sin(X)
 ```
 
-Ahora tenemos un array de numpy con 256 valores que van desde -π a +π (incluído). C tiene los valores del coseno (256 valores) y S tiene los valores del seno (256 valores).
+Ahora tenemos un array de numpy con 256 valores que van desde -π a +π (incluido). C tiene los valores del coseno (256 valores) y S tiene los valores del seno (256 valores).
 
 ### El ploteo estándar
 
@@ -65,10 +65,10 @@ plt.subplot(1, 1, 1)
 X = np.linspace(-np.pi, np.pi, 256)
 C, S = np.cos(X), np.sin(X)
 
-# Plotea el coseno con una línea azul contínua de ancho 1 (en pixeles)
+# Plotea el coseno con una línea azul continua de ancho 1 (en pixeles)
 plt.plot(X, C, color="blue", linewidth=1.0, linestyle="-")
 
-# Plotea el seno con una línea verde contínua de ancho 1 (en pixeles)
+# Plotea el seno con una línea verde continua de ancho 1 (en pixeles)
 plt.plot(X, S, color="green", linewidth=1.0, linestyle="-")
 
 # Rango del eje x
@@ -84,7 +84,7 @@ plt.ylim(-1.0, 1.0)
 plt.yticks(np.linspace(-1, 1, 5))
 
 # Podemos grabar el gráfico (con 72 dpi)
-# plt.savefig("ejercicio_2.png)", dpi=72)
+# plt.savefig("ejercicio_2.png", dpi=72)
 
 # Mostramos el resultado en pantalla
 plt.show()
@@ -94,7 +94,7 @@ plt.show()
 
 Los gráficos que genera matplotlib son muy flexibles, te dejamos [un machete](https://github.com/matplotlib/cheatsheets) resumiendo las variaciones más usuales.
 
-A continuación presentamos detalles técnicos de esta biblioteca tan útil. No hace falta que te los aprendas (igual te los vas a olvidar), ni que pruebes todas las combinaciones. Podés volver a esta página o a la [documentación](https://matplotlib.org/) cuando lo necesites. Iguál mirá los ejercicios al final de esta sección, te pediremos que entregues el segundo.
+A continuación presentamos detalles técnicos de esta biblioteca tan útil. No hace falta que te los aprendas (igual te los vas a olvidar), ni que pruebes todas las combinaciones. Podés volver a esta página o a la [documentación](https://matplotlib.org/) cuando lo necesites. Igual mirá los ejercicios al final de esta sección, te pediremos que entregues el segundo.
 
 ## Detalles de un plot simple
 
@@ -221,7 +221,7 @@ plt.annotate(r'$sin(\frac{2\pi}{3})=\frac{\sqrt{3}}{2}$',
 
  Notá (vas a tener que mirar muy de cerca) que los ejes tapan los trazos de las funciones seno y coseno, y éstas tapan los valores escritos sobre los ejes. Si esto fuera una publicación quedaría feo.
 
- Podemos hacer más grandes las marcas y los textos y ajustar sus propiedades de modo que tengan sean semi-transparentes. Esto nos permitirá ver un poco mejor los datos y los textos. 
+ Podemos hacer más grandes las marcas y los textos y ajustar sus propiedades de modo que sean semitransparentes. Esto nos permitirá ver un poco mejor los datos y los textos. 
 
 ```python
 ...
@@ -241,7 +241,7 @@ Hasta acá dibujamos gráficos y creamos sus ejes de forma implícita. Esto es b
 
 Mientras que *subplot* ubica a sus plots en posiciones espaciadas regularmente (una grilla) uno puede ubicar los *ejes* libremente en la figura. Ambas cosas pueden ser útiles, depende de qué estés buscando.
 
-Aunque trabajamos con figuras y subplots sin llamarlos explicitamente, es bueno saber que al invocar `plot()` matplotlib llama a `gca()` (get current axes) para obtener acceso a los ejes, y `gca()` a su vez llama a `gcf()` (get current figure) para obtener acceso a la figura. Si no existe tal figura, llama a `figure()` para crearla o más estrictamente hablando, para crear un un único subplot (el número 1 en una grilla de 1x1). Aunque no pidamos explícitamente crear una figura, ésta es creada cuando la necesitamos. Veamos un poco los detalles.
+Aunque trabajamos con figuras y subplots sin llamarlos explícitamente, es bueno saber que al invocar `plot()` matplotlib llama a `gca()` (get current axes) para obtener acceso a los ejes, y `gca()` a su vez llama a `gcf()` (get current figure) para obtener acceso a la figura. Si no existe tal figura, llama a `figure()` para crearla o más estrictamente hablando, para crear un único subplot (el número 1 en una grilla de 1x1). Aunque no pidamos explícitamente crear una figura, ésta es creada cuando la necesitamos. Veamos un poco los detalles.
 
 ### Figuras
 
@@ -273,30 +273,124 @@ fig = plt.figure(figsize=(cm2inch(12.8), cm2inch(9.6)))
 
 
 ### Subplots
-Podés disponer tus plots en una grilla de intervalos regulares si usás `subplots`. Sólo tenés que especificar el número de filas, el de columnas y finalmente el número de subplot para activar el subplot correspondiente.
+Podés disponer tus plots en una grilla de intervalos regulares si usás `subplot`. Sólo tenés que especificar el número de filas, el de columnas y finalmente el número de subplot para activar el subplot correspondiente. Los subplots se numeran desde 1, de izquierda a derecha y de arriba hacia abajo.
 
-Ejemplo:
+Ejemplo: una grilla de 2 filas y 1 columna.
+
+```python
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(6, 4))
+plt.subplot(2, 1, 1)  # 2 filas, 1 columna, subplot número 1
+plt.xticks([])
+plt.yticks([])
+plt.text(0.5, 0.5, 'subplot(2,1,1)', ha='center', va='center', size=24, alpha=0.5)
+
+plt.subplot(2, 1, 2)  # 2 filas, 1 columna, subplot número 2
+plt.xticks([])
+plt.yticks([])
+plt.text(0.5, 0.5, 'subplot(2,1,2)', ha='center', va='center', size=24, alpha=0.5)
+
+plt.tight_layout()    # ajusta los espacios entre subplots
+plt.show()
+```
 
 ![COPETE](./sphx_glr_plot_subplot-horizontal_001.png)
 
-Ejemplo:
+La función `plt.text(x, y, texto)` escribe un texto en la posición `(x, y)` de los ejes (si no se cambian los límites, los ejes van de 0 a 1); `ha` y `va` indican la alineación horizontal y vertical del texto, y `alpha` su transparencia.
+
+Ejemplo: una grilla de 1 fila y 2 columnas.
+
+```python
+plt.figure(figsize=(6, 4))
+plt.subplot(1, 2, 1)
+plt.xticks([])
+plt.yticks([])
+plt.text(0.5, 0.5, 'subplot(1,2,1)', ha='center', va='center', size=24, alpha=0.5)
+
+plt.subplot(1, 2, 2)
+plt.xticks([])
+plt.yticks([])
+plt.text(0.5, 0.5, 'subplot(1,2,2)', ha='center', va='center', size=24, alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+```
 
 ![COPETE](./sphx_glr_plot_subplot-vertical_001.png)
 
-Ejemplo:
+Ejemplo: una grilla de 2x2.
+
+```python
+plt.figure(figsize=(6, 4))
+for i in range(1, 5):
+    plt.subplot(2, 2, i)
+    plt.xticks([])
+    plt.yticks([])
+    plt.text(0.5, 0.5, f'subplot(2,2,{i})', ha='center', va='center', size=20, alpha=0.5)
+
+plt.tight_layout()
+plt.show()
+```
 
 ![COPETE](./sphx_glr_plot_subplot-grid_001.png)
 
 ### Ejes
 Podés usar los ejes para ubicar los plots en cualquier lugar de la figura. Si queremos poner un pequeño gráfico como inserto en uno más grande, lo podemos hacer moviendo sus ejes.
 
+Para eso se usa `plt.axes([izquierda, abajo, ancho, alto])`, que crea unos ejes nuevos en esa posición. Los cuatro números se miden como fracción del tamaño de la figura: `(0, 0)` es la esquina inferior izquierda y `(1, 1)` la superior derecha. Por ejemplo, `plt.axes([0.1, 0.1, 0.8, 0.8])` crea unos ejes que empiezan al 10% del ancho y del alto de la figura y ocupan el 80% de cada dimensión. Lo que grafiques después (con `plt.plot`, `plt.text`, etc.) se dibuja en los últimos ejes creados.
+
 Ejemplo:
+
+```python
+plt.axes([0.1, 0.1, 0.8, 0.8])  # ejes grandes
+plt.xticks([])
+plt.yticks([])
+plt.text(0.6, 0.6, 'axes([0.1, 0.1, 0.8, 0.8])', ha='center', va='center', size=20, alpha=0.5)
+
+plt.axes([0.2, 0.2, 0.3, 0.3])  # ejes chicos, encima de los anteriores
+plt.xticks([])
+plt.yticks([])
+plt.text(0.5, 0.5, 'axes([0.2, 0.2, 0.3, 0.3])', ha='center', va='center', size=16, alpha=0.5)
+
+plt.show()
+```
 
 ![COPETE](./sphx_glr_plot_axes_001.png)
 
 Ejemplo:
 
+```python
+for pos in [0.1, 0.2, 0.3, 0.4]:
+    plt.axes([pos, pos, 0.5, 0.5])
+    plt.xticks([])
+    plt.yticks([])
+    plt.text(0.1, 0.1, f'axes([{pos}, {pos}, 0.5, 0.5])', ha='left', va='center', size=16, alpha=0.5)
+
+plt.show()
+```
+
 ![COPETE](./sphx_glr_plot_axes-2_001.png)
+
+### Figura y ejes como objetos: `fig, ax = plt.subplots()`
+
+Hasta acá usamos funciones de `plt` que actúan sobre la figura y los ejes *actuales*. Matplotlib ofrece también otra forma de trabajar, muy usada en su documentación y en los ejemplos que vas a encontrar en internet: pedir la figura y los ejes como objetos y llamar a sus métodos. La función `plt.subplots(filas, columnas)` (con *s* al final) crea una figura con una grilla de subplots y devuelve la figura y los ejes:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+X = np.linspace(-np.pi, np.pi, 256)
+
+fig, axs = plt.subplots(1, 2, figsize=(8, 3))  # una fila y dos columnas de subplots
+axs[0].plot(X, np.cos(X), color='blue')
+axs[0].set_title('coseno')
+axs[1].plot(X, np.sin(X), color='red')
+axs[1].set_title('seno')
+plt.show()
+```
+
+Acá `axs` es un arreglo con los dos ejes: `axs[0]` es el de la izquierda. Casi todas las funciones de `plt` tienen un método equivalente en los ejes, a veces con otro nombre: por ejemplo, `plt.title(...)` corresponde a `ax.set_title(...)` y `plt.xlim(...)` a `ax.set_xlim(...)`. Si querés un único subplot, escribí `fig, ax = plt.subplots()`. En realidad ya usaste esta idea más arriba, cuando obtuvimos los ejes actuales con `ax = plt.gca()` para mover el contorno.
 
 
 ## Ejercicios:
@@ -348,9 +442,9 @@ plt.show()
 
 En este ejercicio te pedimos:
 
-1. Modificá el código anterior para ponerles nombres a los ejes ("tiempo" y distancia al origen") y al gráfico. 
+1. Modificá el código anterior para ponerles nombres a los ejes ("tiempo" y "distancia al origen") y al gráfico. 
 2. Graficá 12 trayectorias en la misma figura, con diferentes colores.
-3. Usá la estructura de subplots sugerida en el [Ejercicio 9.1](../09_Pandas_y_matplotlib/01_Matplotlib.md#ejercicio-91-subplots-fuera-de-una-grilla) para graficar tres pubplots en una figura:
+3. Usá la estructura de subplots sugerida en el [Ejercicio 9.1](../09_Pandas_y_matplotlib/01_Matplotlib.md#ejercicio-91-subplots-fuera-de-una-grilla) para graficar tres subplots en una figura:
     * Arriba, grande, 12 trayectorias aleatorias como en el inciso anterior
     * Abajo a la izquierda la trayectoria que más se aleja del origen.
     * Abajo a la derecha la trayectoria que menos se aleja del origen.
@@ -384,7 +478,7 @@ plt.ylim(-1.25, +1.25)
 
 
 ### Ejercicio 9.4: Coordenadas polares
-A partir de este código, generá un gráfico como el siguiente.
+A partir de este código, generá un gráfico como el siguiente. La primera línea crea unos ejes que ocupan toda la figura (mirá la sección [Ejes](#ejes)).
 
 ```python
 plt.axes([0, 0, 1, 1])
@@ -402,7 +496,7 @@ for r, bar in zip(radii, bars):
 
 ![COPETE](./sphx_glr_plot_polar_001.png)
 
-_Pista_: sólo necesitás modifcar los ejes en la primera línea. Fijate que hay un parámetro `polar` que tiene por omisión valor `False`.
+_Pista_: sólo necesitás modificar los ejes en la primera línea. Fijate que hay un parámetro `polar` que tiene por omisión valor `False`.
 
 ### Ejercicio 9.5: Setear el color de un scatter plot
 Modificá el código que sigue para generar un gráfico similar al que se muestra, prestando atención a los límites, el tamaño de las marcas, el color, y la transparencia de los trazos.

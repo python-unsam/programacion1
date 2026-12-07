@@ -14,7 +14,7 @@ La clase debe tener un método constructor para crear el rectángulo a partir de
 * `altura()` que dé la medida de la altura del rectángulo.
 * `area()` que dé la medida del área del rectángulo.
 * Creá métodos especiales `__str__` y `__repr__`.
-* `desplazar(desplazamiento)` que dado un desplazamiento (de tipo Punto) desplace el rectángulo en ambas coordenadas usando el método `add` de la clase Punto.
+* `desplazar(desplazamiento)` que dado un desplazamiento (de tipo Punto) desplace el rectángulo en ambas coordenadas usando el método `__add__` de la clase Punto (es decir, el operador `+`).
 * `rotar()` que rote el rectángulo sobre su esquina inferior derecha 90 grados a la derecha.
 
 Probá tu código:
@@ -56,13 +56,13 @@ Este ejercicio está relacionado con un error muy común en Python. Escribí una
 
 Probá tu código creando dos objetos, `madre_canguro` y `cangurito` y guardá en el marsupio de la madre algunos objetos y al propio cangurito. 
 
-Luego, mirá el ejemplo `canguro_malo.py` copiado a continuación. Este ejemplo intenta resolver el problema anterior, pero tiene un bug. Analizalo y corregilo. Entregá como respuesta un archivo `canguros_buenos.py` conteniendo, perimero la clase definida por vos y luego una corrección de la clase definida en el ejemplo, junto con un comentario indicando dónde estaba el error y en qué constía. 
+Luego, mirá el ejemplo `canguro_malo.py` copiado a continuación. Este ejemplo intenta resolver el problema anterior, pero tiene un bug. Analizalo y corregilo. Entregá como respuesta un archivo `canguros_buenos.py` conteniendo, primero, la clase definida por vos y luego una corrección de la clase definida en el ejemplo, junto con un comentario indicando dónde estaba el error y en qué consistía. 
 
  
 ```python
 # canguro_malo.py
-"""Este código continene un 
-bug importante y dificil de ver
+"""Este código contiene un 
+bug importante y difícil de ver
 """
 
 class Canguro:
@@ -114,7 +114,7 @@ Antes de entregar, comentá en el archivo la sección que contiene a la clase co
 
 Una **cola** es una estructura de datos. Se caracteriza por contener una secuencia de elementos y dos operaciones: encolar y desencolar. La primera, encolar, agrega un elemento al final de la secuencia que contiene la cola. Desencolar, por su parte, devuelve el primer elemento de la secuencia y lo elimina de la misma. 
 
-Las colas también se llaman estructuras FIFO (del inglés First In First Out), debido a que el primer elemento en entrar a la cola será también el primero en salir. El nombre cola se le da por su analogía con las colas que hacemos (o hacíamos cuando podíamos salir de casa) para entrar al cine, por ejemplo.
+Las colas también se llaman estructuras FIFO (del inglés First In First Out), debido a que el primer elemento en entrar a la cola será también el primero en salir. El nombre cola se le da por su analogía con las colas que hacemos para entrar al cine, por ejemplo.
 
 <p align="center">
 <img src="./colas.png" width="400">
@@ -214,15 +214,15 @@ la ejecución de `g()` resulta en:
 >>> g()
 En g, antes de llamar a f, x vale 10
 En f, x vale 50
-En g, después de llamar a f, x vale 10. 
+En g, después de llamar a f, x vale 10
 ```
 
-Para poder volver a recuperar el valor 10 para `x` en `g()` luego de llamar a `f()` se manejó adecuadamente la pila de llamadas. Podemos pensar que en la ejecución de `g()`, justo antes de llamar a `f()` había un _estado_ que podría ser resumido en `estado = {función: 'g', próxima_línea_a_ejecutar: 4, variables: {x: 10, b: 45}}`. Luego se ejecuta la cuarta línea de código. El intérprete incrementa `próxima_línea_a_ejecutar` y, antes de llamar a `f()`,  **apila** el `estado` en la pila de llamadas. Al llamar a `f()`, el nuevo estado pasa a ser `estado = {función: 'f', próxima_línea_a_ejecutar: 1, variables = {}}`. El intéreprete ejecuta las tres líneas de código de `f`, incrementando la variable `próxima_línea_a_ejecutar` en cada paso, y agregando `x:50` y luego `a:20` el estado de las variables. Por lo tanto, termina la ejecución de `f` en el `estado = {función: 'f', próxima_línea_a_ejecutar: 4, variables = {x: 50, a: 20}}`. Como ya no hay más código que ejecutar de `f()` el intérprete **desapila**  un estado y continúa con la ejecución usando `estado = {función: 'g', próxima_línea_a_ejecutar: 5, variables: {x: 10, b: 45}}`, y por lo tanto imprime:
+Para poder volver a recuperar el valor 10 para `x` en `g()` luego de llamar a `f()` se manejó adecuadamente la pila de llamadas. Numeremos las líneas del cuerpo de cada función empezando en 1 (sin contar la línea del `def`): en `g()`, la línea 4 es la llamada `f()`. Podemos pensar que en la ejecución de `g()`, justo antes de llamar a `f()` había un _estado_ que podría ser resumido en `estado = {función: 'g', próxima_línea_a_ejecutar: 4, variables: {x: 10, b: 45}}`. Luego empieza a ejecutarse la cuarta línea: el intérprete incrementa `próxima_línea_a_ejecutar` (que pasa a valer 5) y, antes de llamar a `f()`, **apila** el `estado` en la pila de llamadas. Al llamar a `f()`, el nuevo estado pasa a ser `estado = {función: 'f', próxima_línea_a_ejecutar: 1, variables: {}}`. El intérprete ejecuta las tres líneas de código de `f`, incrementando la variable `próxima_línea_a_ejecutar` en cada paso, y agregando `x: 50` y luego `a: 20` al estado de las variables. Por lo tanto, termina la ejecución de `f` en el `estado = {función: 'f', próxima_línea_a_ejecutar: 4, variables: {x: 50, a: 20}}`. Como ya no hay más código que ejecutar de `f()` el intérprete **desapila**  un estado y continúa con la ejecución usando `estado = {función: 'g', próxima_línea_a_ejecutar: 5, variables: {x: 10, b: 45}}`, y por lo tanto ejecuta la quinta línea de `g()`, que imprime:
 ```
-En g, después de llamar a f, x vale 10. 
+En g, después de llamar a f, x vale 10
 ```
 
-Estos conceptos son importantes para diseñar funciones que se llaman a sí mismas _recursivamente_ (hay una clase optativas sobre recursión). Si no fuera por la pila de llamadas, los valores de las variables de las diferentes instancias de una función recursiva correrían el riesgo de mezclarse y confundirse.
+Estos conceptos son importantes para diseñar funciones que se llaman a sí mismas (funciones _recursivas_). Si no fuera por la pila de llamadas, los valores de las variables de las diferentes instancias de una función recursiva correrían el riesgo de mezclarse y confundirse.
 
 ### Ejercicio 10.13: implementar el TAD pila
 Implementá en una clase `Pila` el TAD descripto anteriormente con los métodos `apilar()`, `desapilar()` y `esta_vacia()`.
@@ -235,13 +235,13 @@ def mostrar_x_del_estado(estado):
 
 
 pila_de_llamadas = Pila()
-#la ejecución está en la línea 3 de g(). El estado tiene x=10.
+#en g() ya se ejecutaron las líneas 1 y 2: la próxima es la 3. El estado tiene x=10.
 estado = {'función': 'g', 'próxima_línea_a_ejecutar': 3, 'variables': {'x': 10, 'b': 45}}
 mostrar_x_del_estado(estado)
-#sigo ejecutando, toca llamar a f(): incremento y apilo el estado.
+#se ejecuta la línea 3 y toca llamar a f() (línea 4): incremento y apilo el estado.
 estado['próxima_línea_a_ejecutar'] = 5
 pila_de_llamadas.apilar(estado)
-#llamo a f y ejecuto primeras líneas
+#llamo a f y ejecuto sus dos primeras líneas
 estado = {'función': 'f', 'próxima_línea_a_ejecutar': 3, 'variables': {'x': 50, 'a': 20}}
 mostrar_x_del_estado(estado)
 #termina ejecución de f: se desapila el estado:

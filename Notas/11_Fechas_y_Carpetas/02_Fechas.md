@@ -40,9 +40,9 @@ En Python podemos usar la función `dir()` para obtener una lista de todos los a
 
 ```python
 >>> print(dir(datetime))
-['MAXYEAR', 'MINYEAR', '__builtins__', '__cached__', '__doc__', '__file__',
- '__loader__', '__name__', '__package__', '__spec__', '_divide_and_round',
- 'date', 'datetime', 'datetime_CAPI', 'time', 'timedelta', 'timezone', 'tzinfo']
+['MAXYEAR', 'MINYEAR', 'UTC', '__all__', '__builtins__', '__cached__', '__doc__',
+ '__file__', '__loader__', '__name__', '__package__', '__spec__', 'date', 'datetime',
+ 'datetime_CAPI', 'time', 'timedelta', 'timezone', 'tzinfo']
 ```
 
 
@@ -94,6 +94,8 @@ En los sistemas operativos derivados de Unix (Mac OS X, Linux, etc.) se toma com
 Fecha = 2012-01-10
 ```
 
+`fromtimestamp()` da la fecha según la hora local de tu computadora: en Argentina este timestamp corresponde al 10 de enero de 2012 a la noche, pero en un lugar con otro huso horario podrías obtener el 11 de enero.
+
 Esto es importante porque las fechas de modificación de los archivos usan timestamps por ejemplo.
 
 ### Ejemplo: Obtener el año, el mes y el día por separado.
@@ -113,7 +115,7 @@ print('Día de la semana:', hoy.weekday()) # va de 0 a 6 empezando en lunes
 
 ## La clase datetime.time
 
-Un objeto de la clase `time` representa la hora local (de como este configurada tu computadora). No nos vamos a meter en esta clase con los [husos horarios](https://es.wikipedia.org/wiki/Huso_horario) (conocido también como timezones), pero si vas a usar datos provistos por otras personas, es importante que sepas si está expresado en tu hora local, en la hora local de otro lugar o en [UTC](https://es.wikipedia.org/wiki/Tiempo_universal_coordinado).
+Un objeto de la clase `time` representa la hora local (según cómo esté configurada tu computadora). No nos vamos a meter en esta clase con los [husos horarios](https://es.wikipedia.org/wiki/Huso_horario) (conocido también como timezones), pero si vas a usar datos provistos por otras personas, es importante que sepas si está expresado en tu hora local, en la hora local de otro lugar o en [UTC](https://es.wikipedia.org/wiki/Tiempo_universal_coordinado).
 
 ### Ejemplo: Representar la hora con un objeto `time`
 
@@ -183,7 +185,7 @@ Los primeros tres argumentos, `year`, `month` y `day` del constructor `datetime(
 
 El siguiente código genera un objeto `datetime` con valores pasados por parámetro y luego imprime la información.
 
-En particular, muestra cómo convertir una fecha a timestamp. En general los timestamps son enteros y no tienen en cuenta las décimas de segundos.
+En particular, muestra cómo convertir una fecha a timestamp. El método `timestamp()` devuelve un `float`: la parte entera cuenta los segundos y la parte decimal, las fracciones de segundo. Como `a` no tiene información sobre el huso horario, Python lo interpreta en la hora local de tu computadora, así que el timestamp que obtengas depende de cómo esté configurada (en Argentina vas a obtener `1618998811.34226`).
 
 ```python
 from datetime import datetime
@@ -238,7 +240,7 @@ Observá que `t3` y `t6` son de tipo `<class 'datetime.timedelta'>`.
 >>> t3 = t1 - t2
 
 >>> print('t3 =', t3)
-2 days, 13:55:39
+t3 = 2 days, 13:55:39
 ```
 
 `t3` también es de tipo `<class 'datetime.timedelta'>`.
@@ -320,7 +322,7 @@ En el programa de arriba, `t`, `s1` y `s2` son cadenas. Y los códigos de format
 * `%Y` - año [0001,..., 2018, 2019,..., 9999]
 * `%m` - mes [01, 02, ..., 11, 12]
 * `%d` - día [01, 02, ..., 30, 31]
-* `%H` - hora [00, 01, ..., 22, 23
+* `%H` - hora [00, 01, ..., 22, 23]
 * `%M` - minuto [00, 01, ..., 58, 59]
 * `%S` - segundo [00, 01, ..., 58, 59]
 
@@ -364,23 +366,23 @@ Escribí una función llamada `vida_en_segundos(fecha_nac)` a la que le pasás t
 Guardá este código en el archivo `vida.py`.
 
 ### Ejercicio 11.2: Cuánto falta
-Un conocido canal Argentino tiene por costumbre anunciar la cantidad de días que faltan para la próxima primavera.
+Un conocido canal argentino tiene por costumbre anunciar la cantidad de días que faltan para la próxima primavera.
 
 ![Figura](./cronica.jpg)
 
 
-Escribí un programa que asista a los técnicos del canal indicándoles, al correr el programa el número que deben poner en la placa.
+Escribí un programa que asista al personal técnico del canal indicándole, al correr el programa, el número que tiene que poner en la placa: la cantidad de días que faltan desde hoy hasta el próximo 21 de septiembre, que es la fecha que tomamos como comienzo de la primavera. Si el 21 de septiembre de este año ya pasó, hay que contar los días hasta el 21 de septiembre del año siguiente.
 
 ### Ejercicio 11.3: Fecha de reincorporación
 Si tenés una licencia por nacimiento que empieza el 26 de septiembre de 2020 y dura 200 días, ¿qué día te reincorporás al trabajo?
 
 ### Ejercicio 11.4: Días hábiles
-Escribí una función `dias_habiles(inicio, fin, feriados)` que calcule los días hábiles entre dos fechas dadas. La función debe tener como argumentos el día inicial, el día final, y una lista con las fechas correspondientes a los feriados que haya en ese lapso, y debe devolver una lista con las fechas de días hábiles del período, incluyendo la fecha inicial y la fecha final indicadas. Las fechas de entrada y salida deben manejarse en formato de texto.
+Escribí una función `dias_habiles(inicio, fin, feriados)` que calcule los días hábiles entre dos fechas dadas. La función debe tener como argumentos el día inicial, el día final, y una lista con las fechas correspondientes a los feriados que haya en ese lapso, y debe devolver una lista con las fechas de días hábiles del período, incluyendo la fecha inicial y la fecha final indicadas. Las fechas de entrada y salida deben manejarse como cadenas en formato 'dd/mm/AAAA', como en el Ejercicio 11.1.
 
 Consideramos día hábil a un día que no es feriado ni sábado ni domingo.
 
-Probala entre el 20 de septiembre de 2020  y el 10 de octubre del mismo año, sabiendo que no hubo feriados en el medio.
-Probala entre ese día y fin del 2020 considerando los siguientes feriados de Argentina:
+Probala entre el 20 de septiembre de 2020 y el 10 de octubre del mismo año, sabiendo que no hubo feriados en el medio.
+Después probala entre el 10 de octubre y el 31 de diciembre de 2020, considerando los siguientes feriados de Argentina:
 
 `feriados = ['12/10/2020', '23/11/2020', '7/12/2020', '8/12/2020', '25/12/2020']`
 

@@ -25,10 +25,10 @@ Se dice que `Hijo` es una clase derivada o subclase. La clase `Padre` es conocid
 Al usar herencia podés tomar una clase existente y ...
 
 * Agregarle métodos
-* Redifinir métodos existentes
+* Redefinir métodos existentes
 * Agregar nuevos atributos
 
-Podés verlo como una forma de **extender** de tu codigo existente. Darle nuevos comportamientos, abarcar un abanico más amplio de posibilidades ó aumentar su compatibilidad. 
+Podés verlo como una forma de **extender** tu código existente. Darle nuevos comportamientos, abarcar un abanico más amplio de posibilidades ó aumentar su compatibilidad. 
 
 ### Ejemplo
 
@@ -110,7 +110,7 @@ class MiLote(Lote):
         return 1.25 * costo_orig
 ```
 
-Usá `super()` para llamar al método de la clase base (del la cual ésta es heredera).
+Usá `super()` para llamar al método de la clase base (de la cual ésta es heredera).
 
 ### El método `__init__` y herencia.
 
@@ -236,13 +236,13 @@ def imprimir_informe(data_informe):
         print('%10s %10d %10.2f %10.2f' % row)
 ```
 
-Al ejecutar tu programa `informe_final.py` la salida es algo parecido a esto: 
+Al ejecutar tu programa `informe_final_final.py` la salida es algo parecido a esto: 
 
 ```python
 >>> import informe_final_final as informe_final
 >>> informe_final.informe_camion('../Data/camion.csv', '../Data/precios.csv')
     Nombre    Cajones     Precio     Cambio
- ---------- ---------- ---------- ----------
+---------- ---------- ---------- ----------
       Lima        100      $32.2       8.02
    Naranja         50      $91.1      15.18
      Caqui        150    $103.44       2.02
@@ -293,7 +293,7 @@ def imprimir_informe(data_informe, formateador):
     Imprime una tabla prolija desde una lista de tuplas
     con (nombre, cajones, precio, diferencia) 
     '''
-    formateador.encabezado(['Nombre', 'Cantidad', 'Precio', 'Cambio'])
+    formateador.encabezado(['Nombre', 'Cajones', 'Precio', 'Cambio'])
     for nombre, cajones, precio, cambio in data_informe:
         rowdata = [nombre, str(cajones), f'{precio:0.2f}', f'{cambio:0.2f}']
         formateador.fila(rowdata)
@@ -324,6 +324,8 @@ def informe_camion(archivo_camion, archivo_precios):
     formateador = formato_tabla.FormatoTabla()
     imprimir_informe(data_informe, formateador)
 ```
+
+Fijate que usamos `dict(leer_precios(archivo_precios))`: en la versión de `informe_final.py` que te dejamos, `leer_precios()` devuelve una lista de tuplas, y `hacer_informe()` necesita un diccionario. Si tu `leer_precios()` ya devuelve un diccionario, el `dict()` no hace falta (aunque tampoco molesta). En los ejemplos que siguen mantenemos esa línea igual.
 
 Ejecutá este código:
 
@@ -374,7 +376,7 @@ def informe_camion(archivo_camion, archivo_precios):
     '''
     # Leer archivos con datos
     camion = leer_camion(archivo_camion)
-    precios = leer_precios(archivo_precios)
+    precios = dict(leer_precios(archivo_precios))
 
     # Obtener los datos para un informe
     data_informe = hacer_informe(camion, precios)
@@ -390,7 +392,7 @@ Este código debería dar la misma salida que antes:
 >>> ========================REINICIAR INTERPRETE========================
 >>> import informe_final_final as informe_final
 >>> informe_final.informe_camion('../Data/camion.csv', '../Data/precios.csv')
-    Nombre   Cantidad     Precio     Cambio 
+    Nombre    Cajones     Precio     Cambio 
 ---------- ---------- ---------- ---------- 
       Lima        100      32.20       8.02 
    Naranja         50      91.10      15.18 
@@ -427,7 +429,7 @@ def informe_camion(archivo_camion, archivo_precios):
     '''
     # Leer archivos con datos
     camion = leer_camion(archivo_camion)
-    precios = leer_precios(archivo_precios)
+    precios = dict(leer_precios(archivo_precios))
 
     # Obtener los datos para un informe
     data_informe = hacer_informe(camion, precios)
@@ -443,7 +445,7 @@ Ahora la salida debería tener este aspecto:
 >>> ========================REINICIAR INTERPRETE========================
 >>> import informe_final_final as informe_final
 >>> informe_final.informe_camion('../Data/camion.csv', '../Data/precios.csv')
-Nombre,Cantidad,Precio,Cambio
+Nombre,Cajones,Precio,Cambio
 Lima,100,32.20,8.02
 Naranja,50,91.10,15.18
 Caqui,150,103.44,2.02
@@ -486,7 +488,7 @@ def informe_camion(archivo_camion, archivo_precios, fmt = 'txt'):
     '''
     # Leer archivos con datos
     camion = leer_camion(archivo_camion)
-    precios = leer_precios(archivo_precios)
+    precios = dict(leer_precios(archivo_precios))
 
     # Obtener los datos para un informe
     data_informe = hacer_informe(camion, precios)
@@ -518,7 +520,7 @@ def informe_camion(archivo_camion, archivo_precios, fmt = 'txt'):
     '''
     # Lee archivos de datos
     camion = leer_camion(archivo_camion)
-    precios = leer_precios(archivo_precios)
+    precios = dict(leer_precios(archivo_precios))
 
     # Crea la data del informe
     data_informe = hacer_informe(camion, precios)
@@ -547,7 +549,7 @@ Modificá tu programa `informe_final_final.py` de modo que la función `informe_
 >>>
 ```
 
-Modificá el programa principal y usá `sys.argv()` para poder definir un formato particular directamente desde la línea de comandos. En el siguiente ejemplo se ve un caso de uso. Idealmente, ese parámetro debería ser opcional y, si no se lo pasás, debería andar como antes.
+Modificá el programa principal y usá `sys.argv` para poder definir un formato particular directamente desde la línea de comandos. En el siguiente ejemplo se ve un caso de uso. Idealmente, ese parámetro debería ser opcional y, si no se lo pasás, debería andar como antes.
 
 ```bash
 bash $ python3 informe_final_finalPosta.py ../Data/camion.csv ../Data/precios.csv csv
@@ -575,7 +577,7 @@ Siempre que tu programa adhiera a la interfaz de objetos definida por tu clase, 
 
 Dicho esto, es cierto que diseñar un programa en el paradigma orientado a objetos puede resultar algo difícil. Si vas a encarar proyectos grandes con esta herramienta, consultá libros sobre patrones de diseño en POO. De todos modos, haber entendido lo que acabamos de hacer te permite llegar bastante lejos.
 
-Por último, y ante alguans consultas: lo de nombrar a los archivos `informe.py`, `informe_final.py`, `informe_final_final.py`, e `informe_final_finalPosta.py` es solo una forma irónica de mostrar una muy mala práctica a la hora de nombrar scripts. 
+Por último, y ante algunas consultas: lo de nombrar a los archivos `informe.py`, `informe_final.py`, `informe_final_final.py`, e `informe_final_finalPosta.py` es solo una forma irónica de mostrar una muy mala práctica a la hora de nombrar scripts. 
 
 [Contenidos](../Contenidos.md) \| [Anterior (2 Clases)](02_Clases.md) \| [Próximo (4 Métodos especiales)](04_Métodos_Especiales.md)
 

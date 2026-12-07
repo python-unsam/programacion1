@@ -32,7 +32,7 @@ Miremos un poco más en detalle este fragmento de código. Sabemos que `nums` es
 Al hablar de 'instancia' nos referimos a un 'objeto': un objeto es una instancia de una clase.
 
 Un objeto de tipo lista tiene atributos (datos) y métodos.
-Los métodos, como `append()` o `insert()`, se definen cuando se define la clase, pero se usan para manipular los datos de ése objeto en concreto (`nums` en este caso).
+Los métodos, como `append()` o `insert()`, se definen cuando se define la clase, pero se usan para manipular los datos de ese objeto en concreto (`nums` en este caso).
 
 ### La instrucción `class`
 
@@ -112,7 +112,7 @@ class Jugador:
 ```
 
 Siempre se recibe la instancia misma como primer argumento:
-"self" significa "mismo" como en "para mi mismo" ó "en sí misma". Es como decir "yo".
+"self" significa "mismo" como en "para mí mismo" ó "en sí misma". Es como decir "yo".
 
 ```python
 >>> a.mover(1, 2)
@@ -263,7 +263,8 @@ Seguí estos pasos para crear una lista de las instancias de `Lote` (una lista d
 ```
 
 ### Ejercicio 10.4: Usá tu clase
-Copiá los archivos `informe_final.py` y `costo_camion.py` a la carpeta de ejercicios de la clase actual. Al nuevo archivo `informe_final.py`, llamalo `informe_final_final.py`
+Copiá los archivos `informe_final.py` y `costo_camion.py` a la carpeta de ejercicios de la clase actual. Al nuevo archivo `informe_final.py`, llamalo `informe_final_final.py`. Si tu `costo_camion.py` importa el módulo `informe_final` (como el de la versión que te dejamos), tené en cuenta que en esta carpeta ahora se llama `informe_final_final`: cambiá en `costo_camion.py` la línea `import informe_final` por `import informe_final_final as informe_final` (así el resto del código puede seguir usando el nombre `informe_final`).
+
 Modificá la función `leer_camion()` en el programa `informe_final_final.py` de modo que lea un archivo con el contenido de un camion y devuelva una lista de instancias de `Lote` como mostramos recién en el [Ejercicio 10.3](../10_Clases_y_Objetos/02_Clases.md#ejercicio-103-lista-de-instancias).
 
 Cuando hayas hecho esto, cambiá un poco el código en `informe_final_final.py` y en  `costo_camion.py` de modo que funcionen con objetos `Lote` (instancias de la clase `Lote`) en lugar de diccionarios.
@@ -278,8 +279,8 @@ Hecho esto, deberías poder ejecutar tus funciones como antes:
 47671.15
 >>> import informe_final_final as informe_final
 >>> informe_final.informe_camion('../Data/camion.csv', '../Data/precios.csv')
-   Nombre    Cajones     Precio     Cambio
- ---------- ---------- ---------- ----------
+    Nombre    Cajones     Precio     Cambio
+---------- ---------- ---------- ----------
       Lima        100      $32.2       8.02
    Naranja         50      $91.1      15.18
      Caqui        150    $103.44       2.02
