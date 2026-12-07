@@ -2,7 +2,7 @@
 
 # 8.2 Control de errores
 
-Aunque ya hablamos de *excepciones* antes, en esta sección hablaremos de administración de excepciones y control de errores con mayor detalle.
+Ya viste muchas veces que, cuando algo sale mal durante la ejecución, Python genera una *excepción*: el programa se detiene y muestra un traceback. Hasta ahora, para evitarlo, verificábamos los datos con un `if` antes de usarlos, como con las filas incompletas de `missing.csv` en el [Ejercicio 2.8](../02_Estructuras_y_Funciones/04_Funciones.md#ejercicio-28-datos-faltantes). En esta sección vemos la otra estrategia: dejar que la excepción ocurra, *atraparla* y decidir qué hacer. También vamos a ver cómo generar excepciones desde nuestro propio código.
 Dejamos [este video](https://youtu.be/1yX-uFioZ8w) con una introducción breve a esta sección.
 
 ### Formas en que los programas fallan
@@ -42,18 +42,65 @@ Es decir: la función intentó aplicar el operador + (suma) a dos argumentos de 
 
 ### Excepciones
 
-Como ya dijimos, las excepciones son una forma de señalar errores en tiempo de ejecución. Acordate de que podés levantar una excepción usando la instrucción `raise` . 
+Las excepciones son la forma en que Python señala errores en tiempo de ejecución. Cuando una función no puede hacer lo que se le pide, *levanta* (en inglés, *raise*) una excepción. Si nadie la atrapa, el programa se detiene.
+
+#### Atrapar excepciones: `try` y `except`
+
+Para _atrapar_ una excepción, usá un bloque `try-except`. Podés probar el siguiente fragmento de código pegándolo en un archivo:
+
+```python
+numero_valido = False
+while not numero_valido:
+    try:
+        a = input('Ingresá un número entero: ')
+        n = int(a)
+        numero_valido = True
+    except ValueError:
+        print('No es válido. Intentá de nuevo.')
+print(f'Ingresaste {n}.')
+```
+
+Python ejecuta las instrucciones del bloque `try`. Si alguna levanta una excepción de tipo `ValueError`, el resto del bloque no se ejecuta y se pasa directamente al bloque `except`. En este ejemplo, si se ingresa una letra, `int(a)` levanta un `ValueError`: la instrucción `numero_valido = True` no se ejecuta, se imprime el aviso y el ciclo se repite. Probalo ingresando letras, números con decimales y números enteros.
+
+Probá también qué ocurre si querés salir presionando las teclas `Ctrl+C`: se genera una excepción de tipo `KeyboardInterrupt`, que no es atrapada porque el `except` solo atrapa `ValueError`, y el programa termina. Si escribís `except:` sin indicar ningún tipo, se atrapan *todas* las excepciones, incluso `KeyboardInterrupt`: el ciclo no termina hasta que ingreses un número válido. Por eso conviene indicar siempre qué tipo de excepción querés atrapar.
+
+#### ¿Prevenir con `if` o atrapar con `try`?
+
+Las dos estrategias son válidas. Verificar con un `if` es claro cuando es fácil decir de antemano qué es un dato válido, como "el campo no está vacío". Pero a veces es más difícil: ¿cómo verificás con un `if` que una cadena representa un número entero? Puede tener signo, espacios... En esos casos lo más simple es intentar la conversión y atrapar el error, porque `int()` es quien mejor sabe qué puede convertir.
+
+#### Levantar excepciones: `raise`
+
+Tu código también puede levantar excepciones, con la instrucción `raise`. Por ejemplo:
+
+```python
+def preguntar_edad(nombre):
+    edad = int(input(f'Ingresá tu edad, {nombre}: '))
+    if edad < 0:
+        raise ValueError('La edad no puede ser negativa.')
+    return edad
+```
+
+Probá correrla ingresando tu edad real, una edad escrita con letras (como "ocho") y una edad negativa (-3). En los dos últimos casos el programa se detiene con un `ValueError`: el primero lo levanta `int()` y el segundo, nuestro `raise`. Quien llama a la función puede atrapar ambos de la misma manera:
+
+```python
+for nombre in ['Pedro', 'Juan', 'Caballero']:
+    try:
+        edad = preguntar_edad(nombre)
+        print(f'{nombre} tiene {edad} años.')
+    except ValueError:
+        print(f'{nombre} no ingresó una edad válida.')
+```
+
+Con `except ... as e` podés guardar la excepción en una variable para, por ejemplo, mostrar su mensaje:
 
 ```python
 if nombre not in autorizados:
     raise RuntimeError(f'{nombre} no autorizado')
 ```
 
-Para _atrapar_ una excepción, usá un bloque `try-except`. 
-
 ```python
 try:
-    authenticate(nusuario)
+    autenticar(nombre)
 except RuntimeError as e:
     print(e)
 ```
@@ -198,7 +245,7 @@ except (IOError, LookupError, RuntimeError) as e:
 
 ### Todas las excepciones
 
-Para atrapar todas y cualquier excepción, se usa `Exception` así: 
+Para atrapar casi cualquier excepción, se usa `Exception` así (no incluye `KeyboardInterrupt` ni la salida con `sys.exit()`, que no se consideran errores del programa): 
 
 ```python
 try:
@@ -233,7 +280,7 @@ except Exception as e:
     print('Hubo un error. Porque...', e)
 ```
 
-`Exception` incluye toda excepción posible, de modo que no sabés cuál atrapaste.
+`Exception` incluye casi todas las excepciones, de modo que no sabés cuál atrapaste.
 Al menos esta versión te informa el motivo específico del error. Siempre es bueno tener alguna forma de ver o informar errores cuando atrapás todas las excepciones posibles. 
 
 Sin embargo, por lo general es mejor atrapar errores específicos, y sólo aquellos que podés administrar. Errores que no sepas administrar, déjalos correr (tal vez alguna otra porción de código los atrape y administre correctamente o tal vez lo mejor sea detener la ejecución).

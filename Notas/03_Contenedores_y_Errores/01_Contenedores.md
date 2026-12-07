@@ -210,13 +210,13 @@ def costo_camion(nombre_archivo):
     with open(nombre_archivo, 'rt') as f:
         rows = csv.reader(f)
         headers = next(rows)
-        for i, row in enumerate(rows):
-            try:
+        for row in rows:
+            if row[1] != '' and row[2] != '':
                 ncajones = int(row[1])
                 precio = float(row[2])
                 total += ncajones * precio
-            except ValueError:
-                print('Faltan datos en la línea', i, 'del archivo.')
+            else:
+                print('Faltan datos en la fila:', row)
     return total
 
 ...
@@ -369,8 +369,7 @@ Usá el módulo `csv` igual que antes.
 El archivo `Data/precios.csv` puede tener líneas en blanco, esto te puede traer complicaciones.
 Observá que arriba figura una lista vacía (la última), porque la última línea del archivo no tenía datos.
 
-Puede suceder que esto haga que tu programa termine con una excepción. Usá los comandos `try` y `except` para evitar el problema.
-Para pensar: ¿sería mejor prevenir estos problemas con el comando `if` en vez de `try` y `except`?
+Puede suceder que esto haga que tu programa termine con una excepción: en una fila vacía no existe `row[0]`. Usá un `if` para saltear las filas vacías. Por ejemplo, `if len(row) > 0:` (o, más corto, `if row:`, porque una lista vacía se evalúa como falsa).
 
 Una vez que hayas escrito tu función `leer_precios()`, testeala interactivamente para asegurarte de que funciona bien:
 

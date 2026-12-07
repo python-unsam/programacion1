@@ -206,29 +206,24 @@ Un ejemplo simple:
 
 ```python
 >>> import math
->>> items = [abs, math, ValueError ]
+>>> items = [abs, math, str]
 >>> items
-[<built-in function abs>,
-  <module 'math' (builtin)>,
-  <type 'exceptions.ValueError'>]
+[<built-in function abs>, <module 'math' (built-in)>, <class 'str'>]
 >>> items[0](-45)
 45
 >>> items[1].sqrt(2)
 1.4142135623730951
->>> try:
-        x = int('not a number')
-    except items[2]:
-        print('Failed!')
-Failed!
+>>> items[2](45)
+'45'
 >>>
 ```
 
-Acá, `items` es una lista que tiene una función, un módulo y una excepción. Sí, éste es un ejemplo raro. Pero es un ejemplo al fin. Podés usar los elementos de la lista en lugar de los nombres originales:
+Acá, `items` es una lista que tiene una función, un módulo y un tipo. Sí, éste es un ejemplo raro. Pero es un ejemplo al fin. Podés usar los elementos de la lista en lugar de los nombres originales:
 
 ```python
 items[0](-45)       # abs
 items[1].sqrt(2)    # math
-except items[2]:    # ValueError
+items[2](45)        # str
 ```
 
 Con un gran poder viene siempre una gran responsabilidad. Que puedas no significa que debas hacer este tipo de cosas.

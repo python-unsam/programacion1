@@ -9,7 +9,7 @@ Created on Tue Sep  7 12:34:08 2021
 import csv
 #%%
 def leer_camion(nombre_archivo):
-    '''Computa el precio total del camion (cajones * precio) de un archivo'''
+    '''Lee un archivo con el contenido de un camión y devuelve una lista de diccionarios'''
     camion = []
 
     with open(nombre_archivo, 'rt') as f:
@@ -18,12 +18,12 @@ def leer_camion(nombre_archivo):
         
         for n_fila, fila in enumerate(filas, start = 1):
             record = dict(zip(encabezados, fila))
-            try:
-                record['cajones'] = int(record['cajones'])
-                record['precio'] = float(record['precio'])
-                camion.append(record)
-            except ValueError:
-                print('Faltan datos en la línea', n_fila, 'del archivo.')
+            if record['cajones'] == '' or record['precio'] == '':
+                print('Faltan datos en la fila', n_fila, 'del archivo.')
+                continue
+            record['cajones'] = int(record['cajones'])
+            record['precio'] = float(record['precio'])
+            camion.append(record)
 
     return camion
 #%%
@@ -31,14 +31,8 @@ def leer_precios(nombre_archivo):
     precios = {}
     with open(nombre_archivo, 'rt') as f:
         rows = csv.reader(f)
-        for i, row in enumerate(rows):
-            
-#            try:
-#                precios[row[0]] = float(row[1])
-#            except IndexError:
-#                print('En la línea', i, 'faltan datos')
-            
-            if row: #### en vez del try-except se puede usar un if
+        for row in rows:
+            if row:  # saltea las filas vacías
                 precios[row[0]] = float(row[1])
     return precios
 #%%

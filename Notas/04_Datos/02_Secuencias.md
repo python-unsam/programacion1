@@ -353,11 +353,13 @@ Para hacer esto, vas a tener que cambiar algunas partes de tu código.
 ```python
 ...
 for n_fila, fila in enumerate(filas, start=1):
-    try:
-        ...
-    except ValueError:
+    if '' in fila:
         print(f'Fila {n_fila}: No pude interpretar: {fila}')
+        continue
+    ...
 ```
+
+La condición `'' in fila` es verdadera si alguno de los campos de la fila está vacío.
 
 ### Ejercicio 4.4: La función zip()
 En el archivo `Data/camion.csv`, la primera línea tiene los encabezados de las columnas. En los códigos anteriores la descartamos.
@@ -405,13 +407,12 @@ def costo_camion(nombre_archivo):
     ...
         for n_fila, fila in enumerate(filas, start=1):
             record = dict(zip(encabezados, fila))
-            try:
-                ncajones = int(record['cajones'])
-                precio = float(record['precio'])
-                costo_total += ncajones * precio
-            # Esto atrapa errores en los int() y float() de arriba.
-            except ValueError:
+            if record['cajones'] == '' or record['precio'] == '':
                 print(f'Fila {n_fila}: No pude interpretar: {fila}')
+                continue
+            ncajones = int(record['cajones'])
+            precio = float(record['precio'])
+            costo_total += ncajones * precio
         ...
 ```
 

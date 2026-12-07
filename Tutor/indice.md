@@ -62,7 +62,7 @@ Resumen: https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estruc
   - [Ejercicio 2.5: Definir una función](https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estructuras_y_Funciones/04_Funciones.md#ejercicio-25-definir-una-función)
   - [Ejercicio 2.6: Transformar un script en una función](https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estructuras_y_Funciones/04_Funciones.md#ejercicio-26-transformar-un-script-en-una-función)
   - [Ejercicio 2.7: Buscar precios](https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estructuras_y_Funciones/04_Funciones.md#ejercicio-27-buscar-precios)
-  - [Ejercicio 2.8: Administración de errores](https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estructuras_y_Funciones/04_Funciones.md#ejercicio-28-administración-de-errores)
+  - [Ejercicio 2.8: Datos faltantes](https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estructuras_y_Funciones/04_Funciones.md#ejercicio-28-datos-faltantes)
   - [Ejercicio 2.9: Funciones de la biblioteca](https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estructuras_y_Funciones/04_Funciones.md#ejercicio-29-funciones-de-la-biblioteca)
 - [2.5 Tipos y estructuras de datos](https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estructuras_y_Funciones/05_TiposDatos.md)
   - [Ejercicio 2.10: Tuplas](https://github.com/python-unsam/programacion1/blob/main/Notas/02_Estructuras_y_Funciones/05_TiposDatos.md#ejercicio-210-tuplas)
