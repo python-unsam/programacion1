@@ -175,6 +175,37 @@ Notar que al especificar un problema con pre y poscondición estamos definiendo 
 Por ejemplo, volviendo a los ejemplos que trabajamos antes, mirá la documentación del `csv.reader`. Deberías nota que la precondición dice que el primer parámetro debe ser un interable y no un archivo específicamente.
 
 
+### Especificar para otra persona (o para una IA)
+
+Una especificación no sirve solo para documentar tu código: también es la forma de pedirle a otra persona que programe algo. Y lo mismo pasa cuando le pedís algo a una herramienta de inteligencia artificial: un *prompt* es, en el fondo, una especificación escrita en lenguaje natural.
+
+Pensá en este pedido:
+
+> Escribí una función que busque un número en una lista.
+
+Parece claro, pero deja abiertas muchas preguntas: ¿la lista está ordenada? ¿Qué devuelve la función: la posición, `True` o `False`? ¿Qué pasa si el número no está? ¿Y si aparece más de una vez? ¿Y si la lista está vacía? Quien reciba este pedido, sea una persona o una IA, va a tener que adivinar las respuestas, y probablemente elija algo distinto de lo que tenías en mente. Una IA, además, no te va a avisar que adivinó: te va a devolver código que parece correcto.
+
+Comparalo con este otro:
+
+> Escribí una función de Python `buscar(lista, x)`.
+> Precondición: `lista` es una lista de números ordenada de menor a mayor, posiblemente vacía.
+> Poscondición: devuelve la posición de la primera aparición de `x` en `lista`, o `-1` si `x` no está. No modifica `lista`.
+> Ejemplos: `buscar([1, 3, 3, 7], 3)` devuelve `1`; `buscar([1, 3, 7], 4)` devuelve `-1`; `buscar([], 4)` devuelve `-1`.
+
+El segundo pedido es más largo, pero no deja nada librado al azar: dice qué recibe la función, qué devuelve y qué pasa en los casos borde. Son exactamente los ingredientes de un contrato. Los ejemplos ayudan mucho, porque son casos de prueba que cualquiera puede usar para verificar el resultado.
+
+Algunas ideas para escribir un buen pedido, sea para una persona o para una IA:
+
+* Nombrá la función y sus parámetros, y decí de qué tipo son.
+* Escribí la precondición: qué se puede suponer de los datos de entrada.
+* Escribí la poscondición: qué se devuelve y si se modifica algo.
+* Agregá ejemplos, incluyendo los casos borde (lista vacía, elemento ausente, elementos repetidos).
+* Decí el qué, no el cómo, salvo que el cómo te importe (por ejemplo, "usá búsqueda binaria").
+
+Y algo igual de importante: cuando recibas el resultado, *verificalo*. Correlo con tus ejemplos y pensá si cumple el contrato. Que un código se vea prolijo no significa que sea correcto.
+
+En esta materia no está permitido pedirle a una IA que resuelva los ejercicios (ver el [código de honor](../Codigo.md#uso-de-inteligencia-artificial)). Pero aprender a especificar te va a servir siempre: para trabajar en equipo, para documentar tu código y, más adelante, para usar bien estas herramientas. Lo vas a practicar en el [Ejercicio 8.12](#ejercicio-812-del-pedido-vago-a-la-especificación).
+
 ### Aseveraciones
 
 Retomamos acá el concepto de aseveración que introdujimos en la [Sección 5.1](../05_Listas/01_Debugger.md#aseveraciones-assert). Tanto las precondiciones como las poscondiciones pueden pensarse como *aseveraciones* (en inglés *assertions*). Es decir, afirmaciones realizadas en un momento particular de la ejecución sobre el estado computacional. Si una aseveración llegara a ser falsa, se levanta una excepción interrumpiendo la normal ejecución del programa.
@@ -390,6 +421,7 @@ Dejamos un par de videos. En el [primer video](https://youtu.be/k-QC8WAmWr0) dis
 - El **contrato** de una función especifica qué condiciones se deben cumplir para que la función pueda ser invocada (**precondición**), y qué condiciones se garantiza que serán válidas cuando la función termine su ejecución (**poscondición**).
 - La **documentación** tiene como objetivo explicar *qué* hace el código, y está dirigida a quien desee utilizar la función o módulo.
 - Es una buena práctica incluir el contrato en la documentación.
+- Un buen pedido a otra persona o a una IA (un *prompt*) tiene los mismos ingredientes que un contrato: qué recibe, qué devuelve, qué casos borde importan y ejemplos para verificar el resultado.
 - Si una función modifica un valor mutable que recibe por parámetro, eso debe estar explícitamente aclarado en su documentación.
 - Los **comentarios** tienen como objetivo explicar *cómo* funciona el código y *por qué* se decidió implementarlo de esa manera, y están dirigidos a quien esté leyendo el código fuente.
 - Los **invariantes de ciclo** son las condiciones que deben cumplirse al comienzo de cada iteración de un ciclo.
@@ -451,6 +483,14 @@ def collatz(n):
     return res
 ```
 
+### Ejercicio 8.12: Del pedido vago a la especificación
+1. Pensá en la función `donde_insertar(lista, x)` del [Ejercicio 7.11](../07_Organizacion/04_BusqBinaria.md#ejercicio-711-búsqueda-binaria). Escribí un pedido vago para esa función, en el estilo de "Escribí una función que busque un número en una lista", y anotá al menos cinco preguntas que deja abiertas.
+2. Escribí ahora el pedido completo, como si le encargaras la función a otra persona que no leyó el enunciado del 7.11: nombre y parámetros, precondición, poscondición y al menos cinco ejemplos con su resultado esperado. Incluí casos borde: lista vacía, `x` menor que todos los elementos, `x` mayor que todos y `x` presente en la lista.
+3. Corré tu `donde_insertar` del archivo `bbin.py` con cada uno de tus ejemplos. ¿Cumple tu especificación en todos los casos? Si encontrás uno que no, decidí si lo que hay que corregir es el código o la especificación.
+
+Guardá los pedidos de los puntos 1 y 2, con las preguntas, en un archivo `pedido.txt`.
+
+Si querés, podés mostrarle tu pedido al tutor de la materia y preguntarle *solo* qué casos borde te faltan, sin pedirle código.
 
 [Contenidos](../Contenidos.md) \| [Anterior (4 Cuestiones de diseño)](04_Flexibilidad.md) \| [Próximo (6 Estilos de codeo)](06_Estilo.md)
 

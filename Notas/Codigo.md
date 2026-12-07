@@ -23,7 +23,7 @@ Las herramientas de inteligencia artificial (IA) pueden ayudarte a aprender o pu
 - **En la defensa oral** vas a tener que explicar y modificar tu código. Si no lo escribiste vos, se nota.
 - Si usaste IA en una entrega, contalo en un comentario al comienzo del archivo: qué herramienta usaste y para qué.
 
-Escribir un buen *prompt* se parece mucho a escribir una buena especificación: qué recibe, qué devuelve, qué casos importan. Eso lo vamos a trabajar en la unidad 8.
+Escribir un buen *prompt* se parece mucho a escribir una buena especificación: qué recibe, qué devuelve, qué casos importan. Eso lo vamos a trabajar en la [Sección 8.5](08_Diseño_y_Especificacion/05_Especificacion_y_Documentacion.md#especificar-para-otra-persona-o-para-una-ia).
 
 ### Uso de tus ejercicios con fines didácticos
 

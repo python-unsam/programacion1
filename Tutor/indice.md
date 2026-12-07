@@ -241,6 +241,7 @@ Resumen: https://github.com/python-unsam/programacion1/blob/main/Notas/08_Diseñ
   - [Ejercicio 8.9: Sumas](https://github.com/python-unsam/programacion1/blob/main/Notas/08_Diseño_y_Especificacion/05_Especificacion_y_Documentacion.md#ejercicio-89-sumas)
   - [Ejercicio 8.10: Invariante en sumas](https://github.com/python-unsam/programacion1/blob/main/Notas/08_Diseño_y_Especificacion/05_Especificacion_y_Documentacion.md#ejercicio-810-invariante-en-sumas)
   - [Ejercicio 8.11: Funciones y documentación](https://github.com/python-unsam/programacion1/blob/main/Notas/08_Diseño_y_Especificacion/05_Especificacion_y_Documentacion.md#ejercicio-811-funciones-y-documentación)
+  - [Ejercicio 8.12: Del pedido vago a la especificación](https://github.com/python-unsam/programacion1/blob/main/Notas/08_Diseño_y_Especificacion/05_Especificacion_y_Documentacion.md#ejercicio-812-del-pedido-vago-a-la-especificación)
 - [8.6 Estilos de codeo](https://github.com/python-unsam/programacion1/blob/main/Notas/08_Diseño_y_Especificacion/06_Estilo.md)
 - [8.7 Cierre de la clase](https://github.com/python-unsam/programacion1/blob/main/Notas/08_Diseño_y_Especificacion/07_Cierre.md)
 
