@@ -1,6 +1,6 @@
-[Contenidos](../Contenidos.md) \| [Anterior (5 Cierre de la clase)](05_Cierre.md) \| [Próximo (7 Revisitando ejercicios.)](07_Repaso.md)
+[Contenidos](../Contenidos.md) \| [Anterior (4 Gráficos del Arbolado porteño)](04_Arboles3_plt.md) \| [Próximo (6 Revisitando ejercicios.)](06_Repaso.md)
 
-# 6.6 Integrador: El album de Figuritas
+# 6.5 Integrador: El álbum de Figuritas
 
 ## Las figuritas del mundial
 
@@ -17,7 +17,7 @@ Esta pregunta es noticia cada cuatro años:
 - [Mundial de Brasil 2014](https://www.pagina12.com.ar/diario/contratapa/13-250187-2014-07-06.html)
 - [Mundial de Rusia 2018](https://www.lanacion.com.ar/2125275-rusia-2018-cuantos-sobres-de-figuritas-hacen-falta-para-llenar-el-album-del-mundial)
 - Incluso hay un paper que [salió referido en el diario](https://www.infobae.com/2014/05/29/1568512-dos-cientificos-calculan-cuantos-paquetes-hay-que-comprar-completar-el-album-del-mundial/)
-- Si buscás "cuánto cuesta llenar el album de figuritas del mundial" vas a encontrar algo sobre Qatar 2022
+- Si buscás "cuánto cuesta llenar el álbum de figuritas del mundial" vas a encontrar algo sobre Qatar 2022
 
 ### Datos:
 1. Álbum con 670 figuritas.
@@ -65,12 +65,12 @@ Implementá la función `crear_album(figus_total)` que devuelve un álbum (vecto
 
 Implementá la función `album_incompleto(A)` que recibe un vector y devuelve `True` si el álbum `A` no está completo y `False` si está completo. 
 
-Esta función y la anterior son realmente sencillas --cada una puede escribirse en una sola línea. En otro contexto quizas podrías usar directamente _esa línea_ y evitarte definir la función. Sin embargo, en esta etapa nos parece interesante que organices tu código definiendo estas funciones, por más que tengan una única línea de código cada una.
+Esta función y la anterior son realmente sencillas --cada una puede escribirse en una sola línea. En otro contexto quizás podrías usar directamente _esa línea_ y evitarte definir la función. Sin embargo, en esta etapa nos parece interesante que organices tu código definiendo estas funciones, por más que tengan una única línea de código cada una.
 
 
 ### Ejercicio 6.15: Comprar 
 Alguna de las funciones que introdujimos en la [Sección 6.2](../06_Aleatoriedad/02_Random.md#valores-discretos) sirve para devolver un número entero aleatorio dentro de un rango (¿cuál era?).
-Implementá una función `comprar_figu(figus_total)` que reciba el número total de figuritas que tiene el álbum (dado por el parámetro `figus_total`) y devuelva un número entero aleatorio que representa la figurita que nos tocó.
+Implementá una función `comprar_figu(figus_total)` que reciba el número total de figuritas que tiene el álbum (dado por el parámetro `figus_total`) y devuelva un número entero aleatorio entre 0 y `figus_total - 1` que representa la figurita que nos tocó (es decir, su posición en el vector del álbum).
 
 ### Ejercicio 6.16: Cantidad de compras 
 Implementá la función `cuantas_figus(figus_total)` que, dado el tamaño del álbum (`figus_total`) y usando las funciones anteriores, genere un álbum nuevo, simule su llenado, y devuelva la cantidad de figuritas que se debieron comprar para completarlo.
@@ -84,7 +84,7 @@ Ejecutá `n_repeticiones = 1000` veces la función anterior utilizando `figus_to
 
 
 ### Ejercicio 6.18: 
-Escribí una función llamada `experimento_figus(n_repeticiones, figus_total)` que simule el llenado de `n_repeticiones` álbums de `figus_total` figuritas y devuelva el número estimado de figuritas que hay que comprar, en promedio, para completar el álbum.
+Escribí una función llamada `experimento_figus(n_repeticiones, figus_total)` que simule el llenado de `n_repeticiones` álbumes de `figus_total` figuritas y devuelva el número estimado de figuritas que hay que comprar, en promedio, para completar el álbum.
 
 Para esto, una posibilidad es que la función `experimento_figus()` llame a la función `cuantas_figus()` tantas veces como lo indica el parámetro `n_repeticiones` y guarde los resultados parciales en una lista, a partir de la cual luego calcule el promedio.
 
@@ -95,7 +95,7 @@ Guardá todo lo que hiciste hasta aquí sobre figuritas en un archivo `figuritas
 
 ### Ahora con paquetes
 
-Te recomendamos pienses y discutas los ejercicios que siguen con otra persona del curso o con alguna de tus otras personalidades (si es que tenés):
+Te recomendamos que pienses y discutas los ejercicios que siguen con otra persona del curso o con alguna de tus otras personalidades (si es que tenés):
 
 1. ¿Cómo impacta en lo realizado tener paquetes con figuritas en lugar de figus sueltas?
 2. ¿Cómo puede representarse un paquete?
@@ -120,6 +120,8 @@ Calculá `n_repeticiones = 100` veces la función `cuantos_paquetes`, utilizando
 El siguiente código usa las funciones que hiciste antes para graficar la curva de llenado de un álbum a medida que comprás paquetes de figuritas. Es un primer ejemplo de gráfico de líneas. En las próximas clases estudiaremos los detalles sobre gráficos de una manera sistemática. Por ahora solo un botón de muestra.
 
 ```python
+import matplotlib.pyplot as plt
+
 def calcular_historia_figus_pegadas(figus_total, figus_paquete):
     album = crear_album(figus_total)
     historia_figus_pegadas = [0]
@@ -150,7 +152,7 @@ Los siguientes ejercicios suponen algunos conceptos un poco más avanzados de es
 ### Ejercicio 6.23: 
 Utilizando lo implementado en el ítem anterior, **estimá** la probabilidad de completar el álbum con 850 paquetes o menos.
 
-_Sugerencia:_ No leas esto antes de hacer el ejercicio. Hacelo primero y luego mirálo --> En este ejercicio resulta más compacto usar `n_paquetes_hasta_llenar=np.array(lista)` para convertir a vector la lista conteniendo la cantidad de paquetes que compraste en cada experimento hasta llenar el álbum. Trabajar con vectores tiene ventajas. Por ejemplo probá la siguiente instrucción:
+_Sugerencia:_ No leas esto antes de hacer el ejercicio. Hacelo primero y luego miralo --> En este ejercicio resulta más compacto usar `n_paquetes_hasta_llenar=np.array(lista)` para convertir a vector la lista conteniendo la cantidad de paquetes que compraste en cada experimento hasta llenar el álbum. Trabajar con vectores tiene ventajas. Por ejemplo probá la siguiente instrucción:
 
 ```python
 (n_paquetes_hasta_llenar <= 850).sum()
@@ -169,9 +171,9 @@ Repetí suponiendo que no hay figuritas repetidas en un paquete. ¿Cuánto cambi
 ### Ejercicio 6.27: Cooperar vs competir
 Por último, suponé que cinco personas se juntan y deciden compartir la compra de figuritas y el llenado de sus cinco álbumes solidariamente. Calculá cuántos paquetes deberían comprar si deben completar todos. Hacé 100 repeticiones y compará el resultado con la compra individual que calculaste antes.
 
-Acordate de guardar todo lo que hiciste sobre figuritas en un archivo `figuritas.py`. Tené en cuenta que el archivo que entregues debe poder ser importado para testear la función `experimento_figus()`.
+Acordate de guardar todo lo que hiciste sobre figuritas en un archivo `figuritas.py`. En el archivo que entregues dejá arriba los `import` y las definiciones de funciones; las pruebas, las simulaciones y los gráficos ponelos en un bloque aparte al final del archivo, que puedas comentar. Así se puede probar la función `experimento_figus()` sin que se ejecute todo lo demás.
 
 
 
-[Contenidos](../Contenidos.md) \| [Anterior (5 Cierre de la clase)](05_Cierre.md) \| [Próximo (7 Revisitando ejercicios.)](07_Repaso.md)
+[Contenidos](../Contenidos.md) \| [Anterior (4 Gráficos del Arbolado porteño)](04_Arboles3_plt.md) \| [Próximo (6 Revisitando ejercicios.)](06_Repaso.md)
 

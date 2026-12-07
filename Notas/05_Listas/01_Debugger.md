@@ -21,7 +21,7 @@ La ejecución de un algoritmo puede pensarse como un árbol (el árbol de ejecuc
 
 ![Partes del Spyder, un IDE para Python que facilita el debugging](./spyder-partes.png)
 
-Los entornos de desarrollo integrado (como el Spyder) dan la posiblidad de combinar el uso de un intérprete de Python con un editor de código y suelen integrar también el uso del debugger. Aún con herramientas como el Spyder, hacer debugging es lento y tedioso. Antes de entrar en los detalles de cómo hacerlo, comentaremos algunos métodos que tratan de reducir su necesidad. Profundizaremos sobre estos métodos más adelante.  
+Los entornos de desarrollo integrado (como el Spyder) dan la posibilidad de combinar el uso de un intérprete de Python con un editor de código y suelen integrar también el uso del debugger. Aún con herramientas como el Spyder, hacer debugging es lento y tedioso. Antes de entrar en los detalles de cómo hacerlo, comentaremos algunos métodos que tratan de reducir su necesidad. Profundizaremos sobre estos métodos más adelante.  
 
 ### Aseveraciones (assert)
 
@@ -37,7 +37,7 @@ Por ejemplo
 assert isinstance(10, int), 'Necesito un entero (int)'
 ```
 
-La idea *no es* usarlo para comprobar la validez de lo ingresado por el usuario. El propósito de usar `assert` es verificar que ciertas condiciones se cumplan. En general se lo usa mientras el programa está en desarrollo, y luego se los quita o desactiva cuando el programa funciona.  
+La idea *no es* usarlo para comprobar la validez de lo ingresado por el usuario. El propósito de usar `assert` es verificar que ciertas condiciones se cumplan. En general se lo usa mientras el programa está en desarrollo, y luego se lo quita o desactiva cuando el programa funciona.  
 
 ### Programación por contratos
 
@@ -54,7 +54,7 @@ def add(x, y):
     return x + y
 ```
 
-De este modo, una funcion puede verificar que todos sus argumentos sean válidos.
+De este modo, una función puede verificar que todos sus argumentos sean válidos.
 
 ```python
 >>> add(2, 3)
@@ -134,7 +134,7 @@ A esta altura, no queremos simplemente dar un paso (eso ejecutaría la función 
 
 ![Menu Debug, en Spyder](./debug4.jpg)
 
-Como `i = 0` sabemos que es la primera iteración. Corroboramos que `n=7` (“palabra” tiene 7 letras). En este punto se evalúa `if palabra[i] == 'a':`, y saltaremos a alguna de las dos ramas de ejecución según la evaluación resulte `True` o `False`.
+Como `i = 0` sabemos que es la primera iteración. Corroboramos que `n=7` (“palabra” tiene 7 letras). En este punto se evalúa `if expresion[i] == 'a':`, y saltaremos a alguna de las dos ramas de ejecución según la evaluación resulte `True` o `False`.
 
 
 La expresión resulta `False` ya que la primera letra de 'palabra' es la 'p' y no una 'a'. Pero entonces la siguiente instrucción será `return False` con lo que saldremos de la función habiendo sólo evaluado la primera letra de la palabra pasada como parámetro. ¿Esto es lo que queríamos?
@@ -149,9 +149,9 @@ Si, en cambio, al llegar a la línea del `print()` en lugar de `Step` (Ctrl + F1
 
 En todo caso, lo que observamos en esta ejecución de `tiene_a()` es que salimos de la función después de haber analizado sólo la primera letra de la palabra. ¿Es correcto esto? ¿Donde está el error? ¿Cómo lo podemos resolver?
 
-**Comentario.** Recorrer la ejecución de un programa como un simple espectador no nos muestra claramente un error en el código. Es la incongruencia entre lo esperado y lo que realmente sucede lo que lo marca. Esto exige mucha atención para, antes de ejecutar cada paso, preguntarse: ¿qué espero que ocurra? Luego, al avanzar un paso en la ejecución, puede ocurrir que lo que esperamos que pase no sea lo que realmente pasa. Entonces estamos en un **paso clave** de la  ejecución, que nos marca que estamos frente a una de dos: ó frente a un error en el código ó frente a la oportunidad de mejorar nuestra comprensión del mismo.
+**Comentario.** Recorrer la ejecución de un programa como un simple espectador no nos muestra claramente un error en el código. Es la incongruencia entre lo esperado y lo que realmente sucede lo que lo marca. Esto exige mucha atención para, antes de ejecutar cada paso, preguntarse: ¿qué espero que ocurra? Luego, al avanzar un paso en la ejecución, puede ocurrir que lo que esperamos que pase no sea lo que realmente pasa. Entonces estamos en un **paso clave** de la  ejecución, que nos marca que estamos frente a una de dos: o frente a un error en el código o frente a la oportunidad de mejorar nuestra comprensión del mismo.
 
-Te dejamos un [video](https://youtu.be/ak5wqGwCb5M) (un poco largo) donde usamos el debugger y repasamos el [Ejercicio 4.12](../04_Datos/04_Formato.md#ejercicio-412-tablas-de-multiplicar) de tablas de multipicar.
+Te dejamos un [video](https://youtu.be/ak5wqGwCb5M) (un poco largo) donde usamos el debugger y repasamos el [Ejercicio 4.12](../04_Datos/04_Formato.md#ejercicio-412-tablas-de-multiplicar) de tablas de multiplicar.
 
 ## Ejercicios
 
@@ -160,7 +160,7 @@ Ingresá y corré el siguiente código en tu IDE:
 
 ```python
 def invertir_lista(lista):
-    '''Recibe una lista L y la develve invertida.'''
+    '''Recibe una lista L y la devuelve invertida.'''
     invertida = []
     i = len(lista)
     while i > 0:    # tomo el último elemento 

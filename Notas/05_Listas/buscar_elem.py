@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Wed Mar 31 13:21:40 2021
-
-@author: mlopez
+Distintas versiones de la búsqueda de un elemento en una lista (Ejercicio 5.3).
 """
 
 def buscar_elem(lista, e):

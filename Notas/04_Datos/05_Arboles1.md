@@ -74,7 +74,7 @@ Fenix: 40|Lapacho: 12|Fresno americano: 38
 ### Ejercicio 4.16: Alturas de una especie en una lista
 Escribí una función `obtener_alturas(lista_arboles, especie)` que, dada una lista de árboles como la anterior y una especie de árbol (un valor de la columna `'nombre_com'` del archivo), devuelva una lista con las alturas (columna `'altura_tot'`) de los ejemplares de esa especie en la lista.
 
-_Observación: Acá sí, fijate de devolver las alturas como números (de punto flotante) y no como cadenas de caracteres. Podés hacer esto modificando `leer_parque`_.
+_Observación: Acá sí, fijate de devolver las alturas como números (de punto flotante) y no como cadenas de caracteres. Aunque en el archivo las alturas figuran como enteros, convertilas con `float()`. Podés hacer esto modificando `leer_parque`_.
 
 Usala para calcular la altura promedio y altura máxima de los 'Jacarandá' en los tres parques mencionados.
 

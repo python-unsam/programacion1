@@ -56,7 +56,7 @@ Vamos a usar un contador (objeto `Counter`) para contar cajones de frutas. Proba
         tenencias[s['nombre']] += s['cajones']
 
 >>> tenencias
-Counter({'Caqui': 150, 'Durazno': 95, 'Lima': 100, 'Mandarina': 250, 'Naranja': 150})
+Counter({'Mandarina': 250, 'Naranja': 150, 'Caqui': 150, 'Lima': 100, 'Durazno': 95})
 >>>
 ```
 
@@ -87,10 +87,10 @@ Carguemos los datos de otro camión con cajones de fruta en un nuevo contador:
 >>> camion2 = leer_camion('../Data/camion2.csv')
 >>> tenencias2 = Counter()
 >>> for s in camion2:
-          tenencias2[s['nombre']] += s['cajones']
+        tenencias2[s['nombre']] += s['cajones']
 
 >>> tenencias2
-Counter({'Durazno': 125, 'Frambuesa': 250, 'Lima': 50, 'Mandarina': 25})
+Counter({'Frambuesa': 250, 'Durazno': 125, 'Lima': 50, 'Mandarina': 25})
 >>>
 ```
 
@@ -98,12 +98,12 @@ Y finalmente combinemos las tenencias de ambos camiones con una operación simpl
 
 ```python
 >>> tenencias
-Counter({'Caqui': 150, 'Durazno': 95, 'Lima': 100, 'Mandarina': 250, 'Naranja': 150})
+Counter({'Mandarina': 250, 'Naranja': 150, 'Caqui': 150, 'Lima': 100, 'Durazno': 95})
 >>> tenencias2
 Counter({'Frambuesa': 250, 'Durazno': 125, 'Lima': 50, 'Mandarina': 25})
 >>> combinada = tenencias + tenencias2
 >>> combinada
-Counter({'Caqui': 150, 'Durazno': 220, 'Frambuesa': 250, 'Lima': 150, 'Mandarina': 275, 'Naranja': 150})
+Counter({'Mandarina': 275, 'Frambuesa': 250, 'Durazno': 220, 'Lima': 150, 'Naranja': 150, 'Caqui': 150})
 >>>
 ```
 

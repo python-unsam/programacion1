@@ -6,7 +6,7 @@ Una tarea que realizamos una y otra vez es procesar los elementos de una lista. 
 
 ### Crear listas nuevas
 
-La comprensión de listas crea un una nueva lista aplicando una operación a cada elemento de una secuencia.
+La comprensión de listas crea una nueva lista aplicando una operación a cada elemento de una secuencia.
 
 ```python
 >>> a = [1, 2, 3, 4, 5]
@@ -73,6 +73,27 @@ resultado = []
 for variable in secuencia:
     if condición:
         resultado.append(expresión)
+```
+
+### Comprensión con dos `for`
+
+Una comprensión puede tener más de un `for`. En ese caso se recorren todas las combinaciones, como en dos ciclos anidados: el primer `for` es el de afuera.
+
+```python
+>>> colores = ['rojo', 'azul']
+>>> talles = ['S', 'M', 'L']
+>>> [(color, talle) for color in colores for talle in talles]
+[('rojo', 'S'), ('rojo', 'M'), ('rojo', 'L'), ('azul', 'S'), ('azul', 'M'), ('azul', 'L')]
+>>>
+```
+
+Es lo mismo que escribir:
+
+```python
+resultado = []
+for color in colores:
+    for talle in talles:
+        resultado.append((color, talle))
 ```
 
 ### Digresión histórica
@@ -155,8 +176,8 @@ Primero, generá una lista con la info de todas las frutas que tienen más de 10
 ```python
 >>> mas100 = [s for s in camion if s['cajones'] > 100]
 >>> mas100
-[{'cajones': 150, 'nombre': 'Caqui', 'precio': 103.44},
- {'cajones': 200, 'nombre': 'Mandarina', 'precio': 51.23}]
+[{'nombre': 'Caqui', 'cajones': 150, 'precio': 103.44},
+ {'nombre': 'Mandarina', 'cajones': 200, 'precio': 51.23}]
 >>>
 ```
 
@@ -165,10 +186,10 @@ Ahora, una con la info sobre cajones de Mandarina y Naranja.
 ```python
 >>> myn = [s for s in camion if s['nombre'] in {'Mandarina','Naranja'}]
 >>> myn
-[{'cajones': 50, 'nombre': 'Naranja', 'precio': 91.1},
- {'cajones': 200, 'nombre': 'Mandarina', 'precio': 51.23},
- {'cajones': 50, 'nombre': 'Mandarina', 'precio': 65.1},
- {'cajones': 100, 'nombre': 'Naranja', 'precio': 70.44}]
+[{'nombre': 'Naranja', 'cajones': 50, 'precio': 91.1},
+ {'nombre': 'Mandarina', 'cajones': 200, 'precio': 51.23},
+ {'nombre': 'Mandarina', 'cajones': 50, 'precio': 65.1},
+ {'nombre': 'Naranja', 'cajones': 100, 'precio': 70.44}]
 >>>
 ```
 
@@ -177,9 +198,9 @@ O una con la info de las frutas que costaron más de $10000.
 ```python
 >>> costo10k = [s for s in camion if s['cajones'] * s['precio'] > 10000]
 >>> costo10k
-[{'cajones': 150, 'nombre': 'Caqui', 'precio': 103.44},
- {'cajones': 200, 'nombre': 'Mandarina', 'precio': 51.23}]
- >>>
+[{'nombre': 'Caqui', 'cajones': 150, 'precio': 103.44},
+ {'nombre': 'Mandarina', 'cajones': 200, 'precio': 51.23}]
+>>>
 ```
 
 Esta forma de escribir resulta análoga a las consultas a una base de datos con 
@@ -197,7 +218,7 @@ Usando un comprensión de listas, construí una lista de tuplas `(nombre, cajone
 
 Si cambiás los corchetes  (`[`,`]`) por llaves (`{`, `}`), obtenés algo que se conoce como comprensión de conjuntos. Vas a obtener valores únicos.
 
-Por ejemplo, si quisieras un listado de las frutas en el camión pordías usar:
+Por ejemplo, si quisieras un listado de las frutas en el camión podrías usar:
 
 ```python
 >>> nombres = {s['nombre'] for s in camion}
@@ -231,12 +252,12 @@ Otro ejemplo útil podría ser generar un diccionario de precios de venta de aqu
 >>> camion_precios = {nombre: precios[nombre] for nombre in nombres}
 >>> camion_precios
 {'Caqui': 105.46, 'Durazno': 73.48, 'Lima': 40.22, 'Mandarina': 80.89, 'Naranja': 106.28}
- >>>
+>>>
 ```
 
 
 ### Ejercicio 5.11: Extraer datos de un archivo CSV
-Saber usar combinaciones de comprensión de listas, diccionarios y conjuntos resulta útil para procesar datos en diferentes contextos. Aunque puede volverse medio críptico si no tenés práctica. Acá te mostramos un ejemplo de cómo extraer columnas seleccionadas de un archivo CSV que tiene esas características. No es dificil cuando lo entendés, pero está muy concentrado todo.
+Saber usar combinaciones de comprensión de listas, diccionarios y conjuntos resulta útil para procesar datos en diferentes contextos. Aunque puede volverse medio críptico si no tenés práctica. Acá te mostramos un ejemplo de cómo extraer columnas seleccionadas de un archivo CSV que tiene esas características. No es difícil cuando lo entendés, pero está muy concentrado todo.
 
 Primero, leamos el encabezado (header) del archivo CSV:
 
@@ -272,7 +293,7 @@ Y finalmente leamos los datos y armemos un diccionario usando comprensión de di
 >>> row = next(rows)
 >>> record = {ncolumna: row[index] for ncolumna, index in zip(select, indices)}   # comprensión de diccionario
 >>> record
-{'precio': '32.20', 'nombre': 'Lima', 'cajones': '100'}
+{'nombre': 'Lima', 'cajones': '100', 'precio': '32.2'}
 >>>
 ```
 
@@ -281,12 +302,12 @@ Este comando no es trivial. Es sintácticamente muy compacto, pero es conceptual
 ```python
 >>> camion = [{ ncolumna: row[index] for ncolumna, index in zip(select, indices)} for row in rows]
 >>> camion
-[{'cajones': '50', 'nombre': 'Naranja', 'precio': '91.1'},
- {'cajones': '150', 'nombre': 'Caqui', 'precio': '103.44'},
- {'cajones': '200', 'nombre': 'Mandarina', 'precio': '51.23'},
- {'cajones': '95', 'nombre': 'Durazno', 'precio': '40.37'},
- {'cajones': '50', 'nombre': 'Mandarina', 'precio': '65.1'},
- {'cajones': '100', 'nombre': 'Naranja', 'precio': '70.44'}]
+[{'nombre': 'Naranja', 'cajones': '50', 'precio': '91.1'},
+ {'nombre': 'Caqui', 'cajones': '150', 'precio': '103.44'},
+ {'nombre': 'Mandarina', 'cajones': '200', 'precio': '51.23'},
+ {'nombre': 'Durazno', 'cajones': '95', 'precio': '40.37'},
+ {'nombre': 'Mandarina', 'cajones': '50', 'precio': '65.1'},
+ {'nombre': 'Naranja', 'cajones': '100', 'precio': '70.44'}]
 >>>
 ```
 

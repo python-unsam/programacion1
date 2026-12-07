@@ -13,7 +13,7 @@ Como todas las semanas, subí tus ejercicios resueltos al Campus Virtual, en la 
     1. El archivo `busqueda_en_listas.py` del [Ejercicio 5.4](../05_Listas/02_IteradoresLista.md#ejercicio-54-búsqueda-de-máximo-y-mínimo).
     2. El archivo `invlista.py` del [Ejercicio 5.5](../05_Listas/02_IteradoresLista.md#ejercicio-55-invertir-una-lista).
     3. El archivo `propaga.py` del [Ejercicio 5.6](../05_Listas/02_IteradoresLista.md#ejercicio-56-propagación).
-    4. El archivo `arboles.py` sobre arbolado porteño y comprensión de listas incluyendo el [Ejercicio 5.16](../05_Listas/05_Arboles2_LC.md#ejercicio-516-lista-de-altos-de-jacarandá) y el [Ejercicio 5.17](../05_Listas/05_Arboles2_LC.md#ejercicio-517-lista-de-altos-y-diámetros-de-jacarandá).
+    4. El archivo `arboles.py` sobre arbolado porteño y comprensión de listas incluyendo el [Ejercicio 5.16](../05_Listas/05_Arboles2_LC.md#ejercicio-516-lista-de-altos-de-jacarandá), el [Ejercicio 5.17](../05_Listas/05_Arboles2_LC.md#ejercicio-517-lista-de-altos-y-diámetros-de-jacarandá) y el [Ejercicio 5.18](../05_Listas/05_Arboles2_LC.md#ejercicio-518-diccionario-con-medidas) (la función `medidas_de_especies()` la vas a usar en la unidad 6).
 
 
 ¡Gracias! Nos vemos en la próxima clase.

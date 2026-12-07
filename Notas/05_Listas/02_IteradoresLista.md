@@ -161,7 +161,7 @@ analizar el código de `busqueda_lineal`:
 El ciclo recorre uno a uno los elementos de la lista, y en el cuerpo de ese ciclo, se compara cada elemento con el valor buscado. En el caso de encontrarlo
 se devuelve la posición. Si el valor no está en la lista, se recorrerá la lista entera, haciendo una comparación por cada elemento.
 
-O sea que si el valor está en la posición *p* de la lista se hacen *p*
+O sea que si el valor está en la posición *p* de la lista (contando desde 0) se hacen *p+1*
 comparaciones. En el *peor caso*, si el valor no está, se hacen
 tantas comparaciones como elementos tenga la lista.
 
@@ -179,7 +179,7 @@ En este primer ejercicio tenés que escribir una función `buscar_u_elemento()` 
 
 Probá tu función con algunos ejemplos:
 
-```pyton 
+```python
 >>> buscar_u_elemento([1,2,3,2,3,4],1)
 0
 >>> buscar_u_elemento([1,2,3,2,3,4],2)
@@ -211,7 +211,7 @@ def maximo(lista):
 ```
 
 Probá tu función con estos ejemplos:
-```pyton 
+```python
 >>> maximo([1,2,7,2,3,4])
 7
 >>> maximo([1,2,3,4])
@@ -242,8 +242,8 @@ def invertir_lista(lista):
 
 Guardá la función en el archivo `invlista.py` y probala con las siguientes listas:
 
-    1. `[1, 2, 3, 4, 5]`
-    2. `['Bogotá', 'Rosario', 'Santiago', 'San Fernando', 'San Miguel']`
+1. `[1, 2, 3, 4, 5]`
+2. `['Bogotá', 'Rosario', 'Santiago', 'San Fernando', 'San Miguel']`
 
 ### Ejercicio 5.6: Propagación
 Imaginate una fila con varios fósforos uno al lado del otro. Los fósforos pueden estar en tres estados: nuevos, prendidos fuego o ya gastados (carbonizados).

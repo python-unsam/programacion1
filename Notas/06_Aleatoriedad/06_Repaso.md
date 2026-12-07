@@ -1,21 +1,21 @@
-[Contenidos](../Contenidos.md) \| [Anterior (6 Integrador: El album de Figuritas)](06_Figuritas.md)
+[Contenidos](../Contenidos.md) \| [Anterior (5 Integrador: El álbum de Figuritas)](05_Figuritas.md) \| [Próximo (7 Cierre de la clase)](07_Cierre.md)
 
-# 6.7 Revisitando ejercicios.
+# 6.6 Revisitando ejercicios.
 
 A continuación dejamos unos links a unos videos sobre un par de ejercicios de pasados:
 
 1. Ejercicio [Ejercicio 6.2](../06_Aleatoriedad/02_Random.md#ejercicio-62-generala-no-necesariamente-servida) sobre la probabilidad de obtener una generala no servida resuelto por [Matías](https://youtu.be/D_mipwwZjhM) y por [Rafael](https://youtu.be/c2SO3-iSd04).
-2. Ejercicio [Ejercicio 6.18](../06_Aleatoriedad/06_Figuritas.md#ejercicio-618) del [álbum de Figuritas](https://youtu.be/lSVNxPoRLJA).
+2. Ejercicio [Ejercicio 6.18](../06_Aleatoriedad/05_Figuritas.md#ejercicio-618) del [álbum de Figuritas](https://youtu.be/lSVNxPoRLJA).
 
 ## Análisis de alternativas para *propagar*
 
 Los siguientes tres ejercicios proponen diferentes soluciones al [Ejercicio 5.6](../05_Listas/02_IteradoresLista.md#ejercicio-56-propagación) de propagación del fuego. Vamos a analizar sus diferencias y comenzar a pensar en la eficiencia de cada algoritmo. Algunas soluciones tienen errores que deberás corregir oportunamente. ¡Usá el debugger de Python!
 
-_Observación: Cuando te pidamos que cuentes cuántas operaciones hace una función, no nos va a importar el detalle de las constantes. Por ejemplo: si una función para una entrada de largo n hace n+2 operaciones y otra hace 3*n+5 nos va a importar que ambas hacen una cantidad **lineal** de operaciones en el tamaño de la entrada, pero no las constantes 2, 3 y 5 que figuran en cada caso. Diremos que la cantidad de operaciones es *O(n)* (se lee 'o de n'). En cambio, sí vamos a hacer una diferencia si una función hace n y otra hace n^2 operaciones (una va a tener complejidad *O(n)* y la otra O(n^2)*). Volveremos sobre estos temas más adelante._
+_Observación: Cuando te pidamos que cuentes cuántas operaciones hace una función, no nos va a importar el detalle de las constantes. Por ejemplo: si una función para una entrada de largo n hace n+2 operaciones y otra hace 3*n+5 nos va a importar que ambas hacen una cantidad **lineal** de operaciones en el tamaño de la entrada, pero no las constantes 2, 3 y 5 que figuran en cada caso. Diremos que la cantidad de operaciones es *O(n)* (se lee 'o de n'). En cambio, sí vamos a hacer una diferencia si una función hace n y otra hace n^2 operaciones (una va a tener complejidad *O(n)* y la otra *O(n^2)*). Volveremos sobre estos temas más adelante._
 
 
 ### Ejercicio 6.28: _Propagar_ a vecinos
-El siguiente código propaga el fuego de cáda fósforo encendido a sus vecinos inmediatos (si son fósforos nuevos) a lo largo de toda la lista. Y repite esta operación mientras sea necesario. ¿Te animás a estimar cuántas operaciones puede tener que hacer, en el peor caso?
+El siguiente código propaga el fuego de cada fósforo encendido a sus vecinos inmediatos (si son fósforos nuevos) a lo largo de toda la lista. Y repite esta operación mientras sea necesario. ¿Te animás a estimar cuántas operaciones puede tener que hacer, en el peor caso?
 
 ```python
 def propagar_al_vecino(l):
@@ -39,7 +39,7 @@ def propagar(l):
     print(f"Repetí {veces} veces la función propagar_al_vecino.")
     print(f"Con input {m}")    
     print(f"Y obtuve  {l}")
-    return m
+    return l
 #%%
 propagar([0,0,0,0,1])
 propagar([0,0,1,0,0])
@@ -77,7 +77,7 @@ def propagar(l):
 #%%
 l = [0,0,0,-1,1,0,0,0,-1,0,1,0,0]
 print("Estado original:  ",l)
-print("Porpagando...")
+print("Propagando...")
 lp=propagar(l)
 print("Estado original:  ",l)
 print("Estado propagado: ",lp)
@@ -130,11 +130,11 @@ print("Estado propagado: ",lp)
 **Preguntas:**
 1. ¿Por qué se acorta la lista? 
 2. ¿Podés corregir el error agregando un solo caracter al código?
-3. ¿Te parece que este algoritmo es cuadrático como el [Ejercicio 6.28](../06_Aleatoriedad/07_Repaso.md#ejercicio-628-propagar-a-vecinos)
-o lineal como el [Ejercicio 6.29](../06_Aleatoriedad/07_Repaso.md#ejercicio-629-propagar-como-el-auto-fantástico)?
+3. ¿Te parece que este algoritmo es cuadrático como el [Ejercicio 6.28](../06_Aleatoriedad/06_Repaso.md#ejercicio-628-propagar-a-vecinos)
+o lineal como el [Ejercicio 6.29](../06_Aleatoriedad/06_Repaso.md#ejercicio-629-propagar-como-el-auto-fantástico)?
 
 
 
 
-[Contenidos](../Contenidos.md) \| [Anterior (6 Integrador: El album de Figuritas)](06_Figuritas.md)
+[Contenidos](../Contenidos.md) \| [Anterior (5 Integrador: El álbum de Figuritas)](05_Figuritas.md) \| [Próximo (7 Cierre de la clase)](07_Cierre.md)
 

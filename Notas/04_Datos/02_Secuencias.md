@@ -74,7 +74,7 @@ a[:3]     # [0,1,2]
 * Las rebanadas *no* incluyen el valor final. Es como los intervalos semi-abiertos en matemática.
 * Si los índices son omitidos toman sus valores por defecto: el principio o el final de la lista.
 
-### Reasigación de rebanadas
+### Reasignación de rebanadas
 
 En listas, una rebanada puede ser reasignada o eliminada.
 
@@ -378,9 +378,9 @@ Pero, ¿no puede ser útil conocer los encabezados? Es acá donde la función `z
 ```python
 >>> fila = next(filas)
 >>> fila
-['Lima', '100', '32.20']
+['Lima', '100', '32.2']
 >>> list(zip(encabezados, fila))
-[ ('nombre', 'Lima'), ('cajones', '100'), ('precio', '32.20') ]
+[('nombre', 'Lima'), ('cajones', '100'), ('precio', '32.2')]
 >>>
 ```
 
@@ -392,7 +392,7 @@ Este apareamiento es un paso intermedio para construir un diccionario. Probá lo
 ```python
 >>> record = dict(zip(encabezados, fila))
 >>> record
-{'precio': '32.20', 'nombre': 'Lima', 'cajones': '100'}
+{'nombre': 'Lima', 'cajones': '100', 'precio': '32.2'}
 >>>
 ```
 
@@ -420,13 +420,13 @@ Ahora, probá tu función con un archivo completamente diferente `Data/fecha_cam
 
 ```csv
 nombre,fecha,hora,cajones,precio
-"Lima","6/11/2007","9:50am",100,32.20
-"Naranja","5/13/2007","4:20pm",50,91.10
-"Caqui","9/23/2006","1:30pm",150,83.44
-"Mandarina","5/17/2007","10:30am",200,51.23
-"Durazno","2/1/2006","10:45am",95,40.37
-"Mandarina","10/31/2006","12:05pm",50,65.10
-"Naranja","7/9/2006","3:15pm",100,70.44
+Lima,6/2/2020,9:50am,100,32.2
+Naranja,5/26/2020,4:20pm,50,91.1
+Caqui,5/23/2020,1:30pm,150,103.44
+Mandarina,5/27/2020,10:30am,200,51.23
+Durazno,6/1/2020,10:45am,95,40.37
+Mandarina,6/3/2020,12:05pm,50,65.1
+Naranja,6/9/2020,3:15pm,100,70.44
 ```
 
 ```python
@@ -498,7 +498,7 @@ Observá que `zip()` no está limitada a pares. Podés usarla con cualquier núm
 >>> b = ['w', 'x', 'y', 'z']
 >>> c = [0.2, 0.4, 0.6, 0.8]
 >>> list(zip(a, b, c))
-[(1, 'w', 0.2), (2, 'x', 0.4), (3, 'y', 0.6), (4, 'z', 0.8))]
+[(1, 'w', 0.2), (2, 'x', 0.4), (3, 'y', 0.6), (4, 'z', 0.8)]
 >>>
 ```
 

@@ -86,7 +86,7 @@ Existe un método  `format()` que permite aplicar formato a argumentos.
 >>> '{nombre:>10s} {cajones:10d} {precio:10.2f}'.format(nombre='Naranja', cajones=100, precio=91.1)
 '       Naranja        100      91.10'
 >>> '{:10s} {:10d} {:10.2f}'.format('Naranja', 100, 91.1)
-'       Naranja        100      91.10'
+'Naranja           100      91.10'
 >>>
 ```
 
@@ -153,18 +153,18 @@ A pesar de que suelen usarse dentro de un `print`, el formato de cadenas no est�
 En el [Ejercicio 4.4](../04_Datos/02_Secuencias.md#ejercicio-44-la-función-zip), modificaste tu programa `informe.py` que calcula las ganancias o pérdidas de un camión que compra a productores y vende en el mercado. Copiá su contenido en un nuevo archivo `tabla_informe.py` y guarda éste también en la carpeta de ejercicios de esta clase. Ahora dejá el archivo `informe.py`, y trabajá sobre `tabla_informe.py`. Lo vas a ir modificando durante los próximos ejercicios hasta producir una tabla como ésta:
 
 ```
- Nombre     Cajones     Precio     Cambio
+    Nombre    Cajones     Precio     Cambio
 ---------- ---------- ---------- ----------
- Lima          100        32.2       8.02
- Naranja        50        91.1      15.18
- Caqui         150      103.44       2.02
- Mandarina     200       51.23      29.66
- Durazno        95       40.37      33.11
- Mandarina      50        65.1      15.79
- Naranja       100       70.44      35.84
+      Lima        100      $32.2       8.02
+   Naranja         50      $91.1      15.18
+     Caqui        150    $103.44       2.02
+ Mandarina        200     $51.23      29.66
+   Durazno         95     $40.37      33.11
+ Mandarina         50      $65.1      15.79
+   Naranja        100     $70.44      35.84
 ```
 
-En este informe, el "Precio" es el precio en el mercado y el "Cambio" es la variación respecto al precio cobrado por el productor.
+En este informe, el "Precio" es el precio que se le pagó al productor por cada cajón y el "Cambio" es la diferencia entre el precio de venta en el mercado (el de `precios.csv`) y ese precio de compra.
 
 Para generar un informe como el de arriba, primero tenés que recolectar todos los datos de la tabla. Escribí una función `hacer_informe()`
 que recibe una lista de cajones y un diccionario con precios como input y devuelve una lista de tuplas conteniendo la información mostrada en la tabla anterior.
@@ -278,7 +278,7 @@ Guardá estos cambios en el archivo `tabla_informe.py` que más adelante los vas
 
 ### Ejercicio 4.12: Tablas de multiplicar
 Escribí un programa `tablamult.py` que imprima de forma prolija las tablas de
-multiplicar del 1 al 9 usando f-strings. Si podés, evitá usar la multiplicación, usando sólo sumas alcanza.
+multiplicar del 0 al 9 usando f-strings. Si podés, evitá usar la multiplicación, usando sólo sumas alcanza.
 
 ```python
        0   1   2   3   4   5   6   7   8   9

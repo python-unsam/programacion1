@@ -1,4 +1,4 @@
-[Contenidos](../Contenidos.md) \| [Anterior (3 NumPy)](03_NumPy_Arrays.md) \| [Próximo (5 Cierre de la clase)](05_Cierre.md)
+[Contenidos](../Contenidos.md) \| [Anterior (3 NumPy)](03_NumPy_Arrays.md) \| [Próximo (5 Integrador: El álbum de Figuritas)](05_Figuritas.md)
 
 # 6.4 Gráficos del Arbolado porteño
 
@@ -14,9 +14,8 @@ Usando tu trabajo en el [Ejercicio 5.16](../05_Listas/05_Arboles2_LC.md#ejercici
 Tu código debería verse similar a este:
 
 ```python
-import os
 import matplotlib.pyplot as plt
-os.path.join('..', 'Data', 'arbolado-en-espacios-verdes.csv')
+nombre_archivo = '../Data/arbolado-en-espacios-verdes.csv'
 arboleda = leer_arboles(nombre_archivo)
 altos = [comprensión de listas]
 plt.hist(altos,bins=...)
@@ -40,11 +39,11 @@ plt.scatter(d,h)
 
 Algunas recomendaciones:
 
-1. Convertí la lista generada en un `ndarray` de `numpy`, de esa forma podés usar rebanadas para obtener un vector *d* con diámteros y otro *h* con alturas inmediatamente.
-2. Mirá algun ejemplo como [este](https://matplotlib.org/stable/gallery/shapes_and_collections/scatter.html#sphx-glr-gallery-shapes-and-collections-scatter-py) y tratá de entender cómo se usan los parámetros opcionales *s* (de size, tamaño) y *c* (de color) y *alpha* (de transparencia) de la función [matplotlib.pyplot.scatter](https://matplotlib.org/3.3.1/api/_as_gen/matplotlib.pyplot.scatter.html#matplotlib.pyplot.scatter). 
+1. Convertí la lista generada en un `ndarray` de `numpy`, de esa forma podés usar rebanadas para obtener un vector *d* con diámetros y otro *h* con alturas inmediatamente.
+2. Mirá algún ejemplo como [este](https://matplotlib.org/stable/gallery/shapes_and_collections/scatter.html#sphx-glr-gallery-shapes-and-collections-scatter-py) y tratá de entender cómo se usan los parámetros opcionales *s* (de size, tamaño) y *c* (de color) y *alpha* (de transparencia) de la función [matplotlib.pyplot.scatter](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.scatter.html). 
 3. Usando el parámetro *alpha* hacé que el gráfico permita visualizar dónde hay mayor densidad de datos.
 
-¿Ves alguna relación entre el diámetro y el alto de los Jacarndás? ¿Te parece que es una relación lineal o de otro tipo?
+¿Ves alguna relación entre el diámetro y el alto de los Jacarandás? ¿Te parece que es una relación lineal o de otro tipo?
 
 Agregale nombres a los ejes y a la figura usando los siguientes comandos:
 ```python
@@ -59,10 +58,9 @@ Ahora vamos a usar la función `medidas_de_especies()` definida en el [Ejercicio
 Comenzando con éste código, hacé tres gráficos como en el ejercicio anterior, uno por cada especie.
 
 ```python
-import os
 import matplotlib.pyplot as plt
 
-os.path.join('..', 'Data', 'arbolado-en-espacios-verdes.csv')
+nombre_archivo = '../Data/arbolado-en-espacios-verdes.csv'
 arboleda = leer_arboles(nombre_archivo)
 especies = ['Eucalipto', 'Palo borracho rosado', 'Jacarandá']
 medidas = medidas_de_especies(especies, arboleda)
@@ -76,10 +74,10 @@ plt.xlim(0,30)
 plt.ylim(0,100) 
 ```
 
-Acordate siempre de ponerle título a las figuras y nombres y unidades a los ejes. Guardá los últimos tres ejercicios dentro de tres funciones diferentes en tu archivo `arboles.py`. Te pediremos que lo entregues en la próxima página.
+Acordate siempre de ponerle título a las figuras y nombres y unidades a los ejes. Guardá los últimos tres ejercicios dentro de tres funciones diferentes en tu archivo `arboles.py`. Te pediremos que lo entregues en el cierre de la clase.
 
 _Extra:_ ¿podés hacer un solo gráfico que muestre dos de estas tres especies en diferentes colores y resulte claro? ¿Y las tres especies?
 
 
-[Contenidos](../Contenidos.md) \| [Anterior (3 NumPy)](03_NumPy_Arrays.md) \| [Próximo (5 Cierre de la clase)](05_Cierre.md)
+[Contenidos](../Contenidos.md) \| [Anterior (3 NumPy)](03_NumPy_Arrays.md) \| [Próximo (5 Integrador: El álbum de Figuritas)](05_Figuritas.md)
 

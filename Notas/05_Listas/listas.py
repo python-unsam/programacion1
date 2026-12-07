@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Wed Mar 31 13:42:38 2021
-
-@author: mlopez
+Ejemplos de comprensión de listas (Sección 5.3).
 """
 
 l1 = [x for x in range(10)]
@@ -11,13 +9,13 @@ l1 = [x for x in range(10)]
 [q for q in l1 if q%2==0]
 
 
-lista_corta = ['adriana',
- 'agostina',
- 'agustin',
- 'agustin',
- 'agustin',
- 'agustin leonel',
- 'agustina', 'bautista', 'camila', 'daiana', 'esteban', 'fabiana alejandra', 'gabriel', 'hans', 'ian', 'jaquelina', 'karen', 'lara', 'macarena', 'nadia', 'olivia', 'pablo', 'quimey gabriel', 'r. magali', 'sabrina', 'tais', 'ubeiden', 'valentina', 'wanda', 'xavier agustin', 'yair', 'zoe']
+lista_corta = ['ana',
+ 'andrea',
+ 'antonio',
+ 'antonio',
+ 'antonio',
+ 'antonio jose',
+ 'aurora', 'bruno', 'carla', 'dario', 'elena', 'felipe andres', 'gloria', 'hugo', 'ines', 'julio', 'kevin', 'lucia', 'mario', 'nora', 'oscar', 'pedro', 'quique ramon', 'r. sofia', 'sara', 'tomas', 'ulises', 'vera', 'walter', 'ximena luz', 'yolanda', 'zulema']
 
 
 a0_nombres = [nom for nom in lista_corta  ]

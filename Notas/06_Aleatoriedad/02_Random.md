@@ -91,17 +91,17 @@ Estos son experimentos *con reposición* en el sentido de que si en el primer da
 ### Ejercicio 6.3: Cocumpleaños
 Con un método análogo al que usaste con la generala podés armar un script que haga miles de experimentos numéricos y estime la probabilidad de que en un grupo al azar de 30 personas, dos cumplan años el mismo día del año. Escribí un programita que calcule esa probabilidad asumiendo que el año tiene 365 días.
 
-Podes formular una pregunta muy similar y contestarla modificando un poco tu programa:
+Podés formular una pregunta muy similar y contestarla modificando un poco tu programa:
 
-La probabilidad de que en un grupo de personas haya dos personas que cumplan años el mismo día del año depende del tamaño del grupo. Que tamaño tiene que tener el grupo para que esa probabilidad sea mayor a 0.5 ?
+La probabilidad de que en un grupo de personas haya dos personas que cumplan años el mismo día del año depende del tamaño del grupo. ¿Qué tamaño tiene que tener el grupo para que esa probabilidad sea mayor a 0.5?
 
-_Observación_: Les dejamos una nota sobre las [Simulaciones de Monte Carlo](https://www.pagina12.com.ar/347117-la-simulacion-de-monte-carlo),  por Adrián Paenza, que está relacionada con estos temas.
+_Observación_: Te dejamos una nota sobre las [Simulaciones de Monte Carlo](https://www.pagina12.com.ar/347117-la-simulacion-de-monte-carlo),  por Adrián Paenza, que está relacionada con estos temas.
 
 ### Elecciones sin reposición
 
 Si queremos modelar un juego con un mazo de naipes, es natural modelarlo sin reposición. Cuando le damos tres cartas a un jugador la segunda carta no puede ser igual a la primera y la tercera será diferente de las dos anteriores.
 
-En un mazo de naipes españoles, cada carta tiene un palo y un valor. El mazo tiene 40 naipes. Los palos son oro, copa, espada y basto y los valores van del 1 al 7 y del 10 al 12. Usaremos una comprensión doble de listas para generar los naipes (todas las combinaciones posibles de valores y palos).
+En un mazo de naipes españoles, cada carta tiene un palo y un valor. El mazo tiene 40 naipes. Los palos son oro, copa, espada y basto y los valores van del 1 al 7 y del 10 al 12. Usaremos una comprensión de listas con dos `for` (ver la [Sección 5.3](../05_Listas/03_Comprension_Listas.md#comprensión-con-dos-for)) para generar los naipes (todas las combinaciones posibles de valores y palos).
 
 ```python
 valores = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
@@ -149,7 +149,7 @@ print(f'Repartí el {n1[0]} de {n1[1]}, el {n2[0]} de {n2[1]} y el {n3[0]} de {n
 
 ## Valores continuos
 
-Además de generar valores (pseudo)aleatorios discretos, también es posible generar valores continuos. La funcion `random.random()` genera un número de punto flotante entre 0 y 1.
+Además de generar valores (pseudo)aleatorios discretos, también es posible generar valores continuos. La función `random.random()` genera un número de punto flotante entre 0 y 1.
 
 ### Ejercicio 6.5: Calcular pi
 Es interesante ver cómo los algoritmos estocásticos (basados en elecciones aleatorias) también sirven para resolver problemas que no tienen nada de estocásticos. En este ejercicio vas a usar el generador `random()` para aproximar `pi`.

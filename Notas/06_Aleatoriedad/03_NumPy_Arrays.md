@@ -4,7 +4,7 @@
 
 Esta es una introducción a la biblioteca NumPy (**Numerical Python**) de Python. Se trata de una colección de módulos de código abierto que tiene aplicaciones en casi todos los campos de las ciencias y de la ingeniería. Es el estándar para trabajar con datos numéricos en Python. Muchas otras bibliotecas y módulos de Python como Pandas, SciPy, Matplotlib, scikit-learn, scikit-image usan NumPy.
 
-Esta biblioteca permite trabajar cómodamente con matrices multidimensionales por medio del tipo **ndarray**, un objeto n-dimensional homogéneo (es decir, con todas sus entradas del mismo tipo), y con métodos para operar eficientemente sobre él. NumPy puede usarse para una amplia variedad de operaciones matemáticas sobre matrices. Le agrega a Python estructuras de datos muy potentes sobre las que puedés hacer cálculos y operar matemáticamente con eficiencia y a un alto nivel.
+Esta biblioteca permite trabajar cómodamente con matrices multidimensionales por medio del tipo **ndarray**, un objeto n-dimensional homogéneo (es decir, con todas sus entradas del mismo tipo), y con métodos para operar eficientemente sobre él. NumPy puede usarse para una amplia variedad de operaciones matemáticas sobre matrices. Le agrega a Python estructuras de datos muy potentes sobre las que podés hacer cálculos y operar matemáticamente con eficiencia y a un alto nivel.
 
 Te dejamos un [video](https://youtu.be/e8T5PzxY5HA) donde introducimos este tema.
 
@@ -29,7 +29,7 @@ pip3 install numpy
 
 ## ¿Cuál es la diferencia entre listas y arreglos?
 
-NumPy ofrece varias formas muy eficientes de crear vectores y manipular datos numéricos. Mientras que una lista de Python puede contener diferentes tipos de datos en su interior, los elementos de un vector NumPy serán todos del mismo tipo. De esta forma NumPy garantiza un muy alto rendimiento en las operaicones matemáticas.
+NumPy ofrece varias formas muy eficientes de crear vectores y manipular datos numéricos. Mientras que una lista de Python puede contener diferentes tipos de datos en su interior, los elementos de un vector NumPy serán todos del mismo tipo. De esta forma NumPy garantiza un muy alto rendimiento en las operaciones matemáticas.
 
 Además, los arreglos están pensados para tener un tamaño fijo, mientras que las listas están diseñadas para agregar y sacar elementos. Son estructuras de datos similares desde un punto de vista superficial, pero muy diferentes en cuanto a las posibilidades que brindan. 
 
@@ -61,7 +61,7 @@ Podemos acceder a los elementos de un arreglo usando corchetes. Acordate que los
 >>> print(a[0]) # si tiene múltiples dimensiones, esto me da una "rebanada" de una dimensión menos
 [1 2 3 4]
 >>> print(a[2]) # otra rebanada
-[ 9, 10, 11, 12]
+[ 9 10 11 12]
 >>> print(a[2][3]) # accedo al cuarto elemento del tercer vector de a
 12
 >>> print(a[2,3]) # o, equivalentemente, accedo al elemento en la tercera fila y cuarta columna de a
@@ -117,7 +117,7 @@ O uno lleno de `1`’s:
 array([1., 1.])
 ```
 
-¡O incluso uno no inicializado! La función `empty` crea un arreglo cuyo contenido inicial depende del estado de la memoria. Lo bueno de usar `empty` en lugar de `zeros` (o `ones`) es la velocidad - al no inicilizar los valores no perdemos tiempo. ¡Pero asegurate de ponerle valores con sentido luego!
+¡O incluso uno no inicializado! La función `empty` crea un arreglo cuyo contenido inicial depende del estado de la memoria. Lo bueno de usar `empty` en lugar de `zeros` (o `ones`) es la velocidad - al no inicializar los valores no perdemos tiempo. ¡Pero asegurate de ponerle valores con sentido luego!
 
 ```python
 >>> # Crea un arreglo con dos elementos
@@ -152,7 +152,7 @@ Generá un vector que tenga los números impares entre el 1 y el 19 inclusive us
 
 **Especificar el tipo de datos**
 
-Si no lo especificás, el tipo de datos (por omisión) de los arreglos es el punto flotante (`np.float64`). Sin embargo, podés explicitar otro tipo de datos usando la palabra clave `dtype`.
+Si no lo especificás, `np.array()` deduce el tipo de datos a partir de los elementos que le pasás: `np.array([1, 2, 3])` da un arreglo de enteros (`np.int64`) y `np.array([1.0, 2.0])` uno de punto flotante (`np.float64`). Las funciones `np.zeros()`, `np.ones()` y `np.empty()`, en cambio, crean por omisión arreglos de punto flotante (`np.float64`). Sin embargo, podés explicitar otro tipo de datos usando la palabra clave `dtype`.
 
 ```python
 >>> x = np.ones(2, dtype=np.int64)
@@ -205,8 +205,8 @@ Los podés concatenar usando:
 ```python
 >>> np.concatenate((x, y), axis=0)
 array([[1, 2],
- [3, 4],
- [5, 6]])
+       [3, 4],
+       [5, 6]])
 ```
 
 ## Conocer el tamaño, dimensiones y forma de un arreglo
@@ -214,7 +214,7 @@ array([[1, 2],
 
 `ndarray.ndim` te dice la cantidad de ejes (o dimensiones) del arreglo.
 
-`ndarray.shape` te va a dar una tupla de enteros que indican la cantidad de elementos en cada eje. Si tenés una matriz con 2 filas y 3 columnas de va a dar `(2, 3)`.
+`ndarray.shape` te va a dar una tupla de enteros que indican la cantidad de elementos en cada eje. Si tenés una matriz con 2 filas y 3 columnas te va a dar `(2, 3)`.
 
 `ndarray.size` te dice la cantidad de elementos (cantidad de números) de tu arreglo. Es el producto de la tupla `shape`. En el ejemplo del renglón anterior, el `size` es 6.
 
@@ -285,7 +285,7 @@ Podés usar `np.newaxis` para agregarle una dimensión y convertirlo en un vecto
 (1, 6)
 ```
 
-O, para convertirlo en un vector columna, podés unsertar un eje en la segunda  dimensión:
+O, para convertirlo en un vector columna, podés insertar un eje en la segunda  dimensión:
 
 ```python
 >>> vec_col = a[:, np.newaxis]
@@ -306,7 +306,7 @@ Para obtener elementos de un arreglo, lo más sencillo es usar los índices para
 
 ```python
 >>> data[1]
-2
+np.int64(2)
 >>> data[0:2]
 array([1, 2])
 >>> data[1:]
@@ -314,6 +314,8 @@ array([2, 3])
 >>> data[-2:]
 array([2, 3])
 ```
+
+Al pedir un solo elemento, NumPy (desde la versión 2) lo muestra como `np.int64(2)`: es un entero de NumPy, que se usa como cualquier otro número. Si lo imprimís con `print()` vas a ver simplemente `2`. Lo mismo pasa con los números de punto flotante, que se muestran como `np.float64(...)`.
 
 Lo podés visualizar así:
 
@@ -365,7 +367,7 @@ o para definir una nueva variable booleana:
 >>> print(five_up)
 [[False False False False]
  [ True  True  True  True]
- [ True  True  True True]]
+ [ True  True  True  True]]
 ```
 
 Finalmente, podés usar `np.nonzero()` para obtener las coordenadas de ciertos elementos de un arreglo.
@@ -392,15 +394,15 @@ Si querés generar la lista de coordenadas donde se encuentran estos elementos, 
 >>> lista_de_coordenadas = list(zip(b[0], b[1]))
 ```
 
-Surge naturalmente la pregunta: ¿porqué tengo que convertir el objeto `zip` a una lista? Veremos en la segunda mitad de la materia más detalles sobre _generadores_ en Python para entender exactamente lo que está pasando aquí. Simplemente digamos que al zipear `b[0]` y `b[1]` no se genera la lista realmente, sino potencialmente. Sólo al solicitar sus elementos (iterando sobre ello o con `list`) se generan realmente las coordenadas.
+Surge naturalmente la pregunta: ¿por qué tengo que convertir el objeto `zip` a una lista? Simplemente digamos que al zipear `b[0]` y `b[1]` no se genera la lista realmente, sino potencialmente. Sólo al solicitar sus elementos (iterando sobre ello o con `list`) se generan realmente las coordenadas.
 
 ```python
 >>> for coord in lista_de_coordenadas:
 ...     print(coord)
-(0, 0)
-(0, 1)
-(0, 2)
-(0, 3)
+(np.int64(0), np.int64(0))
+(np.int64(0), np.int64(1))
+(np.int64(0), np.int64(2))
+(np.int64(0), np.int64(3))
 ```
 
 Podés usar `np.nonzero()` para imprimir o seleccionar los elementos del arreglo que son menores que 5:
@@ -464,8 +466,8 @@ array([1, 2, 3, 4])
 array([99,  2,  3,  4])
 >>> a
 array([[99,  2,  3,  4],
- [ 5,  6,  7,  8],
- [ 9, 10, 11, 12]])
+       [ 5,  6,  7,  8],
+       [ 9, 10, 11, 12]])
 ```
 
 Podés usar el método `copy` para copiar los datos. Por ejemplo:
@@ -479,8 +481,8 @@ array([5, 6, 7, 8])
 array([95,  6,  7,  8])
 >>> a # ¡no se modifica el 5!
 array([[99,  2,  3,  4],
- [ 5,  6,  7,  8],
- [ 9, 10, 11, 12]])
+       [ 5,  6,  7,  8],
+       [ 9, 10, 11, 12]])
 ```
 
 
@@ -526,7 +528,7 @@ Estas operaciones básicas son simples con NumPy. Si querés calcular la suma de
 
 ```python
 >>> a.sum()
-10
+np.int64(10)
 ```
 
 Para sumar los valores por fila o por columna en una matriz, simplemente tenés que especificar el eje sobre el que se hará la suma.
@@ -575,11 +577,11 @@ NumPy también te permite realizar operaciones que resumen los datos. Además de
 
 ```python
 >>> data.max()
-2.0
+np.float64(2.0)
 >>> data.min()
-1.0
+np.float64(1.0)
 >>> data.sum()
-3.0
+np.float64(3.0)
 ```
 
 
@@ -597,14 +599,14 @@ Es usual procesar los datos por fila o por columna. Si no lo aclarás, NumPy pro
 
 ```python
 >>> a.sum()
-4.8595784
+np.float64(4.8595784)
 ```
 
 O:
 
 ```python
 >>> a.min()
-0.05093587
+np.float64(0.05093587)
 ```
 
 Podés especificar qué eje querés considerar. Por ejemplo, para calcular el mínimo de cada columna especificás `axis=0`.
@@ -626,7 +628,7 @@ Podés usar listas de listas para crear arreglos bidimensionales (matrices).
 >>> data = np.array([[1, 2], [3, 4]])
 >>> data
 array([[1, 2],
- [3, 4]])
+       [3, 4]])
 ```
 
 
@@ -637,9 +639,10 @@ Las técnicas de indexación y rebanadas son muy útiles para manipular matrices
 ```python
 >>> data = np.array([[1, 2], [3, 4], [5, 6]])
 >>> data[0, 1]
-2
+np.int64(2)
 >>> data[1:3]
-array([[3, 4], [5, 6]])
+array([[3, 4],
+       [5, 6]])
 >>> data[0:2, 0]
 array([1, 3])
 ```
@@ -651,11 +654,11 @@ Podés procesar los datos de matrices como lo hicimos con vectores:
 
 ```python
 >>> data.max()
-6
+np.int64(6)
 >>> data.min()
-1
+np.int64(1)
 >>> data.sum()
-21
+np.int64(21)
 ```
 
 
@@ -674,28 +677,28 @@ array([2, 5, 6])
 
 ![./np_matrix_aggregation_row.png](./np_matrix_aggregation_row.png)
 
-Una vez que tenés tus matrices creadas, podés hacer artimética con pares de matrices del mismo tamaño.
+Una vez que tenés tus matrices creadas, podés hacer aritmética con pares de matrices del mismo tamaño.
 
 ```python
 >>> data = np.array([[1, 2], [3, 4]])
 >>> ones = np.array([[1, 1], [1, 1]])
 >>> data + ones
 array([[2, 3],
- [4, 5]])
+       [4, 5]])
 ```
 
 
 ![./np_matrix_arithmetic.png](./np_matrix_arithmetic.png)
 
-También se pueden sumar matrices de tamaños diferentes, pero sólo si una de ellas tiene una sola fila o una sola columna. En este caso, NumPy va a usar las reglas de _broadcast_ para la operación.
+También se pueden sumar matrices de tamaños diferentes, siempre que sus formas sean compatibles. En ese caso, NumPy va a usar las reglas de _broadcast_ para la operación: comparando las formas eje por eje, en cada eje los tamaños tienen que ser iguales o uno de los dos tiene que ser 1 (y ese eje se "estira" hasta coincidir con el otro). Por ejemplo, una matriz de 3 filas y 2 columnas se puede sumar con una de una sola fila y 2 columnas (forma `(1, 2)`) o con una de 3 filas y una sola columna (forma `(3, 1)`), pero no con una de 2 filas y 2 columnas.
 
 ```python
 >>> data = np.array([[1, 2], [3, 4], [5, 6]])
 >>> ones_row = np.array([[1, 1]])
 >>> data + ones_row
 array([[2, 3],
- [4, 5],
- [6, 7]])
+       [4, 5],
+       [6, 7]])
 ```
 
 
@@ -706,51 +709,52 @@ Tené en cuenta que cuando NumPy imprime arreglos n-dimensionales, el último ej
 ```python
 >>> np.ones((4, 3, 2))
 array([[[1., 1.],
- [1., 1.],
- [1., 1.]],
+        [1., 1.],
+        [1., 1.]],
 
- [[1., 1.],
- [1., 1.],
- [1., 1.]],
+       [[1., 1.],
+        [1., 1.],
+        [1., 1.]],
 
- [[1., 1.],
- [1., 1.],
- [1., 1.]],
+       [[1., 1.],
+        [1., 1.],
+        [1., 1.]],
 
- [[1., 1.],
- [1., 1.],
- [1., 1.]]])
+       [[1., 1.],
+        [1., 1.],
+        [1., 1.]]])
 ```
 
-Es frecuente que querramos inicializar los valores de una matriz. Es común necesitar unos, o ceros, o números al azar. NumPy ofrece las funciones `ones()` y `zeros()`, así como también la clase `random.Generator` que genera números aleatorios. Sólo hay que pasarle la cantidad de elementos que queremos generar:
+Es frecuente que queramos inicializar los valores de una matriz. Es común necesitar unos, o ceros, o números al azar. NumPy ofrece las funciones `ones()` y `zeros()`, así como también la clase `random.Generator` que genera números aleatorios. Para generar números al azar, primero creamos un generador con `np.random.default_rng()` y después le pedimos los números con su método `random()`. Sólo hay que pasarle la cantidad de elementos que queremos generar:
 
 ```python
 >>> np.ones(3)
 array([1., 1., 1.])
 >>> np.zeros(3)
 array([0., 0., 0.])
->>> np.random.random(3)
+>>> rng = np.random.default_rng()
+>>> rng.random(3)
 array([0.63696169, 0.26978671, 0.04097352]) # puede variar
 ```
 
 
 ![./np_ones_zeros_random.png](./np_ones_zeros_random.png)
 
-También podés usar `ones()`, `zeros()`, y `random()` para crear matrices, si le pasás una tupla describiendo la forma de la matriz:
+También podés usar `ones()`, `zeros()`, y `rng.random()` para crear matrices, si le pasás una tupla describiendo la forma de la matriz:
 
 ```python
 >>> np.ones((3, 2))
 array([[1., 1.],
- [1., 1.],
- [1., 1.]])
+       [1., 1.],
+       [1., 1.]])
 >>> np.zeros((3, 2))
 array([[0., 0.],
- [0., 0.],
- [0., 0.]])
->>> np.random.random((3, 2))
+       [0., 0.],
+       [0., 0.]])
+>>> rng.random((3, 2))
 array([[0.01652764, 0.81327024],
- [0.91275558, 0.60663578],
- [0.72949656, 0.54362499]])  # puede variar
+       [0.91275558, 0.60663578],
+       [0.72949656, 0.54362499]])  # puede variar
 ```
 
 
@@ -773,7 +777,7 @@ Implementar esta fórmula es simple y directo con NumPy:
 
 Lo genial de esta abstracción es que `predictions` y `labels` puede tener uno o mil valores. Sólo tienen que tener el mismo tamaño para que todo funcione.
 
-Lo podés visulalizar así:
+Lo podés visualizar así:
 
 ![./np_mse_viz1.png](./np_mse_viz1.png)
 

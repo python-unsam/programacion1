@@ -1,7 +1,7 @@
 [Contenidos](../Contenidos.md) \| [Anterior (5 Algoritmos sobre listas y comprensión de listas)](../05_Listas/00_Resumen.md) \| [Próximo (7 Complejidad y Organización de programas)](../07_Organizacion/00_Resumen.md)
 
 # 6. Aleatoriedad
-En esta clase introducimos conceptos y técnicas relacionadas con el azar. La aleatoriedad puede ser una gran aliada a la hora de realizar cálculos de fenómenos estocásticos pero también de fenómenos deterministicos.
+En esta clase introducimos conceptos y técnicas relacionadas con el azar. La aleatoriedad puede ser una gran aliada a la hora de realizar cálculos de fenómenos estocásticos pero también de fenómenos determinísticos.
 Introducimos los números pseudoaleatorios, así como el módulo `numpy` y sus métodos más sencillos.
 
 Introducimos los `arrays` de la biblioteca `numpy` en una sección un poco técnica pero importante para el futuro. 
@@ -15,9 +15,9 @@ Por último y como ejercicio integrador, presentamos una versión libre de un ej
 * [6.2 Random](02_Random.md)
 * [6.3 NumPy](03_NumPy_Arrays.md)
 * [6.4 Gráficos del Arbolado porteño](04_Arboles3_plt.md)
-* [6.5 Cierre de la clase](05_Cierre.md)
-* [6.6 Integrador: El album de Figuritas](06_Figuritas.md)
-* [6.7 Revisitando ejercicios.](07_Repaso.md)
+* [6.5 Integrador: El álbum de Figuritas](05_Figuritas.md)
+* [6.6 Revisitando ejercicios.](06_Repaso.md)
+* [6.7 Cierre de la clase](07_Cierre.md)
 
 
 [Contenidos](../Contenidos.md) \| [Anterior (5 Algoritmos sobre listas y comprensión de listas)](../05_Listas/00_Resumen.md) \| [Próximo (7 Complejidad y Organización de programas)](../07_Organizacion/00_Resumen.md)

@@ -13,7 +13,7 @@ Muchas operaciones en Python están relacionadas con *asignar* o *guardar* valor
 a = valor         # Asignación a una variable
 s[n] = valor      # Asignación a una lista
 s.append(valor)   # Agregar a una lista
-d['key'] = valor  # Agregar a una diccionario
+d['key'] = valor  # Agregar a un diccionario
 ```
 
 *Ojo: las operaciones de asignación **nunca hacen una copia** del valor asignado.*
@@ -29,7 +29,7 @@ b = a
 c = [a,b]
 ```
 
-A continuación te mostramos en un gráfico las operaciones de memoria suyacentes. En este ejemplo, hay solo un objeto lista `[1,2,3]`, pero hay cuatro referencias a él.
+A continuación te mostramos en un gráfico las operaciones de memoria subyacentes. En este ejemplo, hay solo un objeto lista `[1,2,3]`, pero hay cuatro referencias a él.
 
 ![Referencias](referencias.png)
 
@@ -70,7 +70,7 @@ Acordate: **Las variables son nombres, no ubicaciones en la memoria.**
 
 Si no te explican esto, tarde o temprano te trae problemas. Un típico ejemplo es cuando cambiás un dato pensando que es una copia privada y, sin querer, esto corrompe los datos en otra parte del programa.
 
-*Comentario: Esta es una de las razones por las que los tipos de datos primitivos (int,  float, string) son immutables (de sólo lectura).*
+*Comentario: Esta es una de las razones por las que los tipos de datos primitivos (int,  float, string) son inmutables (de sólo lectura).*
 
 ### Identidad y referencias
 
@@ -151,7 +151,7 @@ La lista interna sigue siendo compartida.
 
 ### Copias profundas
 
-A veces vas a necesitar hacer una copia de un objeto así como de todos los objetos que contenga. Llamamos a esto una *copia pofunda* (*deep copy*). Podés usar la función `deepcopy` del módulo `copy` para esto:
+A veces vas a necesitar hacer una copia de un objeto así como de todos los objetos que contenga. Llamamos a esto una *copia profunda* (*deep copy*). Podés usar la función `deepcopy` del módulo `copy` para esto:
 
 ```python
 >>> a = [2,3,[100,101],4]
@@ -173,9 +173,9 @@ Los nombres de variables no tienen un tipo asociado. Sólo son nombres. Pero los
 >>> a = 42
 >>> b = 'Hello World'
 >>> type(a)
-<type 'int'>
+<class 'int'>
 >>> type(b)
-<type 'str'>
+<class 'str'>
 ```
 
 `type()` te dice el tipo del valor.
@@ -230,15 +230,15 @@ Con un gran poder viene siempre una gran responsabilidad. Que puedas no signific
 
 ## Ejercicios
 
-En estos ejercicios mostramos algo de la potencia que tiene el hecho de que todos los objetos sean de la misma jerarquía.
+En estos ejercicios mostramos algo de la potencia que tiene el hecho de que todos los objetos sean *objetos de primera clase*.
 
 ### Ejercicio 5.12: Datos de primera clase
 En el archivo `Data/camion.csv`, leímos datos organizados en columnas que se ven así:
 
 ```csv
 nombre,cajones,precio
-"Lima",100,32.20
-"Naranja",50,91.10
+Lima,100,32.2
+Naranja,50,91.1
 ...
 ```
 
@@ -260,7 +260,7 @@ Hagamos una lista de Python con los nombres de las funciones de conversión que 
 >>>
 ```
 
-Podés crear esta lista porque en Python todos los objetos son de la misma clase (de primera clase, digamos). Por lo tanto, si querés tener funciones en una lista, no pasa nada. Los elementos de la lista que creaste son funciones que convierten un valor `x` a un tipo dado (`str(x)`, `int(x)`, `float(x)`).
+Podés crear esta lista porque en Python todos los objetos son *objetos de primera clase*: se pueden guardar en variables y en listas, y pasarse como datos, igual que un número o una cadena. Por lo tanto, si querés tener funciones en una lista, no pasa nada. Los elementos de la lista que creaste son funciones que convierten un valor `x` a un tipo dado (`str(x)`, `int(x)`, `float(x)`).
 
 Ahora, leé una fila de datos del archivo anterior:
 
@@ -271,7 +271,7 @@ Ahora, leé una fila de datos del archivo anterior:
 >>> headers = next(rows)
 >>> row = next(rows)
 >>> row
-['Lima', '100', '32.20']
+['Lima', '100', '32.2']
 >>>
 ```
 
@@ -289,7 +289,7 @@ Sin embargo, los datos pueden aparearse con los tipos especificados en `types`. 
 
 ```python
 >>> types[1]
-<type 'int'>
+<class 'int'>
 >>> row[1]
 '100'
 >>>
@@ -324,7 +324,7 @@ Hagamos un Zip de la lista de tipos con la de datos y veamos el resultado:
 ```python
 >>> r = list(zip(types, row))
 >>> r
-[(<type 'str'>, 'Lima'), (<type 'int'>, '100'), (<type 'float'>,'32.20')]
+[(<class 'str'>, 'Lima'), (<class 'int'>, '100'), (<class 'float'>, '32.2')]
 >>>
 ```
 
@@ -335,7 +335,7 @@ Esta lista zipeada es útil si querés realizar conversiones de todos los valore
 ```python
 >>> converted = []
 >>> for func, val in zip(types, row):
-          converted.append(func(val))
+        converted.append(func(val))
 ...
 >>> converted
 ['Lima', 100, 32.2]
@@ -364,7 +364,7 @@ El código de arriba puede comprimirse en una sola instrucción usando comprensi
 >>> converted
 ['Lima', 100, 32.2]
 >>> dict(zip(headers, converted))
-{'precio': 32.2, 'nombre': 'Lima', 'cajones': 100}
+{'nombre': 'Lima', 'cajones': 100, 'precio': 32.2}
 >>>
 ```
 
@@ -372,7 +372,7 @@ Si estás en sintonía con la comprensión de listas podés escribir una sola l�
 
 ```python
 >>> { name: func(val) for name, func, val in zip(headers, types, row) }
-{'precio': 32.2, 'name': 'Lima', 'cajones': 100}
+{'nombre': 'Lima', 'cajones': 100, 'precio': 32.2}
 >>>
 ```
 
@@ -400,9 +400,8 @@ Convirtamos estos datos usando un truco similar:
 >>> converted = [func(val) for func, val in zip(types, row)]
 >>> record = dict(zip(headers, converted))
 >>> record
-{'volume': 181800, 'name': 'AA', 'price': 39.48, 'high': 39.69,
-'low': 39.45, 'time': '9:36am', 'date': '6/11/2007', 'open': 39.67,
-'change': -0.18}
+{'name': 'AA', 'price': 39.48, 'date': '6/11/2007', 'time': '9:36am',
+'change': -0.18, 'open': 39.67, 'high': 39.69, 'low': 39.45, 'volume': 181800}
 >>> record['name']
 'AA'
 >>> record['price']
