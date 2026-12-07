@@ -278,7 +278,7 @@ Trabajá siempre con las últimas versiones de tus archivos. Por favor, copiá l
 
 ### Ejercicio 8.1: Lancemos excepciones
 Copiá el archivo `fileparse.py` al directorio de ejercicios de la clase actual. La última versión que deberías tener, es la correspondiente al [Ejercicio 7.6](../07_Organizacion/02_Funciones.md#ejercicio-76-trabajando-sin-encabezados).
-La función `parse_csv()` admite seleccionar algunas columnas por le usuarie, pero eso sólo funciona si el archivo de entrada tiene encabezados.
+La función `parse_csv()` permite seleccionar algunas columnas, pero eso sólo funciona si el archivo de entrada tiene encabezados.
 
 Modifcá tu código para que lance una excepción en caso que ambos parámetros `select` y `has_headers = False` sean pasados juntos. Y que resulte: 
 
@@ -335,7 +335,7 @@ Fila 7: Motivo: invalid literal for int() with base 10: ''
 
 
 ### Ejercicio 8.3: Errores silenciados
-Modificá `parse_csv()` de modo que le usuarie pueda silenciar los informes de errores en el parseo de los datos que agregaste antes, con un parámetro `silence_errors`. Por ejemplo:
+Modificá `parse_csv()` de modo que quien lo use pueda silenciar los informes de errores en el parseo de los datos que agregaste antes, con un parámetro `silence_errors`. Por ejemplo:
 
 ```python
 >>> camion = parse_csv('../Data/missing.csv', types = [str,int,float], silence_errors = True)
@@ -353,7 +353,7 @@ Guardá estos cambios que los vamos a usar más adelante.
 
 ### Comentarios
 
-Lograr un buen manejo o administración de errores es una de las partes más difíciles en la mayoría de los programas. Estás intentando prever imprevistos. Como regla general, no silencies los errores. Es mejor informar los problemas y darle al usuarie la opción de silenciarlos explícitamente. Un buen diálogo entre el código y el usuarie facilita el debugging y el buen uso del programa. 
+Lograr un buen manejo o administración de errores es una de las partes más difíciles en la mayoría de los programas. Estás intentando prever imprevistos. Como regla general, no silencies los errores. Es mejor informar los problemas y darle a quien usa el programa la opción de silenciarlos explícitamente. Un buen diálogo entre el código y quien lo usa facilita el debugging y el buen uso del programa. 
 
 
 [Contenidos](../Contenidos.md) \| [Anterior (1 Repaso de temas pasados)](01_Repaso.md) \| [Próximo (3 El módulo principal)](03_Modulo_principal.md)

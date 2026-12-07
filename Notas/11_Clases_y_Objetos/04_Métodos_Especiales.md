@@ -277,7 +277,7 @@ cajones = 100
 
 Queremos que observes algo interesante: los datos de salida están completamente especificados por los nombres de los atributos listados en la variable `columnas`. Estamos usando el contenido de una variable ('nombre' y 'cajones') como nombres de otras variables, o de atributos de un objeto. No es usual. 
 
-Si te dan ganas, en el archivo `formato_tabla.py` usá esta idea pero extendela, y creá una función `imprimir_tabla()` que imprima una tabla mostrando, de una lista de objetos de tipo arbitrario, una lista de atributos especificados por le usuarie.
+Si te dan ganas, en el archivo `formato_tabla.py` usá esta idea pero extendela, y creá una función `imprimir_tabla()` que imprima una tabla mostrando, de una lista de objetos de tipo arbitrario, una lista de atributos que se pasa como parámetro.
 
 Tal como antes hicimos con la función `imprimir_informe()`, `imprimir_tabla()` también debería aceptar cualquier instancia de la clase `FormatoTabla` para definir el formato de la salida. La idea es que funcione más o menos así:
 

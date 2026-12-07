@@ -235,7 +235,7 @@ for label in ax.get_xticklabels() + ax.get_yticklabels():
 
 ## Figuras, subplots, ejes y marcas (ticks)
 
-En matplotlib el término "figura" se refiere a toda la ventana que conforma la interfase al usuarie. Dentro de esta ventana o figura pueden existir diversos subplots.
+En matplotlib el término "figura" se refiere a toda la ventana que se le muestra a quien usa el programa. Dentro de esta ventana o figura pueden existir diversos subplots.
 
 Hasta acá dibujamos gráficos y creamos sus ejes de forma implícita. Esto es bueno para obtener ploteos rápidos. Pero podemos controlar mejor la apariencia de la figura que generamos si definimos todo en forma explícita. Podemos definir la figura, los subplots y los ejes.
 
@@ -245,7 +245,7 @@ Aunque trabajamos con figuras y subplots sin llamarlos explicitamente, es bueno 
 
 ### Figuras
 
-Una "figura" es la ventana en la interfase al usuarie que lleva como título "Figura #". Las figuras se enumeran comenzando en 1. Varios parámetros  determinan la pinta que tiene una figura: 
+Una "figura" es la ventana que lleva como título "Figura #". Las figuras se enumeran comenzando en 1. Varios parámetros  determinan la pinta que tiene una figura: 
 
 Argumento | Por Omisión  | Descripción
 --- | --- | ---

@@ -273,7 +273,7 @@ Tu programa debería generar una tabla que se parezca a esta:
 ```
 
 ### Ejercicio 1.6: Saludos
-Escribí un programa llamado `saludo.py` que pregunte el nombre de le usuarie, imprima un saludo (por ejemplo, "Hola, Juana") y termine.
+Escribí un programa llamado `saludo.py` que le pregunte su nombre a quien lo use, imprima un saludo (por ejemplo, "Hola, Juana") y termine.
 
 
 
