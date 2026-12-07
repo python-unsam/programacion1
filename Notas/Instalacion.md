@@ -23,3 +23,9 @@ El intérprete de Python puede descargarse de [Python.org](https://www.python.or
 Luego te propondremos usar [Spyder](https://www.spyder-ide.org/) como entorno de desarrollo.  Spyder es un entorno de desarrollo de Python diseñado para quienes trabajan en ciencia, ingeniería y análisis de datos (para quienes usen R, el Spyder es al Python como el R-Studio al R).
 
 Una posibilidad es descargarse [Anaconda](https://www.anaconda.com/download), que es una distribución libre y abierta de los lenguajes Python y R, utilizada en ciencia de datos, y aprendizaje automático. La ventaja de esta descarga es que ya trae el Python, el Spyder y una serie de módulos preinstalados para trabajar con datos y aprendizaje automático.
+
+Tené en cuenta que, según los términos de uso de Anaconda vigentes desde julio de 2025, su uso gratuito en universidades está limitado a fines educativos no comerciales y requiere registrarse en su programa académico con tu mail institucional (y renovar ese registro cada año). Una alternativa libre y sin esas restricciones es [Miniforge](https://conda-forge.org/download/), que instala Python y el gestor de paquetes `conda` usando los paquetes de la comunidad conda-forge. Con Miniforge instalado, podés instalar el Spyder y las bibliotecas que usamos en el curso escribiendo en la terminal:
+
+```bash
+conda install spyder numpy pandas matplotlib seaborn
+```

@@ -12,7 +12,7 @@ Esta sección tiene un breve [video introductorio](https://youtu.be/aQhssTeFnYY)
 
 ## Instalar pandas y seaborn
 
-En esta sección vamos a usar pandas y también seaborn, otra biblioteca para hacer gráficos que presentamos más abajo. Si instalaste Python con Anaconda, ya vienen instaladas. Si no, vas a recibir un error al importarlas; en ese caso podés instalarlas escribiendo en la terminal alguno de los siguientes comandos, según corresponda:
+En esta sección vamos a usar pandas y también seaborn, otra biblioteca para hacer gráficos que presentamos más abajo. Si instalaste Python con Anaconda, ya vienen instaladas. Si no, vas a recibir un error al importarlas; en ese caso podés instalarlas escribiendo en la terminal alguno de los siguientes comandos, según corresponda (si usás Miniforge, el comando es `conda install pandas seaborn`):
 
 ```bash
 pip install pandas seaborn
