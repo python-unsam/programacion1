@@ -35,7 +35,7 @@ Se puede decir que un módulo es una colección de valores asignados a nombres. 
 import foo
 
 a = foo.grok(2)
-b = foo.spam('Hello')
+b = foo.spam('Hola')
 ...
 ```
 
@@ -114,7 +114,7 @@ def rectangular(r, theta):
 
 Esta forma de importar te permite usar partes de un módulo sin necesidad de especificar la pertenencia a un módulo como prefijo. Es útil para nombres (funciones o variables) que se usan mucho.
 
-Si usás `from math import *` vas a importar *todas* las funciones y constantes del módulo `math` como si estuvieran definidas localmente. No es coveniente hacer esto ya que se pierden las ventajas que da trabajar con namespaces.
+Si usás `from math import *` vas a importar *todas* las funciones y constantes del módulo `math` como si estuvieran definidas localmente. No es conveniente hacer esto ya que se pierden las ventajas que da trabajar con namespaces.
 
 ### Notas sobre `import` 
 
@@ -144,12 +144,12 @@ La variable `sys.modules` es un diccionario de los módulos cargados.
 ```python
 >>> import sys
 >>> sys.modules.keys()
-['copy_reg', '__main__', 'site', '__builtin__', 'encodings', 'encodings.encodings', 'posixpath', ...]
+dict_keys(['sys', 'builtins', '_frozen_importlib', '_imp', '_thread', '_warnings', '_weakref', '_io', 'marshal', 'posix', ...])
 >>>
 ```
 **Precaución:**
 Si cambiás el código de un módulo y lo volvés a cargar sucede algo que suele causar confusión hasta que lo entendés: 
-Dado que existe la lista de módulos cargados `sys.modules`, un pedido de cargar un módulo por segunda vez siempre devolverá el módulo ya cargado, aún si el módulo fue modificado, si se trata de una versión nueva de ese módulo y si el archivo en disco ha sido modificado. Es posible usar `reload(módulo)` pero sólo en ciertos casos. El método que asegura que el módulo se vuelva a cargar es cerrar y volver a abrir el intérprete de Python. 
+Dado que existe el diccionario de módulos cargados `sys.modules`, un pedido de cargar un módulo por segunda vez siempre devolverá el módulo ya cargado, aún si se trata de una versión nueva de ese módulo y el archivo en disco fue modificado. Es posible forzar la recarga con `importlib.reload(módulo)` (después de hacer `import importlib`), pero no siempre funciona como uno espera. El método que asegura que el módulo se vuelva a cargar es cerrar y volver a abrir el intérprete de Python (en Spyder, reiniciando la consola). 
 
 
 ## Ejercicios
@@ -191,10 +191,10 @@ Ahora probá importar tu módulo `fileparse` y pedile `help`.
 Intentá usar el módulo para leer datos de un archivo:
 
 ```python
->>> camion = fileparse.parse_csv('../Data/camion.csv', select = ['nombre', 'cajones', 'precio'], types = [str, int, float])
+>>> camion = fileparse.parse_csv('../Data/camion.csv', select=['nombre', 'cajones', 'precio'], types=[str, int, float])
 >>> camion
 ... mirá la salida ...
->>> lista_precios = fileparse.parse_csv('../Data/precios.csv', types = [str, float], has_headers = False)
+>>> lista_precios = fileparse.parse_csv('../Data/precios.csv', types=[str, float], has_headers=False)
 >>> lista_precios
 ... mirá la salida ...
 >>> precios = dict(lista_precios)
@@ -209,7 +209,7 @@ Importá sólo la función para evitar escribir el nombre del módulo:
 
 ```python
 >>> from fileparse import parse_csv
->>> camion = parse_csv('../Data/camion.csv', select = ['nombre', 'cajones', 'precio'], types = [str, int, float])
+>>> camion = parse_csv('../Data/camion.csv', select=['nombre', 'cajones', 'precio'], types=[str, int, float])
 >>> camion
 ... fijate la salida ...
 >>>
@@ -221,12 +221,12 @@ Retomemos la versión de `informe_funciones.py` del [Ejercicio 7.2](../07_Organi
 ```
     Nombre    Cajones     Precio     Cambio
 ---------- ---------- ---------- ----------
-      Lima        100     $32.20       8.02
-   Naranja         50     $91.10      15.18
+      Lima        100      $32.2       8.02
+   Naranja         50      $91.1      15.18
      Caqui        150    $103.44       2.02
  Mandarina        200     $51.23      29.66
    Durazno         95     $40.37      33.11
- Mandarina         50     $65.10      15.79
+ Mandarina         50      $65.1      15.79
    Naranja        100     $70.44      35.84
 ```
 

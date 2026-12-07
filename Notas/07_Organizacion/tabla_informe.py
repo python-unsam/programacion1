@@ -16,7 +16,7 @@ def leer_camion(nombre_archivo):
         filas = csv.reader(f)
         encabezados = next(filas)
         
-        for n_fila, fila in enumerate(filas, start = 1):
+        for n_fila, fila in enumerate(filas, start=1):
             record = dict(zip(encabezados, fila))
             if record['cajones'] == '' or record['precio'] == '':
                 print('Faltan datos en la fila', n_fila, 'del archivo.')

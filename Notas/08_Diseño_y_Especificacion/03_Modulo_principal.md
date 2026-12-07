@@ -118,7 +118,7 @@ Python interpreta una línea de comandos como una lista de cadenas de texto.
 bash % python3 informe_final.py ../Data/camion.csv ../Data/precios.csv
 ```
 
-Como el script `informe_final.py` no está preparado para leer parámetros, no los va a usar. Igual, podés acceder a esta lista de cadenas usando `sys.argv`. Por ejemplo, si usas el parámetro `-i` para invocar a python de modo que el intérprete interactivo no termine luego de llamar a `informe_final.py` con los parámetros anteriores
+Como el script `informe_final.py` no está preparado para leer parámetros, no los va a usar. Igual, podés acceder a esta lista de cadenas usando `sys.argv`. Por ejemplo, si usás el parámetro `-i` para invocar a Python de modo que el intérprete interactivo no termine luego de llamar a `informe_final.py` con los parámetros anteriores
 
 ```bash
 bash % python3 -i informe_final.py ../Data/camion.csv ../Data/precios.csv
@@ -128,7 +128,7 @@ luego podrás ver el contenido de esta lista:
 ```python
 # Llamado como recién, sys.argv contiene
 import sys
-sys.argv # ['informe_final.py, 'camion.csv', 'precios.csv']
+sys.argv  # ['informe_final.py', '../Data/camion.csv', '../Data/precios.csv']
 ```
 
 Ahora vamos a hacer que los tenga en cuenta. El siguiente es un ejemplo de script simple para procesar los argumentos recibidos al invocarlo desde la terminal. Te permite usar tu script para generar el informe con archivos de diferentes camiones o precios, pasados como parámetros por la línea de comandos:
@@ -137,18 +137,18 @@ Ahora vamos a hacer que los tenga en cuenta. El siguiente es un ejemplo de scrip
 import sys
 
 if len(sys.argv) != 3:
-    raise SystemExit(f'Uso adecuado: {sys.argv[0]} ' 'archivo_camion archivo_precios')
+    raise SystemExit(f'Uso adecuado: {sys.argv[0]} archivo_camion archivo_precios')
 camion = sys.argv[1]
 precios = sys.argv[2]
 ...
 ```
 
-Para ir un poco más allá, podés mirar el módulo [argparse](https://docs.python.org/3/library/argparse.html#module-argparse) de Python permite escribir interfaces para programas que corren por linea de comandos de una manera amigable y profesional.
+Para ir un poco más allá, podés mirar el módulo [argparse](https://docs.python.org/3/library/argparse.html#module-argparse) de Python, que permite escribir interfaces para programas que corren por línea de comandos de una manera amigable y profesional.
 
 
 ### Standard I/O
 
-Los archivos de entrada y salida estándard (Standard Input / Output (stdio)) son archivos que se portan como archivos normales, pero están definidos por el sistema operativo.
+Los archivos de entrada y salida estándar (Standard Input / Output (stdio)) son archivos que se portan como archivos normales, pero están definidos por el sistema operativo.
 
 ```python
 sys.stdout
@@ -185,7 +185,7 @@ import sys
 sys.exit(codigo_salida)
 ```
 
-Es estándar que un codigo de salida de `0` indica que no hubo problemas y otro valor, que los hubo, donde el valor indica que tipo de problema hubo. 
+Es estándar que un código de salida de `0` indique que no hubo problemas y otro valor, que los hubo, donde el valor indica qué tipo de problema hubo. 
 
 ### El comando `#!` 
 
@@ -198,7 +198,7 @@ Bajo Unix (Linux es un Unix) una línea que comienza con `#!` ejecutará un scri
 ...
 ```
 
-Bajo Linux, para ejecutar el archivo `prog.py` vas a necesitar habilitar su permiso de ejecución. Podés habilitar este permiso de ejecución así ... (bajo windows esto no es necesario, ya que el programa que estás ejecutando es formalmente el interprete de python): 
+Bajo Linux, para ejecutar el archivo `prog.py` vas a necesitar habilitar su permiso de ejecución. Podés habilitar este permiso de ejecución así ... (bajo windows esto no es necesario, ya que el programa que estás ejecutando es formalmente el intérprete de Python): 
 
 ```bash
 bash % chmod +x prog.py
@@ -218,6 +218,7 @@ Para terminar, éste es un modelo usual de programa en Python que se ejecuta inv
 # prog.py
 
 # Import (bibliotecas)
+import sys
 import modules
 
 # Funciones
@@ -227,21 +228,18 @@ def spam():
 def blah():
     ...
 
-# Funcion principal
+# Función principal
 def f_principal(parametros):
-    # Analizar la línea de comandos, 
-    # usando la variable parámetros en lugar 
+    # Analizar la línea de comandos,
+    # usando la variable parametros en lugar
     # de sys.argv, donde corresponda
     ...
 
 if __name__ == '__main__':
-    import sys
     f_principal(sys.argv)
 ```
 
-_Observación: Este modelo es flexible porque te permite escribir programas que podés llamar desde la terminal pasándole parámetros o ejecutar directamente dentro de un intérprete usando `import` y llamando a su función `main` como veremos en los siguientes ejercicios._
-
-Notá que esta estructura difiere un poco de la estructura que solemos proponer, porque la línea `import sys` depende del resultado de un `if`. Esto evita importar el módulo `sys` cuando no lo necesitemos.
+_Observación: Este modelo es flexible porque te permite escribir programas que podés llamar desde la terminal pasándole parámetros o ejecutar directamente dentro de un intérprete usando `import` y llamando a su función `f_principal` como veremos en los siguientes ejercicios._
 
 
 
@@ -253,31 +251,41 @@ Te proponemos, con lo que ahora sabés sobre funciones, módulos y llamados desd
 
 
 ### Ejercicio 8.4: Función principal
-Recordarás que en las primeras clases modificaste el programa `rebotes.py` que hiciste en la Clase 1 para poder pasarle parámetros desde la línea de comandos. El resultado fué [Ejercicio 3.9](../03_Contenedores_y_Errores/03_Llamados_desde_cmd.md#ejercicios). Queremos, además, poder usar el poder de cálculo incluído en ese script desde otro programa escrito en python, sin perder la capacidad de ejecucion desde el sistema operativo. La idea es lograr el sigiente comportamiento dual: 
+En la Sección 3.3 modificaste el programa `rebotes.py` del [Ejercicio 1.5](../01_Intro_a_Python/03_Hello_world.md#ejercicio-15-la-pelota-que-rebota) para poder pasarle la altura inicial desde la línea de comandos: es el ejercicio sin número que está al comienzo de los [ejercicios de esa sección](../03_Contenedores_y_Errores/03_Llamados_desde_cmd.md#ejercicios), que después completaste en el [Ejercicio 3.10](../03_Contenedores_y_Errores/03_Llamados_desde_cmd.md#ejercicio-310-parámetros-por-omisión). Queremos, además, poder usar el poder de cálculo incluido en ese script desde otro programa escrito en Python, sin perder la capacidad de ejecución desde el sistema operativo.
 
+Copiá tu archivo `rebotes.py` a la carpeta de esta clase y reorganizalo así:
+
+* Una función `rebotar(altura, n_rebotes)` que imprima las alturas que alcanza la pelota en sus primeros `n_rebotes` rebotes, si se la arroja desde `altura` metros. Como en el Ejercicio 1.5, en cada rebote la pelota sube 3/5 de la altura desde la que cayó. Cada línea debe tener el número de rebote y la altura alcanzada con dos decimales, separados por un espacio.
+* Una función `f_principal(parametros)` que reciba una lista de parámetros como `sys.argv`, tome de ahí la altura inicial (`parametros[1]`, que puede tener decimales) y la cantidad de rebotes (`parametros[2]`, un entero) y llame a `rebotar`.
+* Al final, el bloque `if __name__ == '__main__':` que llame a `f_principal(sys.argv)`.
+
+La idea es lograr el siguiente comportamiento dual. Desde la terminal:
 
 ```bash
-PS C:\ejercicios_python\Clase08> py rebotes.py 50 5
-1:  30.00
-2:  18.00
-3:  10.80
-4:  6.48
-5:  3.89
-PS C:\ejercicios_python\Clase08> py
-Python 3.9.0 (tags/v3.9.0:9cf6752, Oct  5 2020, 15:34:40) [MSC v.1927 64 bit (AMD64)] on win32
-Type "help", "copyright", "credits" or "license" for more information.
+bash % python3 rebotes.py 50 5
+1 30.00
+2 18.00
+3 10.80
+4 6.48
+5 3.89
+```
+
+Y desde el intérprete de Python, donde importar el módulo no imprime nada:
+
+```python
 >>> import rebotes as rb
->>> rb.rebotar (50,5)
-1:  30.00
-2:  18.00
-3:  10.80
-4:  6.48
-5:  3.89
+>>> rb.rebotar(50, 5)
+1 30.00
+2 18.00
+3 10.80
+4 6.48
+5 3.89
 >>>
 ```
-Copiá tu archivo `rebotes.py` y modificalo para que funcione como se muestra arriba.
 
-### Ejercicio 8.5: Función principal
+_Observación:_ En Windows, en lugar de `python3` puede que tengas que escribir `py` o `python`.
+
+### Ejercicio 8.5: Función principal del informe y del costo
 Usando estas ideas, agregá a tu programa `informe_final.py` una función `f_principal()` que tome una lista de parámetros en la línea de comandos y produzca la misma salida que antes.
 
 ```bash
@@ -287,11 +295,10 @@ bash % python3 informe_final.py ../Data/camion.csv ../Data/precios.csv
 También deberías poder ejecutarlo del siguiente modo dentro del intérprete interactivo de Python:
 
 ```python
->>> import informe_final 
+>>> import informe_final
 >>> informe_final.f_principal(['informe_final.py', '../Data/camion.csv', '../Data/precios.csv'])
-
     Nombre    Cajones     Precio     Cambio
- ---------- ---------- ---------- ----------
+---------- ---------- ---------- ----------
       Lima        100      $32.2       8.02
    Naranja         50      $91.1      15.18
      Caqui        150    $103.44       2.02
@@ -299,7 +306,6 @@ También deberías poder ejecutarlo del siguiente modo dentro del intérprete in
    Durazno         95     $40.37      33.11
  Mandarina         50      $65.1      15.79
    Naranja        100     $70.44      35.84
-
 >>>
 ```
 
@@ -316,9 +322,9 @@ Costo total: 47671.15
 Finalmente, modificá tus programas `informe_final.py` y `costo_camion.py` para que puedan ser ejecutados como scripts desde la línea de comandos:
 
 ```bash
-bash $ python3 informe_final.py ../Data/camion.csv ../Data/precios.csv
+bash % python3 informe_final.py ../Data/camion.csv ../Data/precios.csv
     Nombre    Cajones     Precio     Cambio
- ---------- ---------- ---------- ----------
+---------- ---------- ---------- ----------
       Lima        100      $32.2       8.02
    Naranja         50      $91.1      15.18
      Caqui        150    $103.44       2.02
@@ -327,7 +333,7 @@ bash $ python3 informe_final.py ../Data/camion.csv ../Data/precios.csv
  Mandarina         50      $65.1      15.79
    Naranja        100     $70.44      35.84
 
-bash $ python3 costo_camion.py ../Data/camion.csv
+bash % python3 costo_camion.py ../Data/camion.csv
 Costo total: 47671.15
 ```
 

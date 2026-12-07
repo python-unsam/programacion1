@@ -12,7 +12,7 @@ def busqueda_secuencial(lista, x):
     de lo contrario devuelve -1.
     '''
     pos = -1
-    for i,z in enumerate(lista):
+    for i, z in enumerate(lista):
         if z == x:
             pos = i
             break
@@ -27,31 +27,36 @@ def busqueda_secuencial_comps(lista, x):
     de lo contrario devuelve -1. Además devuelve la cantidad de comparaciones
     que hace la función.
     '''
-    comps = 0 # inicializo en cero la cantidad de comparaciones
+    comps = 0  # inicializo en cero la cantidad de comparaciones
     pos = -1
-    for i,z in enumerate(lista):
-        comps += 1 # sumo la comparación que estoy por hacer
+    for i, z in enumerate(lista):
+        comps += 1  # sumo la comparación que estoy por hacer
         if z == x:
             pos = i
             break
     return pos, comps
-
 ```
 
 Si querés acceder a la posición podés usar `busqueda_secuencial_comps(lista, x)[0]` y para acceder a la cantidad de comparaciones que hizo `busqueda_secuencial_comps(lista, x)[1]`.
 
 ### Ejercicio 7.16: Contar comparaciones en la búsqueda binaria
-A partir del código de búsqueda binaria (`busqueda_binaria(lista, x)`) introducido en la [Sección 7.4](../07_Organizacion/04_BusqBinaria.md#búsqueda-binaria), definí una función `busqueda_binaria_comps(lista, x)` que devuelva la posición del elemento en la lista y la cantidad de comparaciones que realizó el algoritmo para encontrarlo o decidir que no está.
+A partir del código de búsqueda binaria (`busqueda_binaria(lista, x)`) introducido en la [Sección 7.4](../07_Organizacion/04_BusqBinaria.md#búsqueda-binaria), definí una función `busqueda_binaria_comps(lista, x)` que devuelva la posición del elemento en la lista (o -1 si no está) y la cantidad de comparaciones que realizó el algoritmo para encontrarlo o decidir que no está.
+
+Para que la cuenta sea comparable con la de `busqueda_secuencial_comps`, contá **una comparación por cada vuelta del ciclo `while`**, es decir, cada vez que se compara `lista[medio]` con `x`. Aunque en una misma vuelta se evalúen `lista[medio] == x` y también `lista[medio] > x`, contalo como una sola comparación. Así, por ejemplo:
 
 ```python
 >>> lista = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 >>> busqueda_binaria_comps(lista, 5)
-(4, 3)
+(4, 1)
 >>> busqueda_binaria_comps(lista, 6)
-(5, 4)
+(5, 3)
+>>> busqueda_binaria_comps(lista, 11)
+(-1, 4)
 ```
 
-## Gráficar la cantidad de comparaciones promedio
+En el primer caso el 5 está justo en el medio de la lista y se encuentra en la primera vuelta. En el último, la lista tiene 10 elementos y se hacen 4 comparaciones hasta que el segmento queda vacío.
+
+## Graficar la cantidad de comparaciones promedio
 
 La siguiente función `generar_lista(n, m)` devuelve una lista ordenada de `n` elementos diferentes entre `0` y `m-1`, mientras que `generar_elemento(m)` devuelve un elemento aleatorio en el mismo rango de valores.
 
@@ -59,7 +64,7 @@ La siguiente función `generar_lista(n, m)` devuelve una lista ordenada de `n` e
 import random
 
 def generar_lista(n, m):
-    l = random.sample(range(m), k = n)
+    l = random.sample(range(m), k=n)
     l.sort()
     return l
 
@@ -91,7 +96,7 @@ def experimento_secuencial_promedio(lista, m, k):
     comps_tot = 0
     for i in range(k):
         x = generar_elemento(m)
-        comps_tot += busqueda_secuencial_comps(lista,x)[1]
+        comps_tot += busqueda_secuencial_comps(lista, x)[1]
 
     comps_prom = comps_tot / k
     return comps_prom
@@ -110,15 +115,15 @@ import numpy as np
 m = 10000
 k = 1000
 
-largos = np.arange(256) + 1 # estos son los largos de listas que voy a usar
-comps_promedio = np.zeros(256) # aca guardo el promedio de comparaciones sobre una lista de largo i, para i entre 1 y 256.
+largos = np.arange(256) + 1  # estos son los largos de listas que voy a usar
+comps_promedio = np.zeros(256)  # acá guardo el promedio de comparaciones sobre una lista de largo i, para i entre 1 y 256.
 
 for i, n in enumerate(largos):
-    lista = generar_lista(n, m) # genero lista de largo n
+    lista = generar_lista(n, m)  # genero lista de largo n
     comps_promedio[i] = experimento_secuencial_promedio(lista, m, k)
 
 # ahora grafico largos de listas contra operaciones promedio de búsqueda.
-plt.plot(largos,comps_promedio,label = 'Búsqueda Secuencial')
+plt.plot(largos, comps_promedio, label='Búsqueda Secuencial')
 plt.xlabel("Largo de la lista")
 plt.ylabel("Cantidad de comparaciones")
 plt.title("Complejidad de la Búsqueda")
@@ -128,19 +133,19 @@ plt.show()
 
 ![Imagen Complejidad Secuencial](./compl_sec.png)
 
-En la próxima clase estudiaremos en detalle la librería `matplotlib` que ya empezamos a usar la clase pasada. Por ahora solo agregamos la función `plot(x, y)` a la que se le pasan dos vectores (o listas) `x` e `y` y realiza una gráfico de líneas uniendo los puntos con esas coordenadas. El parámetro `label` permite ponerle un nombre a la curva que se muestra luego con la función `plt.legend()`.
+En la Unidad 9 vamos a estudiar en detalle la biblioteca `matplotlib`, que ya empezamos a usar en la Unidad 6. Por ahora solo agregamos la función `plot(x, y)` a la que se le pasan dos vectores (o listas) `x` e `y` y realiza un gráfico de líneas uniendo los puntos con esas coordenadas. El parámetro `label` permite ponerle un nombre a la curva que se muestra luego con la función `plt.legend()`.
 
 Este gráfico parece medio sonso, pero en el próximo ejercicio va a ir tomando color.
 
 ### Ejercicio 7.17: Búsqueda binaria vs. búsqueda secuencial
-En este Ejercicio vamos a rehacer el gráfico del ejemplo anterior, primero cambiando el algoritmo de búsqueda y luego comparando ambos algoritmos.
+En este ejercicio vamos a rehacer el gráfico del ejemplo anterior, primero cambiando el algoritmo de búsqueda y luego comparando ambos algoritmos.
 
 1. Usando `experimento_secuencial_promedio(lista, m, k)` como base, escribí una función `experimento_binario_promedio(lista, m, k)` que cuente la cantidad de comparaciones que realiza en promedio (entre `k` experimentos elementales) la búsqueda binaria sobre la lista pasada como parámetro.
 2. Graficá los resultados de estos experimentos para listas de largo entre 1 y 256.
 3. Graficá ambas curvas en una misma figura, nombrando adecuadamente las curvas, los ejes y la figura completa. Jugá con `xlim` e `ylim` para visualizar bien las dos curvas, aunque tengas que restringir el rango.
-4. ¿Qué observas en estos gráficos? ¿Qué podés decir sobre la complejidad de cada algoritmo? ¿Son similares?
+4. ¿Qué observás en estos gráficos? ¿Qué podés decir sobre la complejidad de cada algoritmo? ¿Son similares?
 
-Definí una función `graficar_bbin_vs_bseq(m, k)` que a partir de los parámetros dados genere un experimento y su gráfico, como en el punto 3, donde se comparan ambos algoritmos de búsqueda.
+Definí una función `graficar_bbin_vs_bsec(m, k)` que a partir de los parámetros dados genere un experimento y su gráfico, como en el punto 3, donde se comparan ambos algoritmos de búsqueda.
 
 Te vamos a pedir este ejercicio al final de la clase. Guardalo en `plot_bbin_vs_bsec.py` y preparalo para que se pueda corregir automáticamente. Para eso, asegurate de comentar todo lo que no sean definiciones de funciones.
 

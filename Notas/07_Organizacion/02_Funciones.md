@@ -21,7 +21,7 @@ precios = leer_precios('precios.csv', True)
 O podés llamarla usando palabras clave (*keywords*):
 
 ```python
-precios = leer_precios(nombre_archivo = 'precios.csv', debug = True)
+precios = leer_precios(nombre_archivo='precios.csv', debug=True)
 ```
 
 ### Argumentos por omisión
@@ -29,7 +29,7 @@ precios = leer_precios(nombre_archivo = 'precios.csv', debug = True)
 Si preferís que un argumento sea opcional (que tenga un valor *por omisión* o  _by default_), en ese caso asignale un valor en la definición de la función. Ése será el valor del argumento si llamás a la función sin especificar un valor para ese argumento.
 
 ```python
-def leer_precios(nombre_archivo, debug = False):
+def leer_precios(nombre_archivo, debug=False):
     ...
 ```
 
@@ -47,11 +47,11 @@ e = leer_precios('precios.dat', True)
 Comparemos estos dos estilos de invocar funciones:
 
 ```python
-cortar_datos(data, False, True) # ?????
+cortar_datos(data, False, True)  # ?????
 
-cortar_datos(data, ignore_errores = True)
-cortar_datos(data, debug = True)
-cortar_datos(data, debug = True, ignore_errores = True)
+cortar_datos(data, ignore_errores=True)
+cortar_datos(data, debug=True)
+cortar_datos(data, debug=True, ignore_errores=True)
 ```
 
 En la mayoría de los casos los argumentos con nombre hacen al código más claro, más fácil de entender, especialmente si estos argumentos son booleanos, que determinan opciones sí-no.
@@ -61,17 +61,17 @@ En la mayoría de los casos los argumentos con nombre hacen al código más clar
 Compará estas dos formas de declarar una misma función. Para comprender cómo usar la primera, tendríamos que explorar dentro de la función y saber qué significan sus parámetros. Usá siempre nombres cortos para los argumentos, pero con significado.
 
 ```python
-def leer_precios(f, d = False):
+def leer_precios(f, d=False):
     ...
 
-def leer_precios(nombre_archivo, debug = False):
+def leer_precios(nombre_archivo, debug=False):
     ...
 ```
 
 Quien use la función podría elegir llamarla con argumentos nombrados.
 
 ```python
-d = leer_precios('precios.csv', debug = True)
+d = leer_precios('precios.csv', debug=True)
 ```
 
 Hay herramientas que crean automáticamente documentación sobre el uso de las funciones y sus argumentos. Si los nombres tienen significado, la documentación resulta más clara.
@@ -106,7 +106,7 @@ b = foo(4)          # b = None
 Las funciones sólo pueden devolver una cosa. Si necesitás devolver más de un valor, podés armar una tupla con ellos y devolver la tupla.
 
 ```python
-def dividir(a,b):
+def dividir(a, b):
     c = a // b      # Cociente
     r = a % b       # Resto
     return c, r     # Devolver una tupla con c y r
@@ -115,7 +115,7 @@ def dividir(a,b):
 Ejemplo:
 
 ```python
-x, y = dividir(37,5) # x = 7, y = 2
+x, y = dividir(37, 5)  # x = 7, y = 2
 
 x = dividir(37, 5)   # x = (7, 2)
 ```
@@ -142,7 +142,7 @@ Las variables locales, declaradas dentro de funciones, son privadas.
 def leer_camion(nombre_archivo):
     camion = []
     for linea in open(nombre_archivo):
-        campos = line.split(',')
+        campos = linea.split(',')
         s = (campos[0], int(campos[1]), float(campos[2]))
         camion.append(s)
     return camion
@@ -154,7 +154,7 @@ En este ejemplo, `nombre_archivo`, `camion`, `linea`, `campos` y `s` son variabl
 >>> cajones = leer_camion('camion.csv')
 >>> campos
 Traceback (most recent call last):
-File "<stdin>", line 1, in ?
+  File "<stdin>", line 1, in <module>
 NameError: name 'campos' is not defined
 >>>
 ```
@@ -179,7 +179,7 @@ Las funciones, sin embargo, no alteran normalmente el valor de una variable glob
 nombre = 'Dave'
 
 def spam():
-  nombre = 'Guido'
+    nombre = 'Guido'
 
 spam()
 print(nombre) # imprime 'Dave'
@@ -238,7 +238,7 @@ print(a)                # [1, 2, 3, 42]
 
 # Versus
 def bar(items):
-    items = [4,5,6]    # Cambia la variable local 'items' y
+    items = [4, 5, 6]  # Cambia la variable local 'items' y
     # hace que apunte a otro objeto completamente diferente.
 
 b = [1, 2, 3]
@@ -246,7 +246,7 @@ bar(b)
 print(b)               # imprime [1, 2, 3]
 ```
 
-*Recordá: reasignar una variable nunca sobreescribe la memoria que ocupaba. Sólo se asocia el nombre de la variable a un nuevo valor.*
+*Recordá: reasignar una variable nunca sobrescribe la memoria que ocupaba. Sólo se asocia el nombre de la variable a un nuevo valor.*
 
 ## Ejercicios
 
@@ -290,7 +290,7 @@ def parse_csv(nombre_archivo):
 
 Esta función lee un archivo CSV y arma una lista de diccionarios a partir del contenido del archivo CSV. La función aísla al programador de los múltiples pequeños pasos necesarios para abrir un archivo, "envolverlo" con el módulo `csv`, ignorar líneas vacías, y demás minucias.
 
-(*un "wrapper" (envoltorio) en programación es una estructura que expone la interfase de un objeto, pero aísla al usuario de los detalles de funcionamiento de ese objeto.*)
+(*un "wrapper" (envoltorio) en programación es una estructura que expone la interfaz de un objeto, pero aísla al usuario de los detalles de funcionamiento de ese objeto.*)
 
 Probémoslo en tu IDE o con `python3 -i fileparse.py`.
 
@@ -315,7 +315,7 @@ Modifiquemos la función `parse_csv` de modo que permita al usuario elegir (opci
 [{'nombre': 'Lima', 'cajones': '100', 'precio': '32.2'}, {'nombre': 'Naranja', 'cajones': '50', 'precio': '91.1'}, {'nombre': 'Caqui', 'cajones': '150', 'precio': '103.44'}, {'nombre': 'Mandarina', 'cajones': '200', 'precio': '51.23'}, {'nombre': 'Durazno', 'cajones': '95', 'precio': '40.37'}, {'nombre': 'Mandarina', 'cajones': '50', 'precio': '65.1'}, {'nombre': 'Naranja', 'cajones': '100', 'precio': '70.44'}]
 
 >>> # Lee solo algunos datos
->>> cajones_retenidos = parse_csv('../Data/camion.csv', select=['nombre','cajones'])
+>>> cajones_retenidos = parse_csv('../Data/camion.csv', select=['nombre', 'cajones'])
 >>> cajones_retenidos
 [{'nombre': 'Lima', 'cajones': '100'}, {'nombre': 'Naranja', 'cajones': '50'}, {'nombre': 'Caqui', 'cajones': '150'}, {'nombre': 'Mandarina', 'cajones': '200'}, {'nombre': 'Durazno', 'cajones': '95'}, {'nombre': 'Mandarina', 'cajones': '50'}, {'nombre': 'Naranja', 'cajones': '100'}]
 >>>
@@ -328,7 +328,7 @@ De todos modos, ésta es otra forma de resolverlo:
 # fileparse.py
 import csv
 
-def parse_csv(nombre_archivo, select = None):
+def parse_csv(nombre_archivo, select=None):
     '''
     Parsea un archivo CSV en una lista de registros.
     Se puede seleccionar sólo un subconjunto de las columnas, determinando el parámetro select, que debe ser una lista de nombres de las columnas a considerar.
@@ -378,10 +378,10 @@ Y que las columnas seleccionadas fueran:
 >>>
 ```
 
-Para hacer la selección correctamente, tenés que conventir los nombres de las columnas listadas en `select` a índices (posiciones) de columnas en el archivo. Esto es exactamente lo que hace este paso:
+Para hacer la selección correctamente, tenés que convertir los nombres de las columnas listadas en `select` a índices (posiciones) de columnas en el archivo. Esto es exactamente lo que hace este paso:
 
 ```python
->>> indices = [encabezados.index(nombre_columna) for nombre_columna in select ]
+>>> indices = [encabezados.index(nombre_columna) for nombre_columna in select]
 >>> indices
 [0, 3]
 >>>
@@ -392,15 +392,15 @@ En otras palabras, "nombre" es la columna 0 y "cajones" es la columna 3.
 Al leer una línea de datos del archivo, usás los índices para filtrarla y rescatar sólo las columnas que te interesan:
 
 ```python
->>> linea = ['Lima', '6/11/2007', '9:50am', '100', '32.20' ]
->>> linea = [ linea[indice] for indice in indices ]
+>>> linea = ['Lima', '6/11/2007', '9:50am', '100', '32.2']
+>>> linea = [linea[indice] for indice in indices]
 >>> linea
 ['Lima', '100']
 >>>
 ```
 
 ### Ejercicio 7.5: Conversión de tipo
-Modificá la función `parse_csv()` de modo que permita, opcionalmente,  convertir el tipo de los datos recuperados antes de devolverlos.
+Modificá la función `parse_csv()` de modo que permita, opcionalmente, convertir el tipo de los datos recuperados antes de devolverlos.
 
 ```python
 >>> camion = parse_csv('../Data/camion.csv', types=[str, int, float])
@@ -418,11 +418,11 @@ Ya vimos esto en el [Ejercicio 5.12](../05_Listas/04_Objetos.md#ejercicio-512-da
 ```python
 ...
 if types:
-    fila = [func(val) for func, val in zip(types, fila) ]
+    fila = [func(val) for func, val in zip(types, fila)]
 ...
 ```
 ### Ejercicio 7.6: Trabajando sin encabezados
-Algunos archivos CSV no tiene información de los encabezados.
+Algunos archivos CSV no tienen información de los encabezados.
 Por ejemplo, el archivo `precios.csv` se ve así:
 
 ```csv
@@ -436,13 +436,13 @@ Cereza,11.27
 Modificá la función `parse_csv()` de forma que (opcionalmente) pueda trabajar con este tipo de archivos, creando tuplas en lugar de diccionarios cuando no haya encabezados. Por ejemplo:
 
 ```python
->>> precios = parse_csv('../Data/precios.csv', types=[str,float], has_headers=False)
+>>> precios = parse_csv('../Data/precios.csv', types=[str, float], has_headers=False)
 >>> precios
-[(Lima,40.22), (Uva,24.85), (Ciruela,44.85), (Cereza,11.27), (Frutilla,53.72), (Caqui,105.46), (Tomate,66.67), (Berenjena,28.47), (Lechuga,24.22), (Durazno,73.48), (Remolacha,20.75), (Habas,23.16), (Frambuesa,34.35), (Naranja,106.28), (Bruselas,15.72), (Batata,55.16), (Rúcula,36.9), (Radicheta,26.11), (Repollo,49.16), (Cebolla,58.99), (Cebollín,57.1), (Puerro,27.58), (Mandarina,80.89), (Ajo,15.19), (Rabanito,51.94), (Zapallo,24.79), (Espinaca,52.61), (Acelga,29.26), (Zanahoria,49.74), (Papa,69.35)]
+[('Lima', 40.22), ('Uva', 24.85), ('Ciruela', 44.85), ('Cereza', 11.27), ('Frutilla', 53.72), ('Caqui', 105.46), ('Tomate', 66.67), ('Berenjena', 28.47), ('Lechuga', 24.22), ('Durazno', 73.48), ('Remolacha', 20.75), ('Habas', 23.16), ('Frambuesa', 34.35), ('Naranja', 106.28), ('Bruselas', 15.72), ('Batata', 55.16), ('Rúcula', 36.9), ('Radicheta', 26.11), ('Repollo', 49.16), ('Cebolla', 58.99), ('Cebollín', 57.1), ('Puerro', 27.58), ('Mandarina', 80.89), ('Ajo', 15.19), ('Rabanito', 51.94), ('Zapallo', 24.79), ('Espinaca', 52.61), ('Acelga', 29.26), ('Zanahoria', 49.74), ('Papa', 69.35)]
 >>>
 ```
 
-Para hacer este cambio, vas a tener que modificar el código de forma que, si le pasás el parámetro `has_headers = False`, la primera línea de datos no sea interpretada como encabezado. Además, en ese caso, vas a tener que asegurarte de no crear diccionarios, dado que no tenés más los nombres de las columnas para usar en el encabezado. Vale aclarar que este parámetro debe tener como valor por omisión `True`, con lo que la función sigue funcionando igual que antes si no se especifica `has_headers = False`.
+Para hacer este cambio, vas a tener que modificar el código de forma que, si le pasás el parámetro `has_headers=False`, la primera línea de datos no sea interpretada como encabezado. Además, en ese caso, vas a tener que asegurarte de no crear diccionarios, dado que no tenés más los nombres de las columnas para usar en el encabezado. Vale aclarar que este parámetro debe tener como valor por omisión `True`, con lo que la función sigue funcionando igual que antes si no se especifica `has_headers=False`.
 
 Si bien no es difícil, este es un cambio muy grande en esta función. Un camino posible es poner un `if has_headers` al principio y resolver cada caso por separado. Otro camino es poner condicionales en cada paso donde sea necesario operar de manera diferente.
 

@@ -101,7 +101,7 @@ En el archivo `fileparse.py` tenés la función `parse_csv()`. Ésta funciona de
 
 ```python
 >>> import fileparse
->>> camion = fileparse.parse_csv('../Data/camion.csv', types = [str, int, float])
+>>> camion = fileparse.parse_csv('../Data/camion.csv', types=[str, int, float])
 >>>
 ```
 
@@ -112,10 +112,10 @@ Actualmente la función solicita el nombre de un archivo, pero podés hacer el c
 >>> import fileparse
 >>> import gzip
 >>> with gzip.open('../Data/camion.csv.gz', 'rt') as file:
-...      camion = fileparse.parse_csv(file, types=[str,int,float])
+...     camion = fileparse.parse_csv(file, types=[str, int, float])
 ...
 >>> lines = ['nombre,cajones,precio', 'Lima,100,34.23', 'Naranja,50,91.1', 'Mburucuya,75,45.1']
->>> camion = fileparse.parse_csv(lines, types=[str,int,float])
+>>> camion = fileparse.parse_csv(lines, types=[str, int, float])
 >>>
 ```
 
@@ -124,7 +124,7 @@ Atención: Si lo hacés con delicadeza, los cambios a hacer en tu código son re
 Una vez que hayas incorporado esta modificación, ¿qué pasa si le pasás un nombre de archivo como antes?
 
 ```python
->>> camion = fileparse.parse_csv('../Data/camion.csv', types=[str,int,float])
+>>> camion = fileparse.parse_csv('../Data/camion.csv', types=[str, int, float])
 >>> camion
 ... mirá la salida (debería ser un lío) ...
 >>>

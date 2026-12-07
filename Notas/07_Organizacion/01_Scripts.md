@@ -47,6 +47,8 @@ Casi siempre definimos las variables y las funciones al comienzo.
 Es muy útil agrupar todo el código relevante a una misma *tarea* en el mismo lugar. Para eso sirven las funciones.
 
 ```python
+import csv
+
 def leer_precios(nombre_archivo):
     precios = {}
     with open(nombre_archivo) as f:
@@ -134,17 +136,15 @@ def spam(x):
 spam(42)            # El código que *usa* la función está al final
 ```
 
-Las funciones complejas se basan en funciones más simples, definidas antes; aunque esto es sólo una cuestión de estilo. Lo único que realmente importa en ése programa es que la llamada a `spam(42)` esté después que la declaración de las funciones que éste invoca. El orden de las definiciones puede variar, siempre que sea anterior a su uso real.
+Las funciones complejas se basan en funciones más simples, definidas antes; aunque esto es sólo una cuestión de estilo. Lo único que realmente importa en ese programa es que la llamada a `spam(42)` esté después que la declaración de las funciones que éste invoca. El orden de las definiciones puede variar, siempre que sea anterior a su uso real.
 
 ### Diseño de funciones
 
 Lo ideal es que una función sea una *caja negra*. Una función debería operar únicamente sobre los parámetros provistos, evitar variables globales y efectos secundarios no esperados. Hay dos conceptos clave: **Diseño Modular** y **Predecibilidad**.
 
-[oski]:# (Esto hay que ampliarlo, explicar predecibilidad y modularidad)
-
 ### Doc-strings
 
-Es buena costumbre incluir documentación en forma de doc-strings. Un doc-string ó "texto de documentación" es texto ubicado en la línea inmediata después del nombre de la función. El doc-string provee información a quien lee la función, pero también se integra con la función `help()`, IDEs y otras herramientas de programación y documentación.     
+Es buena costumbre incluir documentación en forma de doc-strings. Un doc-string o "texto de documentación" es texto ubicado en la línea inmediata después del nombre de la función. El doc-string provee información a quien lee la función, pero también se integra con la función `help()`, IDEs y otras herramientas de programación y documentación.     
 
 ```python
 def leer_precios(nombre_archivo):
@@ -155,14 +155,14 @@ def leer_precios(nombre_archivo):
     precios = {}
     with open(nombre_archivo) as f:
         f_csv = csv.reader(f)
-        for row in f_csv:
+        for linea in f_csv:
             precios[linea[0]] = float(linea[1])
     return precios
 ```
 
 Un doc-string debe ser conciso e indicar qué hace la función. Si es necesario, podés incluir un ejemplo corto de uso y una descripción de los argumentos.
 
-Veremos también la clase que viene que es posible incluir en el doc-string una descripción de lo que se espera que cumplan los parámetros y lo que garantizamos que cumpla la salida (como un contrato).
+En la [Sección 8.5](../08_Diseño_y_Especificacion/05_Especificacion_y_Documentacion.md#contratos) vamos a ver que es posible incluir en el doc-string una descripción de lo que se espera que cumplan los parámetros y lo que garantizamos que cumpla la salida (como un contrato).
 
 ### Notas sobre el tipo de datos
 
@@ -198,25 +198,22 @@ El programa tiene algunas funciones, como:
 import csv
 
 def leer_camion(nombre_archivo):
-    '''
-    Lee un archivo de lotes en un camión 
-    y lo devuelve como lista de diccionarios con claves
-    nombre, cajones, precio.
-
-    '''
+    '''Lee un archivo con el contenido de un camión y devuelve una lista de diccionarios'''
     camion = []
-    with open(nombre_archivo) as f:
-        rows = csv.reader(f)
-        headers = next(rows)
 
-        for row in rows:
-            record = dict(zip(headers, row))
-            cajon = {
-                'nombre' : record['nombre'],
-                'cajones' : int(record['cajones']),
-                'precio' : float(record['precio'])
-            }
-            camion.append(cajon)
+    with open(nombre_archivo, 'rt') as f:
+        filas = csv.reader(f)
+        encabezados = next(filas)
+
+        for n_fila, fila in enumerate(filas, start=1):
+            record = dict(zip(encabezados, fila))
+            if record['cajones'] == '' or record['precio'] == '':
+                print('Faltan datos en la fila', n_fila, 'del archivo.')
+                continue
+            record['cajones'] = int(record['cajones'])
+            record['precio'] = float(record['precio'])
+            camion.append(record)
+
     return camion
 ...
 ```
@@ -225,22 +222,21 @@ Sin embargo había también partes del programa que ejecutaban una serie de cál
 
 ```python
 ...
-
-# Output the informe
-
-headers = ('Nombre', 'Cajones', 'Precio', 'Cambio')
-print('%10s %10s %10s %10s'  % headers)
-print(('-' * 10 + ' ') * len(headers))
-for row in informe:
-    print('%10s %10d %10.2f %10.2f' % row)
-...
+camion = leer_camion('../Data/camion.csv')
+precios = leer_precios('../Data/precios.csv')
+informe = hacer_informe(camion, precios)
+print('    Nombre    Cajones     Precio     Cambio')
+print('---------- ---------- ---------- ----------')
+for nombre, cajones, precio, cambio in informe:
+    precio = f'${precio}'
+    print(f'{nombre:>10s} {cajones:>10d} {precio:>10s} {cambio:>10.2f}')
 ```
 
 En el siguiente ejercicio vamos a volver a ese programa y organizarlo mejor usando funciones.
 
 ### Ejercicio 7.1: Estructurar un programa como una colección de funciones
 Copiá el contenido de tu programa `tabla_informe.py` en un nuevo archivo llamado `informe_funciones.py` y guardá este nuevo archivo en el directorio de ejercicios de la clase actual. Por si no tenés una versión andando del archivo `tabla_informe.py`, te dejamos [acá](./tabla_informe.py) una para que puedas usar.
-Ahora, dejá el programa `tabla_informe.py`. Vas a modificar el archivo `informe_funciones.py` de modo que todas las operaciones principales, incluyendo cálculos e impresión, sean llevados a cabo por una colección de funciones. Guarda la nueva versión en un archivo `informe_funciones.py`. Más específicamente:
+Ahora, dejá el programa `tabla_informe.py`. Vas a modificar el archivo `informe_funciones.py` de modo que todas las operaciones principales, incluyendo cálculos e impresión, sean llevados a cabo por una colección de funciones. Guardá la nueva versión en un archivo `informe_funciones.py`. Más específicamente:
 
 * Creá una función `imprimir_informe(informe)` que imprima el informe.
 * Cambiá la última parte del programa de modo que consista sólo en una serie de llamados a funciones, sin ningún cómputo.
@@ -254,7 +250,7 @@ Juntá la última parte de tu programa en una única función `informe_camion(no
 informe_camion('../Data/camion.csv', '../Data/precios.csv')
 ```
 
-En su versión final tu programa será una serie de definiciones de funciones seguidos por un único llamado a la funcion `informe_camion()` (la cual ejecuta todos los pasos que constituyen tu programa). Acordate de guardar esta versión en el archivo `informe_funciones.py` que más adelante lo vas a volver a usar.
+En su versión final tu programa será una serie de definiciones de funciones seguidos por un único llamado a la función `informe_camion()` (la cual ejecuta todos los pasos que constituyen tu programa). Acordate de guardar esta versión en el archivo `informe_funciones.py` que más adelante lo vas a volver a usar.
 
 Cuando tu programa es una única función, es muy simple ejecutarlo con diferentes entradas. Por ejemplo, después de ejecutar tu programa probá estos comandos en modo interactivo:
 
@@ -276,7 +272,7 @@ Cuando tu programa es una única función, es muy simple ejecutarlo con diferent
 
 En Python es muy fácil escribir código en forma de un script relativamente poco estructurado, en el que tenés un archivo que contiene una secuencia de comandos. A la larga, casi siempre es mejor convertir estos scripts en funciones para organizar el código.
 
-En algún momento, si ese script crece, vas a desear haber sido un poco más organizado desde el comienzo. Tratá de organizar tu código en funciones simples. Es un buen principio es que cada función haga una sola cosa sencilla y concreta, que tenga una sola responsabilidad.
+En algún momento, si ese script crece, vas a desear haber sido un poco más organizado desde el comienzo. Tratá de organizar tu código en funciones simples. Un buen principio es que cada función haga una sola cosa sencilla y concreta, que tenga una sola responsabilidad.
 
 
 [Contenidos](../Contenidos.md) \| [Próximo (2 Funciones)](02_Funciones.md)

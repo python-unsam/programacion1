@@ -4,7 +4,7 @@
 
 ## PEP 8 - La guía de estilo para Python
 
-La comunidad de Python ha adoptado una guía de estilo que facilita la lectura del código y la consistencia entre programas de distintas personas. Esta guía no es de seguimiento obligatorio, pero es altamente recomendable. El documento completo se denomina PEP 8 y está escrito originalmente en [inglés](https://www.python.org/dev/peps/pep-0008/), aunque hay alguna traducción al [castellano](http://recursospython.com/pep8es.pdf). 
+La comunidad de Python ha adoptado una guía de estilo que facilita la lectura del código y la consistencia entre programas de distintas personas. Esta guía no es de seguimiento obligatorio, pero es altamente recomendable. El documento completo se denomina PEP 8 y está escrito originalmente en [inglés](https://peps.python.org/pep-0008/), aunque hay alguna traducción al [castellano](http://recursospython.com/pep8es.pdf). 
 
 A continuación presentamos un resumen con solo algunas recomendaciones.
 
@@ -81,15 +81,15 @@ spam(ham[1], {eggs: 2})
 spam( ham[ 1 ], { eggs: 2 })
 ```
 
-Antes de una coma.
+Antes de una coma, un punto y coma o dos puntos.
 ```python
-# Sí: 
-if x == 4: print x, y; x, y = y, x 
+# Sí:
+if x == 4: print(x, y); x, y = y, x
 ```
 
 ```python
-# No: 
-if x == 4 : print x , y ; x , y = y , x
+# No:
+if x == 4 : print(x , y) ; x , y = y , x
 ```
 
 Antes del paréntesis de una llamada a una función.
@@ -114,29 +114,45 @@ dict['key'] = list[index]
 dict ['key'] = list [index]
 ```
 
-Siempre separá los operadores binarios con un espacio simple a ambos lados: asignación (=), asignación aumentada (+=, -= , etc.), comparación (==, <, >, !=, <>, <=, >=, in, not in, is, is not), booleanos (and, or, not).
+Siempre separá estos operadores binarios con un espacio simple a ambos lados: asignación (`=`), asignación aumentada (`+=`, `-=`, etc.), comparación (`==`, `<`, `>`, `!=`, `<=`, `>=`, `in`, `not in`, `is`, `is not`) y booleanos (`and`, `or`, `not`).
 
-Usá espacios alrededor de operadores artiméticos:
+Si en una expresión hay operadores con distinta prioridad, conviene poner espacios solo alrededor de los de menor prioridad, para que se vea a simple vista qué se calcula primero. Usá tu criterio, pero nunca pongas más de un espacio y poné siempre la misma cantidad de espacios a ambos lados de un operador binario.
 
 ```python
 # Sí:
 i = i + 1
 submitted += 1
-x = x * 2 - 1
-hypot2 = x * x + y * y
-c = (a + b) * (a - b)
+x = x*2 - 1
+hypot2 = x*x + y*y
+c = (a+b) * (a-b)
 ```
 
 ```python
 # No:
 i=i+1
 submitted +=1
-x = x*2 - 1 #no es recomendado pero a veces lo usamos
-hypot2 = x*x + y*y
-c = (a+b) * (a-b)
+x = x * 2 - 1
+hypot2 = x * x + y * y
+c = (a + b) * (a - b)
 ```
 
+En cambio, no pongas espacios alrededor del `=` cuando indica un argumento con nombre o el valor por omisión de un parámetro:
 
+```python
+# Sí:
+def leer_precios(nombre_archivo, debug=False):
+    ...
+
+precios = leer_precios('precios.csv', debug=True)
+```
+
+```python
+# No:
+def leer_precios(nombre_archivo, debug = False):
+    ...
+
+precios = leer_precios('precios.csv', debug = True)
+```
 
 ### Convenciones de nombres
 
@@ -158,13 +174,22 @@ Hay muchos estilos para nombrar variable, funciones, etc. Es útil reconocer qu�
 * mixedCase (difiere del camello en la inicial)
 * Con_Mayusculas_Y_Guiones_Bajos (horrible!)
 
-Se recomienda no usar acentos ni caracteres especiales de ningún tipo para evitar problemas de compatibilidadd. Los nombres de funciones y variables deberían estar escritos en minúsculas, eventualmente usando guiones bajos para mejorar la legibilidad. 
+Se recomienda no usar acentos ni caracteres especiales de ningún tipo para evitar problemas de compatibilidad. Los nombres de funciones y variables deberían estar escritos en minúsculas, eventualmente usando guiones bajos para mejorar la legibilidad. 
 
-### Hay mucho más!
+### ¡Hay mucho más!
 
-Esto es solo un breve resumen, mirá el [PEP 8](https://www.python.org/dev/peps/pep-0008/) para tener toda la información sobre estilo recomendado en Python.
+Esto es solo un breve resumen, mirá el [PEP 8](https://peps.python.org/pep-0008/) para tener toda la información sobre estilo recomendado en Python.
 
-## El código no es solo leído: el código de percibe
+### Herramientas que revisan el estilo por vos
+
+No hace falta memorizar todas estas reglas: hay programas que las revisan automáticamente.
+
+* **En Spyder.** En las preferencias (*Tools > Preferences*; en castellano, *Herramientas > Preferencias*), en la sección *Completion and linting*, pestaña *Code style and formatting* (los nombres pueden variar un poco según el idioma y la versión de Spyder), podés activar el **análisis de estilo**, que usa `pycodestyle` para marcar en el editor las líneas que no siguen PEP 8. En esa misma pestaña podés elegir un **formateador automático** (`autopep8` o `black`), que reacomoda el código por vos desde el menú *Source* (*Fuente*) o automáticamente cada vez que guardás el archivo.
+* **Desde la terminal.** `pycodestyle archivo.py` lista los problemas de estilo; `ruff check archivo.py` busca errores comunes (como variables o `import`s que no se usan); y `ruff format archivo.py` o `black archivo.py` reformatean el archivo. Se instalan con `pip install pycodestyle ruff black`.
+
+Los formateadores toman algunas decisiones propias. Por ejemplo, `black` y `ruff format` escriben `x = x * 2 - 1`, con espacios alrededor de todos los operadores aritméticos: PEP 8 prefiere `x = x*2 - 1`, pero deja esto librado al criterio de cada quien. Lo importante es ser consistente.
+
+## El código no es solo leído: el código se percibe
 
 Más allá de los gustos por los diferentes estilos posibles, es importante recordar que hay una métrica que no falla nunca para evaluar la calidad de un código: _la cantidad de puteadas por minuto de un lector externo_. 
 
@@ -172,7 +197,7 @@ Más allá de los gustos por los diferentes estilos posibles, es importante reco
 
 Las reglas de estilo pueden ser discutidas, acatadas o no, en diferentes contextos. Es importante entender que un programador enfrentado a un código en Python no solo lee el código sino que percibe su diseño en el espacio, el uso de bloques y espacios, de indentaciones y mayúsculas. El diseño gráfico del código es una parte importante de las herramientas de transmisión de la información que permite nuestro archivo.
 
-Creeamos estas ideas con tres citas en inglés, extraídas de [este excelente artículo](https://optimal-codestyle.github.io/) de Aleksandr Skobelev que expresan la convicción de que el código en un lenguaje de programación no se escribe solamente para ser ejecutado por una computadora sino principalmente para ser leído y _percibido_ por otras personas:
+Ilustremos estas ideas con tres citas en inglés, extraídas de [este excelente artículo](https://optimal-codestyle.github.io/) de Aleksandr Skobelev que expresan la convicción de que el código en un lenguaje de programación no se escribe solamente para ser ejecutado por una computadora sino principalmente para ser leído y _percibido_ por otras personas:
 
 > Usually, when evaluating the text of a program in terms of its _ease of perception_, the term _readability_ is used. Strictly speaking, they are not exactly the same thing, because, as will be shown later, the process of *perceiving a program* is more than just reading. 
 > -- <cite> Aleksandr Skobelev, Fundamentals of Optimal Code Style. </cite>
@@ -184,13 +209,13 @@ Creeamos estas ideas con tres citas en inglés, extraídas de [este excelente ar
 > -- <cite>Robert C. Martin, Clean Code: A Handbook of Agile Software Craftsmanship. </cite>
 
 
-## Zen de Pyhton
+## Zen de Python
 
 Ya que estamos hablando de los PEPs, queremos mencionar el PEP 20 (PEP viene de Python Enhancement Proposals), también conocido como el [Zen de Python](https://es.wikipedia.org/wiki/Zen_de_Python)
 
-El Zen de Python es una colección de principios de software que influyen en el diseño del lenguaje. El texto, que copiamos a continuación se puede encontrar en el sitio oficial de Python y también se incluye como sorpresa en  el intérprete de Python al escribir la instrucción `import this`.​
+El Zen de Python es una colección de principios de software que influyen en el diseño del lenguaje. El texto, que copiamos a continuación se puede encontrar en el sitio oficial de Python y también se incluye como sorpresa en  el intérprete de Python al escribir la instrucción `import this`.
 
-**Zen de Pyhton**
+**Zen de Python**
 
 >Bello es mejor que feo.
 
