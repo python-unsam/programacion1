@@ -17,7 +17,7 @@ La experiencia te va a permitir decidir (quizás tardíamente) cuándo es mas co
     4. El archivo `torre_control.py` del [Ejercicio 11.12](../11_Clases_y_Objetos/05_Pilas_Colas.md#ejercicio-1112-torre-de-control).
 
 
-Como todas las semanas, te vamos a pedir que envies tus ejercicios resueltos por mail. Recordá usar siempre la misma dirección de mail y poner como *subject* del correo **[Unidad 11]**. *Recordá:* Mandá tus ejercicios a python@unsam.edu.ar.
+Como todas las semanas, subí tus ejercicios resueltos al Campus Virtual, en la entrega de la **Unidad 11**, antes de la clase siguiente.
 
 Con esto damos por terminado el curso.
 ¡Nos vemos!

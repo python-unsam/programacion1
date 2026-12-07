@@ -27,7 +27,7 @@ Escribir un buen *prompt* se parece mucho a escribir una buena especificación: 
 
 ### Uso de tus ejercicios con fines didácticos
 
-La idea es que todo el material que nos entregues como ejercicios resueltos lo podamos usar dentro del proceso pedagógico de la enseñanza de Python. Al enviarnos tu código entendemos que estás de acuerdo con esto. Si por algún motivo preferís que no usemos tu código, mandanos un correo a python@unsam.edu.ar con `[NO COMPARTIR]` como asunto, indicando en el cuerpo que no querés que usemos tus ejercicios con este fin.
+La idea es que todo el material que nos entregues como ejercicios resueltos lo podamos usar dentro del proceso pedagógico de la enseñanza de Python. Al entregarnos tu código entendemos que estás de acuerdo con esto. Si por algún motivo preferís que no usemos tu código, mandanos un correo a python@unsam.edu.ar con `[NO COMPARTIR]` como asunto, indicando en el cuerpo que no querés que usemos tus ejercicios con este fin.
 
 ### Respeto
 
