@@ -55,7 +55,7 @@ el valor 18 en la lista `[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23]`.
 
 ![Búsqueda Binaria](./bbin.png)
 
-En cada paso, entre paréntesis, figura la comparación que llevó a descartar una parte del segmento. Atención: en el paso 4 la imagen dice `lista[9] >= 18`, pero la comparación que lleva a ese paso es `lista[10] > 18` (21 es mayor que 18, así que se descarta desde la posición 10 hacia la derecha). En el paso 4 queda un segmento de un solo elemento: como `lista[9]` vale 19, que es mayor que 18, también se descarta, el segmento queda vacío y la función devuelve -1, porque el valor buscado no está en la lista.
+En cada paso, entre paréntesis, figura la comparación que llevó a descartar una parte del segmento. Por ejemplo, al paso 4 se llega porque `lista[10] > 18` (21 es mayor que 18, así que se descarta desde la posición 10 hacia la derecha). En el paso 4 queda un segmento de un solo elemento: como `lista[9]` vale 19, que es mayor que 18, también se descarta, el segmento queda vacío y la función devuelve -1, porque el valor buscado no está en la lista.
 
 
 

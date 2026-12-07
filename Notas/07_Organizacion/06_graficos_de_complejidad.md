@@ -147,7 +147,7 @@ En este ejercicio vamos a rehacer el gráfico del ejemplo anterior, primero camb
 
 Definí una función `graficar_bbin_vs_bsec(m, k)` que a partir de los parámetros dados genere un experimento y su gráfico, como en el punto 3, donde se comparan ambos algoritmos de búsqueda.
 
-Te vamos a pedir este ejercicio al final de la clase. Guardalo en `plot_bbin_vs_bsec.py` y preparalo para que se pueda corregir automáticamente. Para eso, asegurate de comentar todo lo que no sean definiciones de funciones.
+Te vamos a pedir este ejercicio al final de la clase. Guardalo en `plot_bbin_vs_bsec.py`.
 
 
 [Contenidos](../Contenidos.md) \| [Anterior (5 Complejidad de algoritmos)](05_Complejidad.md) \| [Próximo (7 Cierre de la clase)](07_Cierre.md)

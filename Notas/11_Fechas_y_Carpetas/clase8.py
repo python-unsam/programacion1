@@ -172,7 +172,7 @@ df.columns
 
 #%%
 
-#vista
+#selección de columnas (devuelve un DataFrame nuevo)
 dg = df[['nombre_com','altura_tot', 'diametro', 'inclinacio']]
 dg
 dg.describe()
@@ -252,6 +252,8 @@ sns.pairplot(data = df_seleccion[cols], hue = 'nombre_com', hue_order=['Tipa bla
 ########################
 
 #mareas en el rio de la plata
+#(el archivo OBS_SHN_SF-BA.csv, con alturas del río en San Fernando y Buenos Aires,
+# se usó en el video y no está incluido en Ejercicios.zip)
 import pandas as pd
 
 df = pd.read_csv('Data/OBS_SHN_SF-BA.csv')

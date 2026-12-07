@@ -234,7 +234,7 @@ Modificá este programa de modo que todo el procesamiento de archivos de entrada
 
 Guiate por el ejemplo interactivo que dimos un poco más arriba.
 Al final, deberías obtener exactamente el mismo resultado que al principio.
-Este archivo lo vas a tener que entregar al final de la clase. Por favor comentá la línea que llama a la función `informe_camion()` de manera que tu archivo contenga solamente definiciones de funciones y lo podamos evaluar automáticamente.
+Este archivo lo vas a tener que entregar al final de la clase.
 
 ### Ejercicio 7.9: Un poco más allá
 El programa `costo_camion.py` lee, mediante una función llamada `costo_camion()` los datos de un camión y calcula su costo. La última versión que deberías tener de este archivo es la del [Ejercicio 4.4](../04_Datos/02_Secuencias.md#ejercicio-44-la-función-zip). Copiá el archivo `costo_camion.py` al directorio de ejercicios de la clase actual. Deberías poder importarlo y usarlo así:

@@ -159,7 +159,7 @@ otra cosa como en el ejemplo anterior.
 
 ## Ejercicios
 
-Vamos a comenzar esta serie de ejercicios modificando código que escribiste antes del parcial. En particular retomaremos el código del [Ejercicio 8.8](../08_Diseño_y_Especificacion/04_Flexibilidad.md#ejercicio-88-arreglemos-las-funciones-existentes). Te dejamos [acá](./ejs.zip) una versión funcionando que podés mirar y/o usar. Tiene cosas interesantes, aunque tengas la tuya funcionando si querés pegale una mirada. 
+Vamos a comenzar esta serie de ejercicios modificando código que escribiste en la Unidad 8. En particular retomaremos el código del [Ejercicio 8.8](../08_Diseño_y_Especificacion/04_Flexibilidad.md#ejercicio-88-arreglemos-las-funciones-existentes). Te dejamos [acá](./ejs.zip) una versión funcionando que podés mirar y/o usar. Tiene cosas interesantes, aunque tengas la tuya funcionando si querés pegale una mirada. 
 
 
 ### Ejercicio 10.1: Objetos como estructura de datos.

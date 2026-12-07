@@ -67,7 +67,7 @@ import prog   # Corriendo como módulo importado
 
 La variable `__name__` es el nombre del módulo. Sin embargo, esta variable  `__name__` valdrá `__main__` si ese módulo está siendo ejecutado como el script principal. 
 
-Normalmente deseamos que los comandos que son parte del comportamiento del script en modo *principal* sólo se ejecuten si efectivamente el script es el módulo principal. No queremos que esos comandos se ejecuten si el módulo fue importado. Por ejemplo, cuando en la materia queremos aplicar una corrección automática, y para eso queremos importar tu código para testear funciones, pero no queremos que se ejecuten los llamados a esas funciones que hiciste vos para testearlas.
+Normalmente deseamos que los comandos que son parte del comportamiento del script en modo *principal* sólo se ejecuten si efectivamente el script es el módulo principal. No queremos que esos comandos se ejecuten si el módulo fue importado. Por ejemplo, cuando querés importar tu código desde otro programa (o desde el intérprete) para usar o probar sus funciones, pero no querés que se ejecuten los llamados de prueba que dejaste en el archivo.
 
 Por lo tanto es común escribir una condición `if` que decida cómo se va a portar el código cuando éste puede ser usado de ambas maneras.  
 
